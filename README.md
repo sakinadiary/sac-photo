@@ -39,3 +39,5 @@ Guide Applis : catalogue APPLIS et choix par situation CHOIX dans `astuces.js`. 
 Lieux et fêtes (onglet « À voir ») : `lieux.js`, `id` fixes. Les dates connues (`dt`) sont à compléter chaque année, et les accès à revérifier. Les visites sont gardées avec le street art, marquées `k: 'l'`.
 
 Guide Son : `MICROS` et `CHOIX_SON` dans `astuces.js`. Les micros sont reconnus par leur nom dans les listes de l'iPhone ; aucun matériel personnel dans ce dépôt.
+
+`expositions.json` est mis à jour chaque semaine, à part. L’appli le lit sur le réseau et garde la dernière copie : ne pas l’ajouter à `sw.js`.

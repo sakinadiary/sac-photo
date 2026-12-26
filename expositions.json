@@ -1,0 +1,723 @@
+{
+ "format": 1,
+ "version": 1,
+ "maj_le": "2026-12-26",
+ "expositions": [
+  {
+   "id": "ex-2026-pilier-absence",
+   "titre": "Pilier d’absence",
+   "artistes": [
+    "Jordana Ozier Lafontaine"
+   ],
+   "type": "photo",
+   "lieu": "Palais des Congrès de Madiana",
+   "commune": "Schoelcher",
+   "adresse": "Avenue du Petit Florentin",
+   "lat": null,
+   "lng": null,
+   "debut": "2026-12-18",
+   "fin": "2027-01-03",
+   "horaires": null,
+   "tarif": null,
+   "description": "Photographies sur la monoparentalité en Martinique, autour de la figure du Potomitan.",
+   "statut": "confirmee",
+   "note": "Horaires non publiés, à part une ouverture à 10 h le premier jour : appeler avant d’y aller.",
+   "sources": [
+    "https://972.agendaculturel.fr/exposition/schoelcher/pilier-d-absence.html",
+    "https://oazis.app/en/event/exposition-photographique-pilier-d-absence-par-jordana"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2026-omdac-cauver",
+   "titre": "Artistes",
+   "artistes": [
+    "Jean Guy Cauver"
+   ],
+   "type": "photo",
+   "lieu": "OMDAC",
+   "commune": "Fort-de-France",
+   "adresse": "Rue de la Pointe Simon",
+   "lat": null,
+   "lng": null,
+   "debut": "2026-12-14",
+   "fin": null,
+   "horaires": null,
+   "tarif": null,
+   "description": "Exposition photo dans le cadre du bicentenaire de la photographie.",
+   "statut": "a_confirmer",
+   "note": "Annoncée au programme de l’OMDAC, qui peut changer chaque mois. Date de fin et horaires non publiés : vérifier avant d’y aller.",
+   "sources": [
+    "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2026-omdac-jazz-club-78",
+   "titre": "Souvenirs scène jazz club 78",
+   "artistes": [],
+   "type": "photo",
+   "lieu": "OMDAC",
+   "commune": "Fort-de-France",
+   "adresse": "Rue de la Pointe Simon",
+   "lat": null,
+   "lng": null,
+   "debut": "2026-12-14",
+   "fin": null,
+   "horaires": null,
+   "tarif": null,
+   "description": "Exposition de souvenirs de la scène du jazz club, dans le cadre du bicentenaire de la photographie.",
+   "statut": "a_confirmer",
+   "note": "Annoncée au programme de l’OMDAC, qui peut changer chaque mois. Date de fin et horaires non publiés : vérifier avant d’y aller.",
+   "sources": [
+    "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2026-omdac-noel",
+   "titre": "Traditions de Noël",
+   "artistes": [],
+   "type": "photo",
+   "lieu": "OMDAC",
+   "commune": "Fort-de-France",
+   "adresse": "Rue de la Pointe Simon",
+   "lat": null,
+   "lng": null,
+   "debut": "2026-12-21",
+   "fin": null,
+   "horaires": null,
+   "tarif": null,
+   "description": "Exposition autour des traditions de Noël, dans le cadre du bicentenaire de la photographie.",
+   "statut": "a_confirmer",
+   "note": "Annoncée au programme de l’OMDAC, qui peut changer chaque mois. Date de fin et horaires non publiés : vérifier avant d’y aller.",
+   "sources": [
+    "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2027-omdac-laureats-campus",
+   "titre": "Lauréats du concours photo du campus",
+   "artistes": [],
+   "type": "photo",
+   "lieu": "OMDAC",
+   "commune": "Fort-de-France",
+   "adresse": "Rue de la Pointe Simon",
+   "lat": null,
+   "lng": null,
+   "debut": "2027-01-10",
+   "fin": "2027-01-18",
+   "horaires": null,
+   "tarif": null,
+   "description": "Photos primées au concours universitaire, sur les thèmes Martinique et Émotions.",
+   "statut": "a_confirmer",
+   "note": "Annoncée au programme de l’OMDAC, qui peut changer chaque mois. Horaires non publiés.",
+   "sources": [
+    "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2027-omdac-maquillage-carnaval",
+   "titre": "Maquillage de carnaval",
+   "artistes": [],
+   "type": "photo",
+   "lieu": "OMDAC",
+   "commune": "Fort-de-France",
+   "adresse": "Rue de la Pointe Simon",
+   "lat": null,
+   "lng": null,
+   "debut": "2027-02-05",
+   "fin": null,
+   "horaires": null,
+   "tarif": null,
+   "description": "Exposition sur les maquillages de carnaval.",
+   "statut": "a_confirmer",
+   "note": "Annoncée au programme de l’OMDAC, qui peut changer chaque mois. Date de fin et horaires non publiés : vérifier avant d’y aller.",
+   "sources": [
+    "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2027-omdac-associations-photographes",
+   "titre": "Associations de photographes martiniquais",
+   "artistes": [],
+   "type": "photo",
+   "lieu": "OMDAC",
+   "commune": "Fort-de-France",
+   "adresse": "Rue de la Pointe Simon",
+   "lat": null,
+   "lng": null,
+   "debut": "2027-02-23",
+   "fin": null,
+   "horaires": null,
+   "tarif": null,
+   "description": "Exposition d’associations de photographes martiniquais.",
+   "statut": "a_confirmer",
+   "note": "Annoncée au programme de l’OMDAC, qui peut changer chaque mois. Date de fin et horaires non publiés : vérifier avant d’y aller.",
+   "sources": [
+    "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2027-omdac-quartiers-fdf",
+   "titre": "Évolution et vie sociale des quartiers de Fort-de-France",
+   "artistes": [],
+   "type": "photo",
+   "lieu": "OMDAC",
+   "commune": "Fort-de-France",
+   "adresse": "Rue de la Pointe Simon",
+   "lat": null,
+   "lng": null,
+   "debut": "2027-03-13",
+   "fin": null,
+   "horaires": null,
+   "tarif": null,
+   "description": "Les quartiers de Fort-de-France racontés par les photos.",
+   "statut": "a_confirmer",
+   "note": "Annoncée au programme de l’OMDAC, qui peut changer chaque mois. Date de fin et horaires non publiés : vérifier avant d’y aller.",
+   "sources": [
+    "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2027-omdac-materiel-photo",
+   "titre": "Matériel photo",
+   "artistes": [],
+   "type": "photo",
+   "lieu": "OMDAC",
+   "commune": "Fort-de-France",
+   "adresse": "Rue de la Pointe Simon",
+   "lat": null,
+   "lng": null,
+   "debut": "2027-03-20",
+   "fin": null,
+   "horaires": null,
+   "tarif": null,
+   "description": "Exposition de matériel photographique.",
+   "statut": "a_confirmer",
+   "note": "Annoncée au programme de l’OMDAC, qui peut changer chaque mois. Date de fin et horaires non publiés : vérifier avant d’y aller.",
+   "sources": [
+    "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2027-omdac-collective-avril",
+   "titre": "Exposition collective de photographes martiniquais",
+   "artistes": [],
+   "type": "photo",
+   "lieu": "OMDAC",
+   "commune": "Fort-de-France",
+   "adresse": "Rue de la Pointe Simon",
+   "lat": null,
+   "lng": null,
+   "debut": "2027-04-13",
+   "fin": null,
+   "horaires": null,
+   "tarif": null,
+   "description": "Exposition collective, dans le cadre du bicentenaire de la photographie.",
+   "statut": "a_confirmer",
+   "note": "Annoncée au programme de l’OMDAC, qui peut changer chaque mois. Date de fin et horaires non publiés : vérifier avant d’y aller.",
+   "sources": [
+    "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2027-omdac-retrospective",
+   "titre": "Rétrospective de l’OMDAC",
+   "artistes": [],
+   "type": "photo",
+   "lieu": "OMDAC",
+   "commune": "Fort-de-France",
+   "adresse": "Rue de la Pointe Simon",
+   "lat": null,
+   "lng": null,
+   "debut": "2027-04-20",
+   "fin": null,
+   "horaires": null,
+   "tarif": null,
+   "description": "Exposition rétrospective de l’OMDAC.",
+   "statut": "a_confirmer",
+   "note": "Annoncée au programme de l’OMDAC, qui peut changer chaque mois. Date de fin et horaires non publiés : vérifier avant d’y aller.",
+   "sources": [
+    "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2027-omdac-grands-reportages",
+   "titre": "Grands reportages",
+   "artistes": [],
+   "type": "photo",
+   "lieu": "OMDAC",
+   "commune": "Fort-de-France",
+   "adresse": "Rue de la Pointe Simon",
+   "lat": null,
+   "lng": null,
+   "debut": "2027-05-12",
+   "fin": null,
+   "horaires": null,
+   "tarif": null,
+   "description": "Exposition consacrée aux grands reportages.",
+   "statut": "a_confirmer",
+   "note": "Annoncée au programme de l’OMDAC, qui peut changer chaque mois. Date de fin et horaires non publiés : vérifier avant d’y aller.",
+   "sources": [
+    "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2027-omdac-salon-caribeen",
+   "titre": "Salon caribéen de la photo",
+   "artistes": [],
+   "type": "photo",
+   "lieu": "OMDAC",
+   "commune": "Fort-de-France",
+   "adresse": "Rue de la Pointe Simon",
+   "lat": null,
+   "lng": null,
+   "debut": "2027-06-15",
+   "fin": null,
+   "horaires": null,
+   "tarif": null,
+   "description": "Salon consacré à la photo dans la Caraïbe.",
+   "statut": "a_confirmer",
+   "note": "Annoncée au programme de l’OMDAC, qui peut changer chaque mois. Date de fin et horaires non publiés : vérifier avant d’y aller.",
+   "sources": [
+    "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2026-paris-noir",
+   "titre": "Paris noir. Traversées, détours, retours",
+   "artistes": [],
+   "type": "arts_visuels",
+   "lieu": "Fondation Clément",
+   "commune": "Le François",
+   "adresse": "Habitation Clément",
+   "lat": null,
+   "lng": null,
+   "debut": "2026-12-12",
+   "fin": "2027-03-14",
+   "horaires": "Tous les jours, 9 h à 18 h 30. Visites commentées du lundi au samedi à 16 h 30, dimanche à 10 h.",
+   "tarif": "Gratuit (la visite de l’habitation et du jardin est payante)",
+   "description": "Environ 250 œuvres d’une centaine d’artistes noirs passés par Paris, des années 1950 aux années 1980. Version martiniquaise de l’exposition du Centre Pompidou de 2025.",
+   "statut": "confirmee",
+   "note": "Surtout peinture et sculpture ; le photographe Gérald Bloncourt est cité. Un agenda parle d’une réservation en ligne.",
+   "sources": [
+    "https://www.fondation-clement.org/expositions/paris-noir-traversees-detours-retours/",
+    "https://972.agendaculturel.fr/exposition/le-francois/paris-noir-traversees-detours-retours.html"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2026-au-dela-du-seuil",
+   "titre": "Au-delà du seuil / habiter l’instable",
+   "artistes": [
+    "Habdaphaï"
+   ],
+   "type": "arts_visuels",
+   "lieu": "Hall de la mairie",
+   "commune": "Saint-Pierre",
+   "adresse": "35 rue Caylus",
+   "lat": null,
+   "lng": null,
+   "debut": "2026-12-18",
+   "fin": "2027-02-11",
+   "horaires": null,
+   "tarif": "Gratuit",
+   "description": "Images numériques composées à partir de photos, sur l’habitat précaire et l’instabilité.",
+   "statut": "confirmee",
+   "note": "Horaires non publiés : sans doute ceux de la mairie, à vérifier.",
+   "sources": [
+    "https://972.agendaculturel.fr/exposition/saint-pierre/au-dela-du-seuil-habiter-l-instable.html",
+    "https://www.madinin-art.net/a-la-loupe-habdaphai-deux-expositions-a-ne-pas-manquer/"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2026-traversee-enracinement",
+   "titre": "Traversée à l’enracinement",
+   "artistes": [
+    "Habdaphaï",
+    "Solen Cap",
+    "Martine Baker",
+    "Flavio Délice Désir"
+   ],
+   "type": "arts_visuels",
+   "lieu": "ATACM, Ateliers d’Art Contemporain du Marin",
+   "commune": "Le Marin",
+   "adresse": "Route de Cap Macré, ancienne école du Cap",
+   "lat": null,
+   "lng": null,
+   "debut": "2026-12-15",
+   "fin": "2027-01-31",
+   "horaires": "Vendredi et samedi, 14 h à 17 h. Sur rendez-vous les autres jours.",
+   "tarif": null,
+   "description": "Petite rétrospective d’Habdaphaï, de 1986 à 1994, entre Paris et la Martinique, avec trois artistes associés.",
+   "statut": "confirmee",
+   "note": null,
+   "sources": [
+    "https://www.madinin-art.net/traversee-a-lenracinement/"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2026-mini-formats-avents",
+   "titre": "Mini formats des Avents",
+   "artistes": [],
+   "type": "arts_visuels",
+   "lieu": "Port de plaisance de l’Étang Z’Abricots, bâtiment Perle",
+   "commune": "Fort-de-France",
+   "adresse": null,
+   "lat": null,
+   "lng": null,
+   "debut": "2026-12-18",
+   "fin": "2027-01-25",
+   "horaires": null,
+   "tarif": null,
+   "description": "Exposition collective de petits formats par l’association Diversalité, en hommage à Victor Anicet.",
+   "statut": "confirmee",
+   "note": "Horaires non publiés.",
+   "sources": [
+    "https://972.agendaculturel.fr/exposition/fort-de-france/mini-formats-des-avents.html"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2027-ce-que-vos-yeux-entendent",
+   "titre": "Ce que vos yeux entendent",
+   "artistes": [
+    "Margot Asphe"
+   ],
+   "type": "arts_visuels",
+   "lieu": "Bibliothèque Schoelcher",
+   "commune": "Fort-de-France",
+   "adresse": null,
+   "lat": null,
+   "lng": null,
+   "debut": "2027-01-05",
+   "fin": "2027-01-30",
+   "horaires": null,
+   "tarif": null,
+   "description": "Une trentaine de toiles sur le lien entre couleurs et sons, avec des planches explicatives.",
+   "statut": "confirmee",
+   "note": "Horaires non publiés.",
+   "sources": [
+    "https://972.agendaculturel.fr/exposition/fort-de-france/ce-que-vos-yeux-entendent.html"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2026-histoires-communes",
+   "titre": "Histoires communes",
+   "artistes": [
+    "Iskias"
+   ],
+   "type": "arts_visuels",
+   "lieu": "Le Patio 19",
+   "commune": "Fort-de-France",
+   "adresse": "19 rue Garnier Pagès",
+   "lat": null,
+   "lng": null,
+   "debut": null,
+   "fin": null,
+   "horaires": "Annoncé de 9 h à 23 h 30 le 2 janvier",
+   "tarif": null,
+   "description": "Dix-huit estampes sur des communes de Martinique, première étape d’un projet sur les 34 communes.",
+   "statut": "a_confirmer",
+   "note": "Des agendas l’affichent le 26 décembre, le 2 et le 23 janvier, sans date de début ni de fin.",
+   "sources": [
+    "https://oazis.app/evenements/exposition-histoires-communes-par-iskias-au-patio-19-fort-fort-de-france-2027-01-02",
+    "https://www.buzzmagmartinique.com/evenement/exposition-histoires-communes-par-iskias-au-patio-19-fort-de-france/2027-01-02/"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2026-murmures",
+   "titre": "Murmures",
+   "artistes": [],
+   "type": "arts_visuels",
+   "lieu": "C’Cyl Arts Galerie",
+   "commune": "Fort-de-France",
+   "adresse": "21 boulevard de Verdun",
+   "lat": null,
+   "lng": null,
+   "debut": "2026-12-18",
+   "fin": "2027-01-02",
+   "horaires": "Mercredi au samedi, 10 h à 17 h",
+   "tarif": null,
+   "description": "Parcours d’œuvres originales. La source ne précise ni les artistes ni la technique.",
+   "statut": "confirmee",
+   "note": null,
+   "sources": [
+    "https://972.agendaculturel.fr/exposition/fort-de-france/murmures.html"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2026-tout-en-couleurs",
+   "titre": "Tout en couleurs et lâcher prise",
+   "artistes": [],
+   "type": "arts_visuels",
+   "lieu": "O’Lokal, Vilaj Péyi",
+   "commune": "Le Lamentin",
+   "adresse": "Habitation Carrère",
+   "lat": null,
+   "lng": null,
+   "debut": "2026-12-18",
+   "fin": "2027-01-02",
+   "horaires": "Du mardi au samedi",
+   "tarif": null,
+   "description": "Créations d’artistes martiniquais dans un concept-store.",
+   "statut": "confirmee",
+   "note": "Heures d’ouverture non publiées.",
+   "sources": [
+    "https://972.agendaculturel.fr/exposition/le-lamentin/tout-en-couleurs-et-lacher-prise.html"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2026-a-la-loupe",
+   "titre": "À la loupe !",
+   "artistes": [
+    "Collectif PABE"
+   ],
+   "type": "arts_visuels",
+   "lieu": "Créole Arts Café",
+   "commune": "Saint-Pierre",
+   "adresse": "103 rue Victor Hugo",
+   "lat": null,
+   "lng": null,
+   "debut": "2026-11-07",
+   "fin": "2026-12-31",
+   "horaires": "Lundi au samedi, 10 h à 15 h",
+   "tarif": null,
+   "description": "Dix-huit artistes autour du minuscule : petits tableaux, boîtes, collages et objets miniatures.",
+   "statut": "confirmee",
+   "note": null,
+   "sources": [
+    "https://972.agendaculturel.fr/exposition/saint-pierre/a-la-loupe.html",
+    "https://www.madinin-art.net/a-la-loupe-habdaphai-deux-expositions-a-ne-pas-manquer/"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2026-rhizomes-caribeens",
+   "titre": "Rhizomes caribéens",
+   "artistes": [],
+   "type": "arts_visuels",
+   "lieu": "Tropiques Atrium, galerie André Arsenec",
+   "commune": "Fort-de-France",
+   "adresse": null,
+   "lat": null,
+   "lng": null,
+   "debut": "2026-12-08",
+   "fin": "2026-12-31",
+   "horaires": "Horaires habituels des expositions : mardi au vendredi 13 h à 18 h, samedi 10 h à 13 h",
+   "tarif": "Gratuit",
+   "description": "Treize jeunes artistes en fin de cinquième année au Campus Caribéen des Arts.",
+   "statut": "confirmee",
+   "note": "Horaires de fin d’année à vérifier.",
+   "sources": [
+    "https://tropiques-atrium.fr/scene-nationale/events/arts-visuels-rhizomes-caribeens/"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2026-news-de-la-maf",
+   "titre": "Les news de la MAF",
+   "artistes": [
+    "Collectif ZOT"
+   ],
+   "type": "arts_visuels",
+   "lieu": "Tropiques Atrium, galerie Jean-Paul Césaire",
+   "commune": "Fort-de-France",
+   "adresse": null,
+   "lat": null,
+   "lng": null,
+   "debut": "2026-12-08",
+   "fin": "2026-12-31",
+   "horaires": "Horaires habituels des expositions : mardi au vendredi 13 h à 18 h, samedi 10 h à 13 h",
+   "tarif": "Gratuit",
+   "description": "Installations, vidéo et son, à partir d’un travail avec des femmes détenues à Rémire-Montjoly, en Guyane.",
+   "statut": "confirmee",
+   "note": "Horaires de fin d’année à vérifier.",
+   "sources": [
+    "https://www.madinin-art.net/les-news-de-la-maf-une-exposition-a-decouvrir-jusquau-31-decembre/",
+    "https://972.agendaculturel.fr/exposition/fort-de-france/les-news-de-la-maf-1.html"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2026-emergence-vivant",
+   "titre": "Émergence et variations du vivant",
+   "artistes": [
+    "PriscArt"
+   ],
+   "type": "arts_visuels",
+   "lieu": "Bibliothèque Schoelcher",
+   "commune": "Fort-de-France",
+   "adresse": null,
+   "lat": null,
+   "lng": null,
+   "debut": "2026-12-03",
+   "fin": "2026-12-31",
+   "horaires": null,
+   "tarif": null,
+   "description": "Une vingtaine de toiles aux formes organiques, inspirées des cycles de la nature.",
+   "statut": "confirmee",
+   "note": "Horaires non publiés.",
+   "sources": [
+    "https://972.agendaculturel.fr/exposition/fort-de-france/emergence-et-variations-du-vivant.html",
+    "https://www.madinin-art.net/%f0%9f%8c%bf-emergences-et-variations-du-vivant/"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2026-portraits-paysages-antilles",
+   "titre": "Portraits et paysages des Antilles",
+   "artistes": [
+    "Jacques Allonsius",
+    "Henri Matisse"
+   ],
+   "type": "patrimoine",
+   "lieu": "Musée régional d’histoire et d’ethnographie",
+   "commune": "Fort-de-France",
+   "adresse": "10 boulevard du Général de Gaulle",
+   "lat": null,
+   "lng": null,
+   "debut": null,
+   "fin": null,
+   "horaires": "Lundi, mercredi, jeudi et vendredi 8 h 30 à 17 h, mardi 14 h à 17 h, samedi 8 h à 12 h 30",
+   "tarif": null,
+   "description": "Œuvres récemment acquises par des collections publiques et privées.",
+   "statut": "a_confirmer",
+   "note": "Encore affichée par un agenda fin février 2027, sans date de fin.",
+   "sources": [
+    "https://oazis.app/evenements/visite-du-musee-d-histoire-et-d-ethnographie-fort-de-france-fort-de-france-2027-02-26"
+   ],
+   "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "ex-2026-changement-climatique",
+   "titre": "Changement climatique",
+   "artistes": [],
+   "type": "autre",
+   "lieu": "Musée de La Pagerie",
+   "commune": "Les Trois-Îlets",
+   "adresse": "Domaine de La Pagerie",
+   "lat": null,
+   "lng": null,
+   "debut": null,
+   "fin": null,
+   "horaires": "Mardi au dimanche, 9 h à 16 h",
+   "tarif": null,
+   "description": "Exposition pour comprendre les causes et les effets du dérèglement climatique.",
+   "statut": "a_confirmer",
+   "note": "Dates contradictoires : des agendas l’affichent jusqu’en février 2027, mais leur texte dit « du 5 au 26 juin ».",
+   "sources": [
+    "https://oazis.app/evenements/exposition-changement-climatique-au-musee-de-la-pagerie-les-les-trois-ilets-2027-02-17",
+    "https://www.buzzmagmartinique.com/evenement/exposition-changement-climatique-au-musee-de-la-pagerie-les-trois-ilets-2-3/2027-01-27/"
+   ],
+   "verifie_le": "2026-12-26"
+  }
+ ],
+ "lieux": [
+  {
+   "nom": "OMDAC",
+   "commune": "Fort-de-France",
+   "lien": "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027",
+   "note": "Programme du bicentenaire de la photographie jusqu’en août 2027 : expositions, ateliers et conférences photo."
+  },
+  {
+   "nom": "Fondation Clément",
+   "commune": "Le François",
+   "lien": "https://www.fondation-clement.org/programme/",
+   "note": "Grandes expositions d’art contemporain, entrée gratuite."
+  },
+  {
+   "nom": "Tropiques Atrium",
+   "commune": "Fort-de-France",
+   "lien": "https://tropiques-atrium.fr/scene-nationale/expositions/",
+   "note": "Deux galeries. Rien d’annoncé après le 31 décembre 2026 pour l’instant."
+  },
+  {
+   "nom": "Archives territoriales de Martinique",
+   "commune": "Fort-de-France",
+   "lien": "https://www.madinin-art.net/fernand-bibas-lhomme-qui-photographiait-la-martinique/",
+   "note": "Ont montré les photos de Fernand Bibas jusqu’au 18 décembre 2026."
+  },
+  {
+   "nom": "Bibliothèque Schoelcher",
+   "commune": "Fort-de-France",
+   "lien": "https://972.agendaculturel.fr/exposition/fort-de-france/ce-que-vos-yeux-entendent.html",
+   "note": "Une nouvelle exposition presque chaque mois."
+  },
+  {
+   "nom": "ATACM, Ateliers d’Art Contemporain du Marin",
+   "commune": "Le Marin",
+   "lien": "https://www.madinin-art.net/traversee-a-lenracinement/",
+   "note": "Lieu d’art contemporain tenu par l’association Ôdis7."
+  },
+  {
+   "nom": "Créole Arts Café",
+   "commune": "Saint-Pierre",
+   "lien": "https://972.agendaculturel.fr/exposition/saint-pierre/a-la-loupe.html",
+   "note": "Café et galerie, expositions collectives."
+  },
+  {
+   "nom": "C’Cyl Arts Galerie",
+   "commune": "Fort-de-France",
+   "lien": "https://972.agendaculturel.fr/exposition/fort-de-france/murmures.html",
+   "note": "Galerie, ouverte du mercredi au samedi."
+  },
+  {
+   "nom": "Le Patio 19",
+   "commune": "Fort-de-France",
+   "lien": "https://oazis.app/lieux/le-patio-19",
+   "note": "Café culturel qui accueille des expositions."
+  },
+  {
+   "nom": "Centre d’interprétation Paul Gauguin",
+   "commune": "Le Carbet",
+   "lien": "https://www.buzzmagmartinique.com/evenement/exposition-au-centre-dinterpretation-paul-gauguin-le-carbet-2-3-2/2027-01-27/",
+   "note": "Salle d’expositions temporaires d’artistes locaux et caribéens, entrée gratuite."
+  },
+  {
+   "nom": "Agenda culturel de Martinique",
+   "commune": "Toute l’île",
+   "lien": "https://972.agendaculturel.fr/exposition/",
+   "note": "Liste les expositions de toute l’île."
+  },
+  {
+   "nom": "Madinin’Art",
+   "commune": "Toute l’île",
+   "lien": "https://www.madinin-art.net/cat/art-plastic/",
+   "note": "Articles et critiques sur les arts plastiques."
+  }
+ ],
+ "appels": [
+  {
+   "titre": "Archipelinks, résidences de médiation dans la Caraïbe",
+   "commune": "Le Saint-Esprit",
+   "lien": "https://www.buzzmagmartinique.com/les-coulisses-de-nouveaux-horizons-pour-la-creation-en-2027/",
+   "date_limite": "2027-01-04",
+   "note": "Appel du CCR Les Coulisses pour des artistes, pas réservé à la photo."
+  },
+  {
+   "titre": "Proposer une exposition à l’OMDAC",
+   "commune": "Fort-de-France",
+   "lien": "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027",
+   "date_limite": null,
+   "note": "L’OMDAC dit accueillir des propositions pour son programme du bicentenaire de la photographie. Contacts sur sa page."
+  }
+ ]
+}
