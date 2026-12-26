@@ -33,9 +33,9 @@ const OBJECTIFS = ['0,5x', '1x', '2x', '3x', 'Macro', 'Longue-vue', 'Objectif aj
 
 // notes : images à faire (todo), réglages réussis (regl) et entretien (soin). Pour SOINS, seule la version notée ou modifiée est gardée.
 let notes = [];
-const cleanNotes = a => (Array.isArray(a) ? a : []).filter(x => x && x.id && ['todo', 'regl', 'soin'].includes(x.k) && (x.n || x.del)).map(x => ({
+const cleanNotes = a => (Array.isArray(a) ? a : []).filter(x => x && x.id && ['todo', 'regl', 'soin', 'prog'].includes(x.k) && (x.n || x.del)).map(x => ({
   id: String(x.id), k: x.k, n: String(x.n || ''), l: String(x.l || ''), mo: ids(x.mo).map(Number).filter(m => m >= 1 && m <= 12), g: x.g ? usage(x.g) : '', app: String(x.app || ''),
-  ob: ids(x.ob), s: String(x.s || ''), d: isDay(x.d), v: x.v ? 1 : 0, ev: Number(x.ev) || 0, m: String(x.m || ''), pics: cleanPics(x.pics), t: Number(x.t) || 0, ...(x.del ? { del: 1 } : {}) }));
+  ob: ids(x.ob), s: String(x.s || ''), d: isDay(x.d), v: x.v ? 1 : 0, ev: Number(x.ev) || 0, m: String(x.m || ''), pics: cleanPics(x.pics), t: Number(x.t) || 0, ...(x.k === 'prog' ? { du: isDay(x.du), st: x.st === 'passe' ? 'passe' : '' } : {}), ...(x.del ? { del: 1 } : {}) }));
 const setNotes = (n, msg) => commit(items, msg, tips, obs, art, jeux, prets, sorties, n);
 const notesDe = k => notes.filter(x => x.k === k && !x.del);
 const soins = () => { const m = new Map(notes.map(x => [x.id, x])); return [...SOINS.map(x => m.get(x.id) || { ...x, k: 'soin', pics: [], d: '', t: 0 }), ...notes.filter(x => x.k === 'soin' && !SOINS.some(s => s.id === x.id))].filter(x => !x.del) };
@@ -49,6 +49,25 @@ const etatSoin = x => {
   if (!x.ev) return [0, 'Fait le ' + day(x.d)];
   const n = plusTard(x.d, x.ev); return n <= today() ? [1, 'À refaire, fait le ' + day(x.d)] : [0, 'Fait le ' + day(x.d) + ', à refaire le ' + day(n)]
 };
+
+/* Programme de reprise. Une semaine non faite n'est jamais « en retard » : elle reste disponible quand on veut. */
+const semaines = () => { const m = new Map(notes.map(x => [x.id, x])); return PROGRAMME.map((p, i) => { const o = m.get(p.id); return { ...p, k: 'prog', no: i + 1, nt: o, v: o?.v || 0, d: o?.d || '', st: o?.st || '', du: o?.du || plusTard(DEBUT, i * 7), pics: o?.pics || [], b: o?.m || '' } }) };
+const finProg = x => { const f = plusTard(x.du, 6); return x.fin > f ? x.fin : f };
+const etapeDe = x => { const t = today(); return x.v ? 'fait' : x.st === 'passe' ? 'libre' : t < x.du ? 'apres' : t > finProg(x) ? 'libre' : 'ici' };
+const sansAn = d => day(d).replace(/ \d{4}$/, '');
+const quandProg = x => ({ fait: 'Faite' + (x.d ? ' le ' + sansAn(x.d) : ''), libre: 'Quand tu veux', ici: 'Cette semaine, jusqu’au ' + sansAn(finProg(x)), apres: `Du ${sansAn(x.du)} au ${sansAn(finProg(x))}` })[etapeDe(x)];
+const majProg = (id, f, msg) => { const x = semaines().find(s => s.id === id), y = scrollY; setNotes(putIn(notes, cleanNotes([{ ...(x.nt || { id, k: 'prog', n: x.n, du: x.du }), ...f(x), t: Date.now() }])[0]), msg); scrollTo(0, y) };
+const materielDe = x => x.m.map(([n, re]) => items.find(i => i.l === 'sac' && !i.lent && i.c !== 'sacs' && new RegExp(re).test(norm(i.n)))?.n || n + ', si tu en as');
+const carteProg = (x, on) => {
+  const e = etapeDe(x), d = games().find(g => g.id === x.f), l = x.l && spots().find(s => s.id === x.l), mat = materielDe(x);
+  return `<details class="cal" ${pli('w-' + x.id, on)}><summary>${thumb(x) ? tile(x, x.n) : `<i class="noimg num" aria-hidden="true">${x.no}</i>`}<span>${esc(x.n)}<small>${esc(quandProg(x))}</small></span></summary><div class="in"><p><b>La technique</b><br>${esc(x.t)}</p><p><b>La sortie</b><br>${esc(x.a && (e === 'libre' || x.fin && today() > x.fin) ? x.a : x.o)}</p>${x.b ? `<p><b>Mon bilan</b><br>${esc(x.b)}</p>` : ''}<ul class="ideas">${x.e.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p><b>À emporter</b><br>${esc(['Ton iPhone', ...mat].join(', '))}.</p>${d ? `<p><b>Le défi, si tu as envie</b><br>${esc(d.n)}</p>` : ''}${e === 'fait' ? '' : x.fx ? `<p class="soft">${esc(x.fx)} Tu peux passer la semaine et faire ceci plus tard : ${esc(x.a.replace(/^./, c => c.toLowerCase()))}</p>` : ''}` +
+    `<div class="acts" style="padding:0"><button class="buy" data-note="${x.id}">${e === 'fait' ? 'Mon bilan' : 'C’est fait'}</button><button data-guide="${x.g}">Guide ${esc(gname(x.g))}</button><button data-sacpour="${x.u}">Préparer mon sac</button>${d ? `<button data-defi="${d.id}">Voir le défi</button>` : ''}${l ? `<button data-art="${l.id}">${esc(l.n)}</button>` : ''}${x.pres ? '<button data-go="pres">Autour de moi</button>' : ''}${e === 'ici' || e === 'apres' ? `${x.fx ? '' : `<button data-decale="${x.id}">Décaler</button>`}<button data-passe="${x.id}">Passer</button>` : ''}${x.st === 'passe' && !x.v ? `<button data-reprend="${x.id}">Remettre à sa date</button>` : ''}</div></div></details>`
+};
+function viewProg() {
+  const S = semaines(), de = e => S.filter(x => etapeDe(x) === e).sort((a, b) => a.du.localeCompare(b.du)), faites = de('fait'), bloc = (t, r, on, s) => r.length ? `<h2>${t}</h2>${s ? `<p class="lead">${s}</p>` : ''}${r.map(x => carteProg(x, on)).join('')}` : '';
+  return `<p class="lead">Huit semaines, une petite sortie et une seule technique à la fois. Passe ou décale ce que tu veux : rien n’est jamais en retard.</p><div class="stat"><div><b>${faites.length === 8 ? 'Programme terminé, bravo !' : 'Semaines faites'}</b><span>${faites.length} sur 8</span></div><div class="gauge"><i style="width:${faites.length / 8 * 100}%"></i></div></div>` +
+    bloc('En ce moment', de('ici'), true) + bloc(de('ici').length || faites.length ? 'Ensuite' : 'Bientôt', de('apres'), false) + bloc('Quand tu veux', de('libre'), false, 'Sans date : fais-les le jour où tu en as envie.') + bloc('Faites', faites, false)
+}
 
 /* Pages de l'accueil */
 const outilsHome = () => {
@@ -90,6 +109,7 @@ function chercher(q) {
     const max = deplie.has(id) ? 200 : 4; T.push([r.filter(x => colle(re, x.t)).length ? 1 : 0, `<h2>${titre}</h2>${html(r.slice(0, max))}${r.length > max ? `<button class="plus" data-deplie="${id}">Voir les ${r.length}</button>` : ''}`])
   }, ul = f => r => `<ul>${r.map(x => f(x.o)).join('')}</ul>`;
   add('note', 'Mes notes', [...notesDe('todo'), ...notesDe('regl'), ...soins()].map(o => ({ o, t: o.n, x: [o.l, o.m, o.s, o.app, ...(o.ob || []), o.g && gname(o.g)] })), ul(ligneNote));
+  add('prog', 'Programme', semaines().map(o => ({ o, t: o.n, x: [o.t, o.o, o.b, ...o.e] })), ul(o => row('data-go="prog"', poster('prog'), o.n, `<span>${esc(quandProg(o))}</span>`)));
   add('mat', 'Matériel', items.map(o => ({ o, t: o.n, x: [o.m, o.lent?.w, ...o.g.map(gname)] })), ul(o => row(`data-objet="${esc(o.id)}"`, tile(o, o.n), o.n, `<span>${{ sac: 'Mon matériel', envie: 'Envies', cours: 'Formations', inspi: 'Inspirations' }[o.l]}${o.lent ? ', prêté à ' + esc(o.lent.w) : ''}</span>`)));
   add('tip', 'Astuces', guide().map(o => ({ o, t: o.s, x: [o.r, o.i, gname(o.g), ASTUCES.find(a => a.id === o.id)?.k] })), r => r.map(({ o }) => `<details class="cal"><summary><span>${esc(o.s)}<small>${esc(gname(o.g))}</small></span></summary><div class="tip">${o.r.split('\n').filter(l => l.trim()).map(l => `<p>${esc(l)}</p>`).join('')}<div class="acts" style="padding:0"><button data-guide="${esc(o.g)}">Ouvrir le guide ${esc(gname(o.g))}</button></div></div></details>`).join(''));
   add('sp', 'Faune et flore', wild().map(o => ({ o, t: [o.n, o.k].join(' '), x: [o.s, o.d, o.o?.m] })), ul(o => row(`data-sp="${esc(o.id)}"`, o.own ? tile(o.o, o.n) : `<img src="${pic(o.id)}" alt="" width="64" height="64" loading="lazy">`, o.n, `<span>${esc(GROUPS.find(g => g[0] === o.g)?.[1] || '')}${o.o?.v ? ', déjà vue' : ''}</span>`)));
@@ -163,23 +183,24 @@ const blocIdee = () => {
 // Rappels courts de l'Accueil : une ligne au plus pour chacun.
 const rappels = () => {
   const s = soins().filter(x => etatSoin(x)[0]), t = notesDe('todo').filter(x => !x.v && x.mo.includes(new Date().getMonth() + 1));
-  return (t.length ? row('data-go="todo"', poster('todo'), n1(t.length, 'image') + ' à faire ce mois-ci', `<span>${esc(t.slice(0, 2).map(x => x.n).join(', '))}</span>`) : '') + (s.length ? row('data-go="soin"', poster('soin'), 'Entretien à faire', `<span>${esc(s.slice(0, 2).map(x => x.n).join(', '))}${s.length > 2 ? '…' : ''}</span>`) : '')
+  const S = semaines(), w = S.find(x => etapeDe(x) === 'ici') || S.filter(x => etapeDe(x) === 'apres' && x.du <= plusTard(today(), 7)).sort((a, b) => a.du.localeCompare(b.du))[0];
+  return (w ? row('data-go="prog"', poster('prog'), 'Programme : ' + w.n.replace(/^./, c => c.toLowerCase()), `<span>${esc(quandProg(w))}</span>`) : '') + (t.length ? row('data-go="todo"', poster('todo'), n1(t.length, 'image') + ' à faire ce mois-ci', `<span>${esc(t.slice(0, 2).map(x => x.n).join(', '))}</span>`) : '') + (s.length ? row('data-go="soin"', poster('soin'), 'Entretien à faire', `<span>${esc(s.slice(0, 2).map(x => x.n).join(', '))}${s.length > 2 ? '…' : ''}</span>`) : '')
 };
 
 /* Fiche commune aux trois sortes de notes */
 let mcur = null, mk = 'todo';
-const MT = { todo: ['Une image à faire', 'Mon image à faire', 'L’image que tu imagines', 'Ex. yole face au Diamant au lever du soleil'], regl: ['Noter mes réglages', 'Mes réglages', 'Quelle photo ?', 'Ex. cascade lisse au Saut du Gendarme'], soin: ['Ajouter un entretien', 'Entretien', 'Que faut-il faire ?', 'Ex. nettoyer la housse'] };
+const MT = { todo: ['Une image à faire', 'Mon image à faire', 'L’image que tu imagines', 'Ex. yole face au Diamant au lever du soleil'], regl: ['Noter mes réglages', 'Mes réglages', 'Quelle photo ?', 'Ex. cascade lisse au Saut du Gendarme'], prog: ['', '', '', ''], soin: ['Ajouter un entretien', 'Entretien', 'Que faut-il faire ?', 'Ex. nettoyer la housse'] };
 function openNote(id, k = 'todo') {
-  const x = id ? (notes.find(n => n.id === id) || soins().find(n => n.id === id)) : null; mcur = x; mk = x?.k || k; const v = x || { n: '', l: '', mo: [], g: '', app: '', ob: [], s: '', d: mk === 'regl' ? today() : '', v: 0, ev: mk === 'soin' ? 30 : 0, m: '', pics: [] }, T = mk === 'todo', R = mk === 'regl', S = mk === 'soin';
-  $('mtitle').textContent = MT[mk][x ? 1 : 0]; $('m-nl').textContent = MT[mk][2]; $('m-n').placeholder = MT[mk][3]; $('m-n').value = v.n;
-  $('m-ll').hidden = S; $('m-l').value = v.l || ''; $('m-mof').hidden = !T; chipSet('m-mo', MOIS.map((n, i) => [String(i + 1), n]), (v.mo || []).map(String));
-  $('m-gl').hidden = S; $('m-g').innerHTML = '<option value="">Choisir</option>' + [...new Set([...GENRES.filter(g => USAGES.includes(g) || ['feux', 'orage'].includes(g[0])).map(g => g[0]), ...own(), ...(v.g ? [v.g] : [])])].map(k => `<option value="${esc(k)}">${esc(gname(k))}</option>`).join(''); $('m-g').value = v.g || '';
+  const x = id ? (notes.find(n => n.id === id) || soins().find(n => n.id === id) || semaines().filter(n => n.id === id).map(n => cleanNotes([{ ...n, l: '', g: '', m: '' }])[0])[0]) : null; mcur = x; mk = x?.k || k; const v = x || { n: '', l: '', mo: [], g: '', app: '', ob: [], s: '', d: mk === 'regl' ? today() : '', v: 0, ev: mk === 'soin' ? 30 : 0, m: '', pics: [] }, T = mk === 'todo', R = mk === 'regl', S = mk === 'soin', P = mk === 'prog';
+  $('mtitle').textContent = P ? v.n : MT[mk][x ? 1 : 0]; $('m-nw').hidden = P; $('m-nl').textContent = MT[mk][2]; $('m-n').placeholder = MT[mk][3]; $('m-n').value = v.n;
+  $('m-ll').hidden = S || P; $('m-l').value = v.l || ''; $('m-mof').hidden = !T; chipSet('m-mo', MOIS.map((n, i) => [String(i + 1), n]), (v.mo || []).map(String));
+  $('m-gl').hidden = S || P; $('m-g').innerHTML = '<option value="">Choisir</option>' + [...new Set([...GENRES.filter(g => USAGES.includes(g) || ['feux', 'orage'].includes(g[0])).map(g => g[0]), ...own(), ...(v.g ? [v.g] : [])])].map(k => `<option value="${esc(k)}">${esc(gname(k))}</option>`).join(''); $('m-g').value = v.g || '';
   $('m-regl').hidden = !R; $('m-app').value = v.app || ''; chipSet('m-ob', [...new Set([...OBJECTIFS, ...(v.ob || [])])].map(o => [o, o]), v.ob || []); $('m-s').value = v.s || '';
   $('m-evl').hidden = !S; $('m-ev').value = String(v.ev || 0); if ($('m-ev').selectedIndex < 0) { $('m-ev').add(new Option(`Tous les ${v.ev} jours`, v.ev)); $('m-ev').value = String(v.ev) }
-  $('m-vl').hidden = !T; $('m-v').checked = !!v.v; $('m-dt').textContent = T ? 'Réalisée le' : S ? 'Fait la dernière fois le' : 'Date'; $('m-d').value = v.d || ''; $('m-dl').hidden = T && !v.v;
-  $('m-ml').textContent = R ? 'La prochaine fois' : S ? 'Comment faire' : 'Mes notes'; $('m-m').placeholder = R ? 'Ce que tu referais, ce que tu changerais…' : T ? 'Lumière, heure, matériel, qui contacter…' : ''; $('m-m').value = v.m || '';
+  $('m-vl').hidden = !T && !P; $('m-v').checked = P || !!v.v; if (P && !v.d) v.d = today(); $('m-dt').textContent = P ? 'Faite le' : T ? 'Réalisée le' : S ? 'Fait la dernière fois le' : 'Date'; $('m-d').value = v.d || ''; $('m-dl').hidden = T && !v.v;
+  $('m-ml').textContent = P ? 'Mon bilan' : R ? 'La prochaine fois' : S ? 'Comment faire' : 'Mes notes'; $('m-m').placeholder = P ? 'Ce qui a marché, ce qui a coincé, ce que tu veux refaire…' : R ? 'Ce que tu referais, ce que tu changerais…' : T ? 'Lumière, heure, matériel, qui contacter…' : ''; $('m-m').value = v.m || '';
   $('m-lieux').innerHTML = [...new Set([...spots().map(s => s.n), ...COMMUNES])].filter(Boolean).map(n => `<option value="${esc(n)}">`).join(''); $('m-applis').innerHTML = ['Appareil photo d’Apple', ...APPLIS.map(a => a[1])].map(n => `<option value="${esc(n)}">`).join('');
-  $('m-pb').hidden = S; box = 'm'; shots = [...v.pics || []]; drawShots(); $('merr').hidden = true; $('mdel').hidden = !x; $('note').showModal(); $('note').scrollTop = 0; if (!x) $('m-n').focus()
+  $('m-pb').hidden = S; box = 'm'; shots = [...v.pics || []]; drawShots(); $('merr').hidden = true; $('mdel').hidden = !x || P; $('note').showModal(); $('note').scrollTop = 0; if (!x) $('m-n').focus()
 }
 function initPlus() {
   $('m-ev').innerHTML = opts(RYTHMES);
@@ -187,9 +208,9 @@ function initPlus() {
   $('mclose').onclick = () => $('note').close();
   $('mform').onsubmit = e => {
     e.preventDefault(); if (busyPics) return; const n = $('m-n').value.trim(); if (!n) { $('merr').textContent = 'Écris un titre.'; $('merr').hidden = false; $('m-n').focus(); return }
-    const T = mk === 'todo', R = mk === 'regl', S = mk === 'soin', v = T && $('m-v').checked ? 1 : 0;
-    const x = cleanNotes([{ id: mcur?.id || uid(), k: mk, n, l: S ? '' : $('m-l').value.trim(), mo: T ? chipped('m-mo') : [], g: S ? '' : $('m-g').value, app: R ? $('m-app').value.trim() : '', ob: R ? chipped('m-ob') : [], s: R ? $('m-s').value.trim() : '', d: T && !v ? '' : $('m-d').value, v, ev: S ? $('m-ev').value : 0, m: $('m-m').value.trim(), pics: shots, t: Date.now() }])[0];
-    $('note').close(); if (!mcur && tab !== 'home') $('q').value = ''; setNotes(putIn(notes, x), T && v && !mcur?.v ? 'Bravo, image réalisée !' : 'Enregistré')
+    const T = mk === 'todo', R = mk === 'regl', S = mk === 'soin', P = mk === 'prog', v = (T || P) && $('m-v').checked ? 1 : 0;
+    const x = cleanNotes([{ id: mcur?.id || uid(), k: mk, n, du: mcur?.du, st: v ? '' : mcur?.st, l: S ? '' : $('m-l').value.trim(), mo: T ? chipped('m-mo') : [], g: S ? '' : $('m-g').value, app: R ? $('m-app').value.trim() : '', ob: R ? chipped('m-ob') : [], s: R ? $('m-s').value.trim() : '', d: (T || P) && !v ? '' : $('m-d').value, v, ev: S ? $('m-ev').value : 0, m: $('m-m').value.trim(), pics: shots, t: Date.now() }])[0];
+    $('note').close(); if (!mcur && tab !== 'home') $('q').value = ''; setNotes(putIn(notes, x), (T || P) && v && !mcur?.v ? P ? 'Bravo, semaine faite !' : 'Bravo, image réalisée !' : 'Enregistré')
   };
   $('mdel').onclick = () => { const x = mcur; $('note').close(); setNotes(SOINS.some(s => s.id === x.id) ? putIn(notes, { ...cleanNotes([x])[0], del: 1, pics: [], t: Date.now() }) : notes.filter(n => n.id !== x.id), 'Supprimé') };
   $('list').addEventListener('change', e => { if (e.target.id === 'depuis') { depuis = e.target.value; loin = loin2 = 10; if (!depuis && !ici) locate(); draw(); $('depuis').focus({ preventScroll: true }) } });
@@ -198,7 +219,10 @@ function initPlus() {
 // Boutons ajoutés par ce fichier ; renvoie vrai si le toucher est traité.
 const plusTap = d => {
   const garde = f => { const y = scrollY; f(); draw(); scrollTo(0, y) };
-  if (d.note) openNote(d.note); else if (d.neuf) openNote('', d.neuf); else if (d.fait) { const x = soins().find(s => s.id === d.fait); setNotes(putIn(notes, { ...cleanNotes([x])[0], d: today(), t: Date.now() }), 'Noté pour aujourd’hui') }
+  if (d.passe) majProg(d.passe, () => ({ st: 'passe' }), 'Passée. Elle t’attend dans « Quand tu veux ».');
+  else if (d.reprend) majProg(d.reprend, () => ({ st: '' }), 'Remise à sa date');
+  else if (d.decale) majProg(d.decale, () => ({ du: plusTard(semaines().map(s => s.du).sort().at(-1), 7) }), 'Décalée à la fin du programme');
+  else if (d.note) openNote(d.note); else if (d.neuf) openNote('', d.neuf); else if (d.fait) { const x = soins().find(s => s.id === d.fait); setNotes(putIn(notes, { ...cleanNotes([x])[0], d: today(), t: Date.now() }), 'Noté pour aujourd’hui') }
   else if (d.objet) { const x = items.find(i => i.id === d.objet); if (x) { go(x.l); open(x.id) } }
   else if (d.guide) { go('guide'); genre = d.guide; draw() } else if (d.deplie) garde(() => deplie.add(d.deplie)); else if (d.loin) garde(() => { if (d.loin === '1') loin += 10; else loin2 += 10 });
   else if ('locate' in d) { locate(); draw() } else if ('autre' in d) garde(() => { ideeN++; ideeOn = true }); else if (d.sacpour) { pack.g = [d.sacpour]; keep(PKEY, pack); go('prep') }
