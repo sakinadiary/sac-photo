@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mon sac photo</title>
-<meta name="claude:search" content="Application de poche pour ranger son matériel de photo sur iPhone et sa liste d’envies avec liens et prix. On filtre par usage (digiscopie, Voie lactée, portrait, paysage, sous l’eau, animaux, macro) grâce à des vignettes illustrées, on crée ses propres usages, on note à qui on a prêté un objet et quand, et une envie achetée passe dans le matériel d’un geste. Inventaire photo, gear list, wishlist.">
+<meta name="claude:search" content="Application de poche pour ranger son matériel de photo sur iPhone et sa liste d’envies avec liens et prix. On filtre par usage (digiscopie, Voie lactée, portrait, paysage, sous l’eau, animaux, macro) grâce à des vignettes illustrées, on crée ses propres usages, on note à qui on a prêté un objet et quand, et une envie achetée passe dans le matériel d’un geste. Un guide d’astuces de réglages modifiables complète chaque usage. Inventaire photo, gear list, wishlist.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sac photo">
@@ -51,10 +51,18 @@ li{border-bottom:1px solid var(--line);padding:4px 0}
 .acts{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:10px}
 .acts a,.acts button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;font-weight:600;font-size:16px;text-decoration:none;color:var(--ink);background:var(--field)}
 .acts .buy{background:var(--hotbg);color:#fff}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 0;font-weight:600;font-size:18px;line-height:1.25;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;margin-left:auto;margin-right:4px;width:9px;height:9px;border:solid var(--soft);border-width:0 2.5px 2.5px 0;rotate:45deg;translate:0 -3px}
+details[open] summary::after{rotate:225deg;translate:0 3px}
+.tip{padding:0 0 14px}.tip p{margin:0 0 10px;padding-left:18px;position:relative;overflow-wrap:anywhere}
+.tip p::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--hot)}
+.tip small{display:block;color:var(--soft);font-size:15px;margin-bottom:10px}
 .empty{padding:34px 0;max-width:34em}.empty h2{font-size:26px;margin:0 0 8px}.empty p{margin:0 0 18px;color:var(--soft)}
 .big{background:var(--hotbg);color:#fff;border-radius:26px;min-height:52px;padding:0 24px;font-weight:700;font-size:18px}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:8px var(--r) calc(8px + var(--b)) var(--l);display:flex;gap:8px;justify-content:center;z-index:2}
-nav button{flex:1;max-width:300px;border-radius:26px;min-height:52px;font-weight:600;color:var(--soft)}
+nav button{flex:1;padding:0 6px;max-width:300px;border-radius:26px;min-height:52px;font-weight:600;color:var(--soft)}
 nav button[aria-current=page]{background:var(--sea);color:#fff}
 nav #add{flex:none;width:60px;background:var(--hotbg);color:#fff;font-size:32px;line-height:1;padding:0 0 4px}
 dialog{border:0;padding:0;width:min(100%,560px);max-width:none;margin:auto auto 0;background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0;max-height:92dvh;overflow:auto;overscroll-behavior:contain}
@@ -86,7 +94,7 @@ fieldset{border:0;margin:0;padding:0}
   <p id="sum"></p>
   <div id="list"></div>
 </main>
-<nav><button id="tab-sac">Mon matériel</button><button id="add" aria-label="Ajouter">+</button><button id="tab-envie">Envies</button></nav>
+<nav><button id="tab-sac">Matériel</button><button id="tab-envie">Envies</button><button id="tab-guide">Guides</button><button id="add" aria-label="Ajouter">+</button></nav>
 <div id="toast" role="status" hidden><span></span><button>Annuler</button></div>
 
 <dialog id="edit" aria-labelledby="etitle"><form id="form" novalidate>
@@ -103,6 +111,19 @@ fieldset{border:0;margin:0;padding:0}
   <button type="button" class="del" id="del">Supprimer</button>
 </form></dialog>
 
+<dialog id="tip" aria-labelledby="ttitle"><form id="tform" novalidate>
+  <h2 id="ttitle"></h2>
+  <label>Type de photo<select id="t-g"></select></label>
+  <label id="t-newbox" hidden>Nom du nouveau type<input id="t-new" maxlength="24" autocomplete="off" placeholder="Ex. sport"></label>
+  <label>Situation<input id="t-s" autocomplete="off" placeholder="Ex. oiseau en vol"></label>
+  <label>Astuces, une par ligne<textarea id="t-r" rows="8" placeholder="Objectif, exposition, position…"></textarea></label>
+  <label>Pour quel iPhone ?<input id="t-i" autocomplete="off"></label>
+  <p class="err" id="terr" role="alert" hidden></p>
+  <div class="end"><button type="button" id="tclose">Fermer</button><button class="big">Enregistrer</button></div>
+  <button type="button" class="del" id="torig">Remettre l’astuce d’origine</button>
+  <button type="button" class="del" id="tdel">Supprimer</button>
+</form></dialog>
+
 <dialog id="lend" aria-labelledby="ltitle"><form id="lform" novalidate>
   <div><h2 id="ltitle">Prêter</h2><span id="lwhat"></span></div>
   <label>À qui ?<input id="l-w" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Nom de la personne"></label>
@@ -113,7 +134,7 @@ fieldset{border:0;margin:0;padding:0}
 
 <dialog id="backup" aria-labelledby="btitle"><div class="pad">
   <h2 id="btitle">Sauvegarde</h2>
-  <p>Tes listes restent sur cet appareil. Garde une copie de temps en temps, par exemple dans Notes ou Fichiers.</p>
+  <p>Tes listes et tes astuces restent sur cet appareil. Garde une copie de temps en temps, par exemple dans Notes ou Fichiers.</p>
   <button class="big" id="copy">Copier mes listes</button>
   <div class="end" id="filebox"><button id="share">Enregistrer un fichier</button></div>
   <label>Restaurer une copie<textarea id="paste" rows="3" placeholder="Colle ici le texte copié"></textarea></label>
@@ -122,11 +143,12 @@ fieldset{border:0;margin:0;padding:0}
   <div class="end"><button id="bclose">Fermer</button><button id="restore">Restaurer</button></div>
 </div></dialog>
 
+<script src="astuces.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
-const KEY='sac-photo-v1';
+const KEY='sac-photo-v1',GKEY='sac-photo-guides-v1';
 const GENRES=[
  ['paysage','Paysage',`<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f6b"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient></defs><rect width="80" height="180" fill="url(#g1)"/><circle cx="24" cy="62" r="13" fill="#fff4d6"/><path d="M-5 112Q14 96 26 84Q38 66 46 68Q54 70 62 86Q72 100 90 106V180H-5Z" fill="#b45a72"/><path d="M46 68Q54 70 62 86Q72 100 90 106V180H52Q58 120 46 68Z" fill="#8c3f61"/><path d="M-5 128Q20 112 44 124T90 118V180H-5Z" fill="#2f7a5c"/><path d="M-5 146Q30 132 90 146V180H-5Z" fill="#0f5a4c"/>`],
  ['digiscopie','Digiscopie',`<rect width="80" height="180" fill="#0b2f33"/><circle cx="40" cy="80" r="37" fill="#8fd3cf"/><g><clipPath id="c2"><circle cx="40" cy="80" r="37"/></clipPath><g clip-path="url(#c2)"><path d="M0 96Q30 84 80 100V130H0Z" fill="#5fae8f"/><path d="M14 104Q42 94 70 98" stroke="#5b3b2a" stroke-width="4" fill="none"/><path d="M30 98Q24 78 38 68Q40 56 50 57Q58 58 57 67Q58 84 46 97L40 116L34 114Z" fill="#f4f1e6"/><path d="M30 98Q24 78 38 68Q44 80 40 97L38 115L33 113Z" fill="#c4d2cd"/><path d="M57 63L72 67L57 69Z" fill="#f29a2e"/><circle cx="52" cy="64" r="2" fill="#0b2f33"/></g></g><circle cx="40" cy="80" r="37" fill="none" stroke="#021d20" stroke-width="4"/><path d="M14 58Q22 46 36 45" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>`],
@@ -141,18 +163,23 @@ const CATS=[['objectif','Objectifs'],['lumiere','Éclairage'],['micro','Micros']
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const gname=k=>GENRES.find(g=>g[0]===k)?.[1]||k;
 // Un usage maison est rangé sous son nom ; il existe tant qu'un objet l'utilise.
-const own=()=>[...new Set(items.flatMap(x=>x.g))].filter(k=>!GENRES.some(g=>g[0]===k)).sort((a,b)=>a.localeCompare(b,'fr'));
+const own=()=>[...new Set([...items.flatMap(x=>x.g),...tips.map(x=>x.g).filter(Boolean)])].filter(k=>!GENRES.some(g=>g[0]===k)).sort((a,b)=>a.localeCompare(b,'fr'));
 const usage=s=>{s=String(s).trim().replace(/\s+/g,' ').slice(0,24);const n=norm(s);return GENRES.find(g=>g[0]===s||norm(g[1])===n)?.[0]||own().find(k=>norm(k)===n)||s};
 const euro=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:n%1?2:0}).format(n);
 const today=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
 const day=s=>{const [y,m,d]=s.split('-').map(Number);return new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,d)).replace(/^1 /,'1er ')};
+const stamp=t=>new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric'}).format(new Date(t));
 const link=u=>{u=String(u||'').trim();if(!u)return '';if(!/^[a-z][a-z\d+.-]*:/i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&x.hostname.includes('.')?x.href:null}catch{return null}};
 const clean=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.n&&x.id).map(x=>({id:String(x.id),l:x.l==='envie'?'envie':'sac',n:String(x.n),c:CATS.some(c=>c[0]===x.c)?x.c:'autre',g:[...new Set((Array.isArray(x.g)?x.g:[]).map(usage).filter(Boolean))],u:link(x.u)||'',p:Number.isFinite(x.p)?x.p:null,m:String(x.m||''),t:Number(x.t)||0,...(x.lent?.w?{lent:{w:String(x.lent.w),d:/^\d{4}-\d\d-\d\d$/.test(x.lent.d)?x.lent.d:''}}:{})}));
-let items=[],tab='sac',genre='',cur=null,undo=null,timer,ok=true;
-const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){items=clean(d.items);tab=d.tab==='envie'?'envie':'sac'}}catch{ok=false}};
-const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:1,tab,items}));ok=true}catch{ok=false}};
+// tips ne garde que ce que Sakina a écrit, modifié ou supprimé (del) ; le reste vient d'astuces.js.
+const cleanTips=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.id&&(x.del||(x.s&&x.g))).map(x=>x.del?{id:String(x.id),del:1,t:Number(x.t)||0}:{id:String(x.id),g:usage(x.g),s:String(x.s),r:String(x.r||''),i:String(x.i||''),t:Number(x.t)||0});
+const isBase=id=>ASTUCES.some(a=>a.id===id);
+const guide=()=>{const m=new Map(tips.map(x=>[x.id,x]));return [...ASTUCES.map(a=>m.get(a.id)||a),...tips.filter(x=>!isBase(x.id))].filter(x=>!x.del)};
+let items=[],tips=[],tab='sac',genre='',cur=null,undo=null,timer,ok=true;
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){items=clean(d.items);tab=['envie','guide'].includes(d.tab)?d.tab:'sac'}const g=JSON.parse(localStorage.getItem(GKEY)||'null');if(g)tips=cleanTips(g.tips)}catch{ok=false}};
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:1,tab,items}));localStorage.setItem(GKEY,JSON.stringify({v:1,tips}));ok=true}catch{ok=false}};
 const toast=(t,back)=>{clearTimeout(timer);undo=back||null;$('toast').firstChild.textContent=t;$('toast').lastChild.hidden=!back;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,7000)};
-const commit=(next,msg,back=true)=>{const old=items;items=next;store();draw();if(!ok)toast('Impossible d’enregistrer sur cet appareil. Copie tes listes avant de fermer.');else if(msg)toast(msg,back&&(()=>{items=old;store();draw()}))};
+const commit=(next,msg,nextTips=tips)=>{const old=items,oldTips=tips;items=next;tips=nextTips;store();draw();if(!ok)toast('Impossible d’enregistrer sur cet appareil. Copie tes listes avant de fermer.');else if(msg)toast(msg,()=>{items=old;tips=oldTips;store();draw()})};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 $('fcat').innerHTML='<option value="">Tous les types</option><option value="@pret">Prêtés</option>'+CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
@@ -166,18 +193,21 @@ const tiles=()=>{const o=own(),k=JSON.stringify(o);if(k===strip)return;strip=k;$
 
 function draw(){
   tiles();if(genre&&!GENRES.some(g=>g[0]===genre)&&!own().includes(genre))genre='';
-  const all=items.filter(x=>x.l===tab),q=norm($('q').value.trim()),fc=$('fcat').value;
-  $('title').textContent=tab==='sac'?'Mon matériel':'Envies';
-  for(const t of['sac','envie'])$('tab-'+t).toggleAttribute('aria-current',t===tab),t===tab&&$('tab-'+t).setAttribute('aria-current','page');
+  const isG=tab==='guide',all=isG?guide().map(x=>({...x,g:[x.g]})):items.filter(x=>x.l===tab),q=norm($('q').value.trim()),fc=$('fcat').value;
+  $('title').textContent={sac:'Mon matériel',envie:'Envies',guide:'Guides'}[tab];
+  for(const t of['sac','envie','guide'])$('tab-'+t).setAttribute('aria-current',t===tab?'page':'false');
+  $('fcat').hidden=isG;
   $('genres').classList.toggle('on',!!genre);
   for(const b of $('genres').children){b.setAttribute('aria-pressed',b.dataset.g===genre);b.querySelector('small').textContent=all.filter(x=>x.g.includes(b.dataset.g)).length||''}
-  const seen=all.filter(x=>(!genre||x.g.includes(genre))&&(!fc||(fc==='@pret'?x.lent:x.c===fc))&&(!q||norm(x.n+' '+x.m+' '+(x.lent?.w||'')).includes(q)));
+  const seen=all.filter(x=>(!genre||x.g.includes(genre))&&(!fc||(fc==='@pret'?x.lent:x.c===fc))&&(!q||norm(isG?[x.s,x.r,x.i,gname(x.g[0])].join(' '):x.n+' '+x.m+' '+(x.lent?.w||'')).includes(q)));
   const filtered=genre||fc||q,total=seen.reduce((s,x)=>s+(x.p||0),0);
   $('fcat').options[1].hidden=$('fcat').options[1].disabled=tab!=='sac';
   const out=tab==='sac'&&fc!=='@pret'?seen.filter(x=>x.lent).length:0;
   document.querySelector('.tools').hidden=!all.length;
   $('sum').hidden=!all.length;
-  $('sum').innerHTML=`<span>${seen.length} ${seen.length>1?'éléments':'élément'}${genre?' pour '+esc(gname(genre)):''}${tab==='envie'&&total?', '+esc(euro(total)):''}${out?`, dont ${out} prêté${out>1?'s':''}`:''}</span>${filtered?'<button id="reset">Tout voir</button>':''}`;
+  $('sum').innerHTML=`<span>${seen.length} ${isG?'astuce':'élément'}${seen.length>1?'s':''}${genre?' pour '+esc(gname(genre)):''}${tab==='envie'&&total?', '+esc(euro(total)):''}${out?`, dont ${out} prêté${out>1?'s':''}`:''}</span>${filtered?'<button id="reset">Tout voir</button>':''}`;
+  if(isG){const wide=!!(genre||q);
+    $('list').innerHTML=[...GENRES.map(g=>g[0]),...own()].map(k=>{const r=seen.filter(x=>x.g[0]===k);return r.length?`<h2>${esc(gname(k))}</h2>${r.map(x=>`<details${wide?' open':''}><summary>${esc(x.s)}</summary><div class="tip">${x.r.split('\n').filter(l=>l.trim()).map(l=>`<p>${esc(l)}</p>`).join('')}<small>${[x.i&&'Pour '+esc(x.i),x.t?(isBase(x.id)?'modifiée':'notée')+' le '+esc(stamp(x.t)):''].filter(Boolean).join(', ')}</small><div class="acts" style="padding:0"><button data-tip="${esc(x.id)}">Modifier</button></div></div></details>`).join('')}`:''}).join('')||'<div class="empty"><h2>Rien ici</h2><p>Aucune astuce ne correspond. Touche + pour en écrire une.</p></div>';return}
   if(!all.length){$('list').innerHTML=`<div class="empty"><h2>${tab==='sac'?'Commence par ton iPhone':'Qu’est-ce qui te fait envie ?'}</h2><p>${tab==='sac'?'Puis ajoute tes objectifs, micros, lumières, trépieds et applis. Tu pourras les retrouver par usage.':'Ajoute un objet avec son lien et son prix. Une fois acheté, il passe dans ton matériel d’un geste.'}</p><button class="big" data-new>${tab==='sac'?'Ajouter du matériel':'Ajouter une envie'}</button></div>`;return}
   $('list').innerHTML=CATS.map(c=>{const r=seen.filter(x=>x.c===c[0]).sort((a,b)=>a.n.localeCompare(b.n,'fr'));return r.length?`<h2>${c[1]}</h2><ul>${r.map(x=>`<li><div class="row"><button class="item" data-edit="${esc(x.id)}"><b>${esc(x.n)}</b><span>${x.g.length?esc(x.g.map(gname).join(', ')):'Tous usages'}</span>${x.m?`<span>${esc(x.m)}</span>`:''}${x.lent&&tab==='sac'?`<span class="lent">Prêté à ${esc(x.lent.w)}${x.lent.d?' le '+esc(day(x.lent.d)):''}</span>`:''}</button>${tab==='envie'&&x.p!=null?`<span class="price">${esc(euro(x.p))}</span>`:''}</div><div class="acts">${tab==='envie'?`<button class="buy" data-buy="${esc(x.id)}">Acheté</button>`:x.lent?`<button data-back="${esc(x.id)}">Rendu</button><button data-lend="${esc(x.id)}">Modifier le prêt</button>`:`<button data-lend="${esc(x.id)}">Prêter</button>`}${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">Voir le lien</a>`:''}</div></li>`).join('')}</ul>`:''}).join('')||'<div class="empty"><h2>Rien ici</h2><p>Aucun élément ne correspond à ces filtres.</p></div>';
 }
@@ -202,16 +232,35 @@ $('form').onsubmit=e=>{e.preventDefault();addUse();const v=read();
   commit(next,cur?'Modifié':tab==='sac'?'Ajouté à ton matériel':'Ajouté à tes envies')};
 $('del').onclick=()=>{const id=cur;$('edit').close();commit(items.filter(i=>i.id!==id),'Supprimé')};
 $('cancel').onclick=()=>$('edit').close();
-$('add').onclick=()=>open();
+$('add').onclick=()=>tab==='guide'?openTip():open();
+let tcur=null;
+const phone=()=>[...tips].filter(x=>x.i).sort((a,b)=>b.t-a.t)[0]?.i||'iPhone 13 Pro';
+const newBox=()=>$('t-newbox').hidden=$('t-g').value!=='+';
+function openTip(id,d){const x=guide().find(i=>i.id===id);tcur=x?id:null;const v=d||x||{g:genre||GENRES[0][0],s:'',r:'',i:phone()};
+  $('ttitle').textContent=x?'Modifier l’astuce':'Nouvelle astuce';
+  $('t-g').innerHTML=[...GENRES.map(g=>g[0]),...own()].map(k=>`<option value="${esc(k)}">${esc(gname(k))}</option>`).join('')+'<option value="+">Nouveau type…</option>';
+  $('t-g').value=v.g;$('t-new').value=v.k||'';$('t-s').value=v.s;$('t-r').value=v.r;$('t-i').value=v.i;newBox();
+  $('terr').hidden=true;$('tdel').hidden=!x;$('torig').hidden=!(x&&x.t&&isBase(id));$('tip').showModal();if(!x&&!d)$('t-s').focus()}
+const readTip=()=>({g:$('t-g').value,k:$('t-new').value.trim(),s:$('t-s').value.trim(),r:$('t-r').value.trim(),i:$('t-i').value.trim()});
+const tfail=(t,f)=>{$('terr').textContent=t;$('terr').hidden=false;f.closest('label').after($('terr'));f.focus()};
+$('t-g').onchange=newBox;
+$('tform').onsubmit=e=>{e.preventDefault();const {k,...v}=readTip();
+  if(v.g==='+'){if(!k)return tfail('Donne un nom à ce type.',$('t-new'));v.g=usage(k)}
+  if(!v.s)return tfail('Écris la situation.',$('t-s'));if(!v.r)return tfail('Écris au moins une astuce.',$('t-r'));
+  const id=tcur||uid(),n={id,...v,t:Date.now()};$('tip').close();$('q').value='';if(genre&&genre!==v.g)genre=v.g;
+  commit(items,tcur?'Astuce modifiée':'Astuce ajoutée',tips.some(x=>x.id===id)?tips.map(x=>x.id===id?n:x):[...tips,n])};
+$('tclose').onclick=()=>$('tip').close();
+$('torig').onclick=()=>{$('tip').close();commit(items,'Astuce d’origine remise',tips.filter(x=>x.id!==tcur))};
+$('tdel').onclick=()=>{$('tip').close();const r=tips.filter(x=>x.id!==tcur);commit(items,'Astuce supprimée',isBase(tcur)?[...r,{id:tcur,del:1,t:Date.now()}]:r)};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if('new'in b.dataset)open();else if(b.dataset.edit)open(b.dataset.edit);
+  if(b.dataset.tip)openTip(b.dataset.tip);else if('new'in b.dataset)open();else if(b.dataset.edit)open(b.dataset.edit);
   else if(b.dataset.lend)lend(b.dataset.lend);
   else if(b.dataset.back)commit(items.map(i=>{if(i.id!==b.dataset.back)return i;const {lent,...n}=i;return {...n,t:Date.now()}}),'Rendu');
   else if(b.dataset.buy)commit(items.map(i=>i.id===b.dataset.buy?{...i,l:'sac',t:Date.now()}:i),'Passé dans Mon matériel')};
 $('genres').onclick=e=>{const b=e.target.closest('button');if(b){genre=genre===b.dataset.g?'':b.dataset.g;draw()}};
 $('sum').onclick=e=>{if(e.target.id==='reset'){genre='';$('q').value='';$('fcat').value='';draw()}};
 $('q').oninput=$('fcat').onchange=draw;
-for(const t of['sac','envie'])$('tab-'+t).onclick=()=>{tab=t;$('fcat').value='';$('q').value='';store();draw();scrollTo(0,0)};
+for(const t of['sac','envie','guide'])$('tab-'+t).onclick=()=>{tab=t;$('fcat').value='';$('q').value='';store();draw();scrollTo(0,0)};
 $('toast').lastChild.onclick=()=>{$('toast').hidden=true;undo?.()};
 
 let lending=null;
@@ -222,7 +271,7 @@ $('lform').onsubmit=e=>{e.preventDefault();const v=readLend();if(!v.w){$('lerr')
   $('lend').close();commit(items.map(i=>i.id===lending?{...i,lent:v,t:Date.now()}:i),'Prêt noté')};
 $('lclose').onclick=()=>$('lend').close();
 
-const dump=()=>JSON.stringify({app:'sac-photo',v:1,items});
+const dump=()=>JSON.stringify({app:'sac-photo',v:1,items,tips});
 const berr=t=>{$('berr').textContent=t;$('berr').hidden=!t};
 $('save').onclick=()=>{berr('');$('paste').value='';$('file').value='';$('backup').showModal()};
 $('bclose').onclick=()=>$('backup').close();
@@ -231,14 +280,15 @@ const mk=()=>new File([dump()],'mon-sac-photo.json',{type:'application/json'});
 try{$('filebox').hidden=!navigator.canShare?.({files:[mk()]})}catch{$('filebox').hidden=true}
 $('share').onclick=async()=>{try{await navigator.share({files:[mk()]})}catch(e){if(e.name!=='AbortError')berr('Le fichier n’a pas pu être enregistré. Utilise « Copier mes listes ».')}};
 $('file').onchange=async e=>{const f=e.target.files[0];if(f)$('paste').value=await f.text()};
-$('restore').onclick=()=>{let a;try{a=clean(JSON.parse($('paste').value).items)}catch{}
-  if(!a?.length)return berr('Ce texte n’est pas une copie de tes listes.');
+$('restore').onclick=()=>{let a=[],b=[];try{const d=JSON.parse($('paste').value);a=clean(d.items);b=cleanTips(d.tips)}catch{}
+  const count=a.length+b.length;if(!count)return berr('Ce texte n’est pas une copie de tes listes.');
   const m=new Map(items.map(i=>[i.id,i]));for(const x of a)if(!m.has(x.id)||m.get(x.id).t<x.t)m.set(x.id,x);
-  $('backup').close();commit([...m.values()],a.length>1?a.length+' éléments restaurés':'1 élément restauré')};
+  const n=new Map(tips.map(i=>[i.id,i]));for(const x of b)if(!n.has(x.id)||n.get(x.id).t<x.t)n.set(x.id,x);
+  $('backup').close();commit([...m.values()],count>1?count+' éléments restaurés':'1 élément restauré',[...n.values()])};
 
-const start=d=>{load();if(d?.tab){tab=d.tab;genre=d.genre||''}draw();if(d?.form)open(d.id,d.form);if(d?.lend)lend(d.lid,d.lend);if(!ok)toast('Le stockage est bloqué ici : tes listes ne seront pas gardées.')};
+const start=d=>{load();if(d?.tab){tab=d.tab;genre=d.genre||''}draw();if(d?.form)open(d.id,d.form);if(d?.lend)lend(d.lid,d.lend);if(d?.tip)openTip(d.tid,d.tip);if(!ok)toast('Le stockage est bloqué ici : tes listes ne seront pas gardées.')};
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({tab,genre,id:cur,form:$('edit').open?read():null,lid:lending,lend:$('lend').open?readLend():null}));
+hot?.snapshot?.(()=>({tab,genre,id:cur,form:$('edit').open?read():null,lid:lending,lend:$('lend').open?readLend():null,tid:tcur,tip:$('tip').open?readTip():null}));
 hot?.ready?hot.ready(start):start(hot?.data);
 if('serviceWorker'in navigator&&!window.claude&&location.protocol.startsWith('http')){const had=navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!document.querySelector('dialog[open]'))location.reload()});navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})}
 }
