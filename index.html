@@ -510,7 +510,7 @@ function viewHome(){
   `<h2>En ${MOIS[now-1]} en Martinique</h2><ul>${saison.map(x=>row('data-go="cal"',calPic(x),x.n,'')).join('')}</ul>`}
 // Classe les sacs disponibles : d'abord les situations choisies, puis le trépied et la place, et le plus petit qui suffit.
 const rankBags=chosen=>{
-  const need=chosen.reduce((s,x)=>s+(isTripod(x)||isBig(x)?0:PLACE[x.c]??.5),0),tri=chosen.some(isTripod);
+  const need=chosen.reduce((s,x)=>s+(isTripod(x)||isBig(x)?0:/reflecteur/.test(norm(x.n))?4:PLACE[x.c]??.5),0),tri=chosen.some(isTripod);
   return items.filter(x=>x.l==='sac'&&x.c==='sacs'&&!x.lent).map(x=>{const b=cleanBag(x.bag),ok=pack.s.filter(k=>b.s.includes(k)),miss=pack.s.filter(k=>!b.s.includes(k)),small=b.v!=null&&need>b.v*.8,noTri=tri&&!b.t;
     let n=ok.length*4-miss.length*3-(small?8:0)-(noTri?3:0)-(b.v??15)*.05;if(miss.includes('nage')||(!pack.s.includes('nage')&&b.s.length===1&&b.s[0]==='nage'))n-=20;
     return {x,b,ok,miss,small,noTri,n}}).sort((a,b)=>b.n-a.n)};
