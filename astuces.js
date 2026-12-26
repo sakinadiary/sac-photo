@@ -518,7 +518,174 @@ Dans le doute, fais les deux.`,'','Changer de regard'],
 ['cadre-13','cadrage','Recadrer après',`Dans Photos : Modifier, Recadrer. Essaie un carré, un 4:5, un 16:9.
 Redresse d’abord, recadre ensuite.
 Garde un peu de marge à la prise de vue.
-Un gros recadrage fait perdre du détail : mieux vaut s’approcher.`,'','Changer de regard']
+Un gros recadrage fait perdre du détail : mieux vaut s’approcher.`,'','Changer de regard'],
+
+// Lumière : vérifié le 26 décembre 2026 avec apprendre-la-photo.fr et Pixpa.
+['lum-1','lumiere','D’où vient la lumière ?',`Cherche les ombres : elles pointent à l’opposé de la source.
+De face : tout est clair, mais plat. De côté : le relief apparaît. De derrière : silhouette ou contour lumineux.
+Tourne autour de ton sujet avant de choisir. Trois pas changent tout.`,'','Avant de déclencher'],
+['lum-2','lumiere','Dure ou douce ?',`Ombres nettes : lumière dure. Elle va bien aux formes, aux murs, aux graphismes.
+Ombres floues : lumière douce. Elle va bien aux visages et aux fleurs.
+Plus la source est grande ou proche, plus la lumière est douce : une fenêtre, un ciel voilé, un drap blanc.`,'','Avant de déclencher'],
+['lum-3','lumiere','Choisir ce qui doit être bien éclairé',`Touche ce qui compte, puis glisse le doigt vers le bas pour assombrir ou vers le haut pour éclaircir.
+Dans le doute, un peu trop sombre vaut mieux que trop clair : un ciel tout blanc ne se rattrape pas.
+Maintiens le doigt pour verrouiller (AE/AF) et garder le même réglage.`,'iPhone 13 Pro','Avant de déclencher'],
+['lum-4','lumiere','Heure dorée',`Dans l’heure après le lever du soleil ou avant son coucher, la lumière est basse, douce et chaude.
+En Martinique, elle passe vite : arrive en avance et choisis ton cadre avant.
+Soleil de côté pour le relief, derrière pour des cheveux ou des feuilles qui brillent.`,'','Au fil de la journée'],
+['lum-5','lumiere','Plein midi',`Le soleil au-dessus creuse les yeux et marque le nez.
+Mets la personne à l’ombre, près du bord : le sol clair renvoie de la lumière sur son visage.
+Un réflecteur blanc ou un drap éclaircit les ombres.
+C’est aussi la bonne heure pour l’architecture, les ombres graphiques, le noir et blanc et l’eau turquoise avec un filtre polarisant.`,'','Au fil de la journée'],
+['lum-6','lumiere','Ciel couvert',`Les nuages font une grande lumière douce : parfait pour les portraits, les fleurs, la forêt et la macro.
+Le ciel paraît vite blanc et vide : laisse-le hors du cadre.
+Après la pluie, les couleurs sont plus denses. Cherche les reflets et les gouttes.`,'','Au fil de la journée'],
+['lum-7','lumiere','Contre-jour',`Pour une silhouette : touche le ciel et assombris. Choisis une forme facile à reconnaître.
+Pour voir le visage : touche-le et éclaircis, ou renvoie la lumière avec un réflecteur.
+Cache le soleil derrière un tronc ou une tête pour éviter les reflets.
+Essuie l’objectif : la moindre trace se voit. Ne regarde jamais le soleil en face.`,'iPhone 13 Pro','Au fil de la journée'],
+['lum-8','lumiere','À l’intérieur',`Rapproche ton sujet de la fenêtre et éteins les lampes : les couleurs seront plus justes.
+Place-le de côté par rapport à la fenêtre.
+Un carton blanc en face adoucit le côté sombre.`,'','Au fil de la journée'],
+
+// Raconter une histoire : MasterClass, et pratique courante du reportage.
+['hist-1','histoire','Choisir une histoire simple',`Une phrase suffit : « une matinée au marché », « ma tante cuisine », « la pluie sur le bourg ».
+Si tu ne peux pas la dire en une phrase, réduis le sujet.
+Reviens au même endroit plusieurs fois : les meilleures images arrivent souvent après.`,'','Avant'],
+['hist-2','histoire','La liste des photos à faire',`Le lieu, en grand.
+La personne ou le sujet principal.
+Un geste, une action.
+Un détail : des mains, un objet, une matière.
+Une fin : quelqu’un qui part, une table vide, la lumière qui baisse.`,'','Pendant'],
+['hist-3','histoire','Varier les distances',`Pour chaque scène : une photo de loin, une de près, une de très près.
+Passe du 0,5x au 1x puis au 3x, et déplace-toi.
+Dix photos à la même distance fatiguent, même si chacune est belle.`,'iPhone 13 Pro','Pendant'],
+['hist-4','histoire','Garder un air de famille',`Choisis un ou deux points communs : une couleur, une lumière, un format, le noir et blanc.
+Garde surtout le même sens : toutes verticales ou toutes horizontales.
+Retouche toute la série de la même façon.`,'','Pendant'],
+['hist-5','histoire','Choisir 5 à 10 photos',`Attends un jour ou deux avant de trier : tu seras plus juste.
+Trie en plusieurs fois : d’abord les bonnes, puis les indispensables.
+Deux photos disent la même chose ? Garde la plus forte.
+Une très belle photo qui ne raconte pas l’histoire sort de la série.`,'','Après'],
+['hist-6','histoire','Trouver l’ordre',`Commence par une image qui donne envie d’entrer.
+Alterne plans larges et détails.
+Finis sur une image calme ou une surprise.
+Fais défiler la série à quelqu’un sans rien dire : s’il comprend, c’est gagné.`,'','Après'],
+['hist-7','histoire','Idées en Martinique',`Le retour des pêcheurs, du bateau à l’étal.
+Un artisan ou une cuisinière, du début à la fin d’un geste.
+Une rivière, de la forêt à la mer.
+Une fresque de street art et la vie devant elle.`,'','Pour commencer'],
+
+// Les gens : service-public.gouv.fr (F32103) et Digitec.
+['gens-1','gens','Demander l’accord',`Un sourire, bonjour, et une phrase simple : « J’aime beaucoup votre étal, je peux vous prendre en photo ? »
+Dis à quoi servira la photo. Un non est un non, sans insister.
+Propose d’envoyer la photo, et fais-le vraiment.`,'','Le contact'],
+['gens-2','gens','Publier une photo de quelqu’un',`Accepter d’être pris en photo ne veut pas dire accepter la publication : demande les deux.
+Si la personne est isolée et reconnaissable, il faut son accord écrit, même dans la rue.
+Pour un enfant, il faut l’accord écrit des parents.
+Une foule où personne ne ressort ne demande pas d’accord. Si quelqu’un te demande de retirer sa photo, retire-la.`,'','Le contact'],
+['gens-3','gens','Mettre à l’aise',`Parle d’autre chose que de la photo, et commence sans te presser.
+Donne quelque chose à faire : marcher, tenir une tasse, s’appuyer à un mur.
+Montre une image réussie au bout de quelques minutes : ça détend tout de suite.
+Dis ce qui va bien, jamais ce qui ne va pas.`,'','Le contact'],
+['gens-4','gens','Des poses simples',`Tourner le corps un peu de côté, le visage vers toi.
+Mettre le poids sur une jambe.
+Avancer un peu le menton, puis le baisser légèrement.
+Demander de regarder ailleurs, puis de revenir vers toi : le regard est plus vivant.`,'','Les poses'],
+['gens-5','gens','Que faire des mains ?',`Une main dans la poche, le pouce dehors.
+Tenir un objet qui lui ressemble : chapeau, outil, livre, fruit.
+Toucher une manche, un collier, ses cheveux, sans serrer.
+Des mains au travail font aussi un très beau portrait.`,'','Les poses'],
+['gens-6','gens','Photographier un groupe',`Mets les têtes à des hauteurs différentes : assis, debout, accoudé.
+Rapproche tout le monde, plus que ce qui semble naturel.
+Prends une rafale en glissant le déclencheur vers la gauche : quelqu’un cligne toujours des yeux.
+Évite le 0,5x : il déforme les visages au bord.`,'iPhone 13 Pro','Les poses'],
+['gens-7','gens','Un visage flatteur',`Passe en 3x avec du recul : de trop près, l’iPhone grossit le nez.
+Touche l’œil le plus proche.
+Place l’iPhone à la hauteur des yeux.
+Regarde le fond : rien ne doit sortir de la tête.`,'iPhone 13 Pro','Les réglages'],
+['gens-8','gens','Toutes les peaux, bien exposées',`Touche le visage, pas le fond, puis ajuste la luminosité.
+Peau foncée : cherche une lumière douce de côté et un reflet sur la joue. Ne la surexpose pas pour l’éclaircir.
+Peau claire : baisse un peu pour garder le détail.
+À la retouche, compare avec la vraie couleur de la peau.`,'iPhone 13 Pro','Les réglages'],
+
+// Protéger son matériel : Apple (108039 et 118431), Audubon et Photography Life.
+['prot-1','proteger','Le sel',`Le sel attaque les métaux et laisse un voile sur les verres.
+Après chaque sortie, passe un chiffon doux à peine humide d’eau douce, puis un chiffon sec.
+Rince le caisson, la perche et le trépied à l’eau douce, puis fais-les sécher à l’ombre.
+N’oublie pas les vis et les bagues magnétiques.`,'','À la mer'],
+['prot-2','proteger','Le sable',`Ne pose jamais un objectif ou un filtre directement sur le sable.
+Change de filtre ou d’objectif à l’abri du vent, dans la voiture si possible.
+Du sable sur un verre ? Souffle d’abord, essuie ensuite : frotter raye.
+Garde un sac fermé pour le propre et un autre pour le mouillé.`,'','À la mer'],
+['prot-3','proteger','L’iPhone et l’eau',`Apple annonce 6 m pendant 30 minutes au plus, mais déconseille de nager avec. L’étanchéité baisse avec l’âge et les chocs.
+Pour l’eau, utilise ton caisson. Teste-le d’abord sans l’iPhone, avec un mouchoir en papier dedans.
+iPhone mouillé : attends au moins 5 heures avant de brancher un câble. Pas de sèche-cheveux.
+Crème solaire dessus ? Nettoie tout de suite.`,'iPhone 13 Pro','À la mer'],
+['prot-4','proteger','La chaleur',`L’iPhone est prévu pour fonctionner entre 0 et 35 °C.
+Ne le laisse jamais dans une voiture garée, ni au soleil sur une serviette.
+Trop chaud, il peut couper le flash, baisser l’écran ou arrêter la charge. Éteins-le et mets-le à l’ombre, jamais au frigo.
+Pour un long tournage, fais des pauses et garde une ombre au-dessus.`,'iPhone 13 Pro','Chaleur et humidité'],
+['prot-5','proteger','L’humidité et les champignons',`Sous nos climats, des champignons peuvent pousser dans les objectifs. Ils sont très difficiles à enlever.
+Range tout bien sec, dans une boîte fermée avec des sachets de gel de silice.
+Vise moins de 70 % d’humidité dans la boîte : un petit hygromètre suffit.
+Sors et utilise tes objectifs régulièrement. Évite les étuis en cuir ou en tissu humides.`,'','Chaleur et humidité'],
+['prot-6','proteger','La buée',`Elle arrive quand tu passes de la climatisation à l’air chaud.
+Laisse le matériel dans son sac fermé une demi-heure, le temps qu’il se réchauffe.
+N’essuie pas sans arrêt : attends qu’elle parte.`,'','Chaleur et humidité'],
+['prot-7','proteger','Nettoyer un verre sans le rayer',`Dans l’ordre : poire soufflante, pinceau doux, puis chiffon microfibre propre.
+Trace grasse : une goutte de produit pour objectif sur le chiffon, jamais sur le verre.
+Évite le tee-shirt et le mouchoir en papier.
+Lave la microfibre sans adoucissant.`,'','Au retour'],
+['prot-8','proteger','Après chaque sortie',`Vide le sac et secoue-le.
+Essuie, sèche, puis range.
+Recharge les batteries. Pour les laisser longtemps, garde-les à moitié pleines et au frais.
+Copie tes photos à deux endroits avant de libérer l’iPhone.`,'','Au retour'],
+
+// Retouche : aides et tutoriels d’Adobe (Lightroom mobile 12.1), affinity.studio et DPReview.
+['ret-1','retouche','Dans quel ordre retoucher',`1. Recadrer et redresser. 2. La lumière. 3. Les couleurs. 4. Une zone précise. 5. Les détails.
+Fais des petits réglages, puis une pause : l’œil s’habitue vite.
+Compare avec l’original. Si on voit la retouche avant la photo, baisse tout de moitié.`,'','Les bases'],
+['ret-2','retouche','Quelle appli pour quoi ?',`Lightroom sur iPhone : la lumière, les couleurs, une série entière. C’est là que tu feras presque tout.
+Lightroom sur Mac ou iPad : la même chose sur un grand écran, pratique pour trier et finir.
+Affinity : enlever un gros élément, assembler plusieurs photos, ajouter du texte.
+Photos, sur l’iPhone : une correction rapide.`,'','Les bases'],
+['ret-3','retouche','La lumière dans Lightroom',`Ouvre le panneau Lumière et commence par Exposition.
+Ciel trop clair : baisse Hautes lumières. Visage ou feuillage trop sombre : monte Ombres.
+Blancs et Noirs donnent du relief : un peu de chaque côté.
+Le bouton Auto donne un point de départ. Tu peux tout changer ensuite.`,'Lightroom sur iPhone','Lightroom sur iPhone'],
+['ret-4','retouche','Les couleurs dans Lightroom',`Panneau Couleur. Température : vers le bleu ou vers le jaune. Teinte ou Nuance : vers le vert ou vers le rose.
+Monte Vibrance plutôt que Saturation : les couleurs déjà vives et la peau restent plus naturelles.
+Le mélange des couleurs change une seule couleur, par exemple le bleu de la mer.
+Le vert des feuilles est souvent trop fluo : baisse un peu sa saturation.`,'Lightroom sur iPhone','Lightroom sur iPhone'],
+['ret-5','retouche','Effets et détails',`Texture : la peau, l’écorce, les plumes. Clarté : le relief général. Correction du voile : la brume et les ciels pâles.
+Reste léger : au-delà de 20 ou 30, l’effet se voit.
+Netteté en dernier. Photo de nuit pleine de grain : essaie la réduction du bruit.`,'Lightroom sur iPhone','Lightroom sur iPhone'],
+['ret-6','retouche','Retoucher une seule zone',`Ouvre Masques, puis choisis Sujet, Ciel ou Arrière-plan. Lightroom trouve la zone tout seul.
+Pour le reste : pinceau, dégradé linéaire (un ciel) ou dégradé radial (un visage).
+Exemple : Ciel, puis baisse un peu l’exposition. Sujet, puis monte un peu les ombres.
+Les masques demandent un abonnement.`,'Lightroom sur iPhone','Lightroom sur iPhone'],
+['ret-7','retouche','Aller plus vite',`Les actions rapides, sous la baguette magique, proposent des retouches toutes prêtes à doser.
+Un paramètre prédéfini applique un style entier. Baisse ensuite ce qui est trop fort.
+Pour une série : copie les réglages de la première photo et colle-les sur les autres, puis corrige chacune.
+Touche l’horloge, puis Versions, pour garder plusieurs essais de la même photo.`,'Lightroom sur iPhone','Lightroom sur iPhone'],
+['ret-8','retouche','Gratuit ou payant ?',`Sans abonnement : la lumière, les couleurs, les effets et presque tout le quotidien.
+Avec abonnement : les masques, le correcteur, la géométrie, les fichiers RAW et la synchronisation entre tes appareils.
+Adobe change parfois cette liste : l’appli te prévient quand un outil est payant.`,'Lightroom sur iPhone','Lightroom sur iPhone'],
+['ret-9','retouche','Du téléphone au Mac',`Avec le même compte et un abonnement, tes photos et tes réglages suivent d’un appareil à l’autre.
+Les noms sont presque les mêmes. Sur Mac, la touche E ouvre les réglages.
+Vérifie ton écran : trop lumineux, il te fait faire des photos trop sombres.
+Lightroom Classic est une autre application, et elle se range autrement.`,'Lightroom sur Mac et iPad','Lightroom sur Mac et iPad'],
+['ret-10','retouche','Ouvrir un RAW dans Affinity',`Ouvre le fichier RAW : Affinity passe tout seul dans son espace de développement (Develop).
+Commence par Basic pour l’exposition, la balance des blancs, la clarté et la vibrance. Puis Tones pour la courbe et Details pour le grain.
+Choisis une sortie en calque RAW (RAW layer) : tu pourras revenir sur ces réglages plus tard.
+Sur iPad, pour une photo déjà ouverte : menu Pixel, Filters, Develop. Les noms peuvent changer selon la langue de l’appli.`,'Affinity sur iPad et Mac','Affinity'],
+['ret-11','retouche','Travailler sans abîmer la photo',`Utilise des calques de réglage : la photo d’origine reste intacte dessous, et tu peux tout modifier après.
+Garde le calque de départ et travaille sur une copie.
+Donne un nom à chaque calque : on s’y perd vite.
+Enregistre le document Affinity, puis exporte une copie en JPEG pour partager.`,'Affinity sur iPad et Mac','Affinity'],
+['ret-12','retouche','Ce qui est gratuit dans Affinity',`Les outils principaux sont gratuits avec un compte Canva, y compris sur iPad depuis novembre 2026.
+Les outils d’intelligence artificielle, comme agrandir une image ou réduire le bruit, demandent un abonnement Canva.`,'Affinity sur iPad et Mac','Affinity']
 ].map(a => ({ id: a[0], g: a[1], s: a[2], r: a[3], i: a[4] ?? 'iPhone 13 Pro', k: a[5], t: 0 }));
 // Schémas du guide Cadrage, dessinés sur 160 × 100.
 const SCHEMAS = (() => {

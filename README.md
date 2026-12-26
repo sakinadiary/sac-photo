@@ -29,3 +29,5 @@ Les sacs (type « Sacs ») ont un volume, des situations et peuvent porter ou no
 La roue chromatique (guide Couleurs) est dessinée dans `index.html`, sans dépendance. Roue « Peinture » : rouge, jaune, bleu. Roue « Écran » : rouge, vert, bleu.
 
 Cadrage : chaque astuce a son schéma, dessiné dans `astuces.js` (SCHEMAS). Astrophoto garde l'identifiant `voielactee` : ne pas le changer, le matériel déjà classé y est relié.
+
+Inspirations (dans Guides) : même stockage que le matériel (`l: 'inspi'`), champ `inspi` dans la sauvegarde. Aucune liste dans ce dépôt.
