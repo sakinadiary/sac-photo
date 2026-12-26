@@ -33,3 +33,5 @@ Cadrage : chaque astuce a son schéma, dessiné dans `astuces.js` (SCHEMAS). Ast
 Inspirations (dans Guides) : même stockage que le matériel (`l: 'inspi'`), champ `inspi` dans la sauvegarde. Aucune liste dans ce dépôt.
 
 Guide Applis : catalogue APPLIS et choix par situation CHOIX dans `astuces.js`. Les applis ne comptent pas dans Préparer mon sac, elles y ont leur propre liste.
+
+Lieux et fêtes (onglet « À voir ») : `lieux.js`, `id` fixes. Les dates connues (`dt`) sont à compléter chaque année, et les accès à revérifier. Les visites sont gardées avec le street art, marquées `k: 'l'`.

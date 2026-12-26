@@ -742,7 +742,8 @@ L’appli affiche la durée de la prise et celle du film.
 Trépied, batterie externe, et ISO, vitesse et couleurs verrouillés pour éviter que l’image clignote.`,'','ReeLapse'],
 ['app-tc-1','applis','À quoi elle sert',`Elle surveille l’image et prend la photo quand un éclair apparaît.
 Touche pour démarrer, puis laisse faire. Si elle se déclenche trop ou pas assez, change la sensibilité.
-D’après l’App Store, la prise est gratuite, mais enregistrer les photos demande la version Pro. Vérifie avant l’orage.`,'','ThunderCatch'],
+Avant l’orage, dans Settings : Keep Screen On, Auto Save et High Resolution activés. Avec Manual Focus, touche un point lointain pour faire la mise au point.
+Location Tracking ajoute le lieu exact aux photos : coupe-le si tu photographies de chez toi et que tu publies.`,'','ThunderCatch'],
 ['app-tc-2','applis','Bien se placer',`Depuis l’intérieur, derrière une vitre propre, lampe éteinte.
 iPhone calé, objectif 1x, vers la partie la plus active de l’orage.
 Garde un bout de paysage en bas de l’image.
@@ -751,11 +752,19 @@ La nuit, ReeXpose en Light Trails est une autre solution : 10 à 20 secondes, pl
 Jamais sous un arbre, sur la plage, dans l’eau ou sur un point haut, et surtout pas avec un trépied ou une perche.
 Attends 30 minutes après le dernier coup de tonnerre pour ressortir.`,'','ThunderCatch'],
 ['app-ts-1','applis','À quoi elle sert',`Donner à une vraie scène l’air d’une maquette : une bande nette, et du flou au-dessus et en dessous.
-Plusieurs applis portent ce nom : les boutons peuvent être différents, mais les conseils qui suivent valent pour toutes.`,'','Tilt Shift'],
+Les deux lignes blanches bornent la bande nette. Blur règle la force du flou, Colors les couleurs, Timer le retardateur.
+RAW garde plus de matière pour Lightroom. Le bouton caméra passe en vidéo, et la galerie, en bas à droite, sert à reprendre une photo déjà faite.
+Ideas, en haut, donne des idées. Si Angle et Effects sont gris, ils ne sont pas disponibles à ce moment-là : la version payante peut être en cause.`,'','Tilt Shift'],
 ['app-ts-2','applis','Réussir l’effet miniature',`Photographie d’en haut, avec de la distance : un balcon, un morne, un pont.
 Choisis une scène avec des petits éléments : voitures, barques, gens, maisons.
-Pose la bande nette sur le sujet, fine et droite, puis monte un peu les couleurs.
+Rapproche les deux lignes sur le sujet, monte Blur, puis un peu Colors.
+Commence en 1x ou en 2x : le 0,5x éloigne et déforme les bords.
 Un grand bâtiment qui traverse la bande casse l’effet.`,'','Tilt Shift'],
+['app-ts-3','applis','La foule du carnaval en miniature',`Trouve de la hauteur : un balcon ou un étage où l’on t’invite. Au ras de la foule, l’effet ne marche pas.
+Vise vers le bas, sans ciel. Pose la bande nette sur un seul groupe aux costumes de même couleur.
+Mets Blur assez fort et Colors un peu plus haut, puis attends que les rangs soient bien espacés.
+Essaie aussi en vidéo : la foule qui avance fait très maquette.
+Pas le temps ? Photographie avec l’appareil d’Apple, et ajoute l’effet ensuite depuis la galerie.`,'','Tilt Shift'],
 ['app-bm-1','applis','À quoi elle sert',`Filmer avec des réglages fixes : vitesse, ISO, couleurs, mise au point.
 Pour un souvenir rapide, l’appareil photo d’Apple suffit.
 Ses réglages détaillés sont dans le guide Vidéo.`,'','Blackmagic Camera'],
@@ -816,6 +825,7 @@ const CHOIX = [
   ['contraste', 'Ciel clair, sol sombre', [['Reeflex', 'Exposure Bracketing : plusieurs photos, de la plus sombre à la plus claire.', 'Reeflex'], ['Lightroom', 'Ou une seule photo, puis baisse Hautes lumières et monte Ombres.', '@retouche']]],
   ['accelere', 'Vidéo en accéléré', [['ReeLapse', 'Tu choisis l’intervalle et tu verrouilles les réglages.', 'ReeLapse'], ['Appareil photo', 'Le mode Accéléré, quand tu veux faire simple.', '@voielactee']]],
   ['film', 'Filmer proprement', [['Blackmagic Camera', 'Vitesse, ISO et couleurs restent fixes pendant le plan.', '@video']]],
+  ['carnaval', 'Carnaval et foule en fête', [['Tilt Shift', 'D’un balcon ou d’un étage : la foule devient une maquette.', 'Tilt Shift'], ['Appareil photo', 'Dans la rue : portraits et costumes, en demandant.', '@gens'], ['Blackmagic Camera', 'Pour filmer un groupe et sa musique.', '@video']]],
   ['mini', 'Effet miniature', [['Tilt Shift', 'Photo prise d’en haut, avec de la distance.', 'Tilt Shift']]],
   ['gens', 'Portrait ou souvenir', [['Appareil photo', 'Mode Portrait en 3x : inutile de chercher plus loin.', '@portrait']]],
   ['finir', 'Retoucher', [['Lightroom', 'Lumière, couleurs, et toute une série de la même façon.', '@retouche'], ['Affinity', 'Assembler, effacer un gros élément, ajouter du texte.', '@retouche']]]

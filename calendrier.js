@@ -77,3 +77,15 @@ const CALENDRIER = [
     d: 'Le catalpa du bord de mer, aux fleurs jaunes qui rougissent, et la rhubarbe sauvage en forêt humide.',
     s: [['Deal, guide des plantes locales 2025', 'https://www.martinique.developpement-durable.gouv.fr/IMG/pdf/2025_guide_plantes_locales_dans_les_amenagements.pdf']] }
 ];
+// Fêtes et saisons : l relie aux fiches de lieux.js. Les dates de 2027 sont à refaire chaque année.
+const VE = 'https://vivreenmartinique.fr/voyage/';
+CALENDRIER.push(
+  { id: 'c-boucans', n: 'Boucans de la Baie', m: [12], e: [], l: ['l-boucans'], d: 'Concerts et feu d’artifice sur le front de mer de Fort-de-France, à la toute fin de l’année.', s: [] },
+  { id: 'c-carnaval', n: 'Carnaval', m: [1, 2], e: [], l: ['l-carnaval', 'l-carnaval-avant'], d: 'Des parades dans les communes dès janvier, puis les quatre jours gras à Fort-de-France, du 7 au 10 février 2027.', r: 'Demande un regard ou un signe avant un portrait serré, et évite les enfants sans l’accord des parents.', q: 'Vérifie les horaires auprès des mairies.', s: [['Vivre en Martinique', VE + 'carnaval'], ['Programme du carnaval', 'https://www.carnavalmartinique.fr/programme']] },
+  { id: 'c-tombolo', n: 'Tombolo de Sainte-Marie', m: [1, 2, 3, 4], e: [], l: ['l-tombolo'], d: 'Le sable relie la plage à l’îlet.', r: 'Traverse seulement sur du sable sec, jamais en vigilance vagues-submersion.', q: 'La période change selon l’année.', s: [] },
+  { id: 'c-canne', n: 'Récolte de la canne', m: [2, 3, 4, 5, 6], e: [], l: ['l-canne', 'l-saint-james', 'l-depaz'], d: 'Champs coupés et distilleries en marche.', q: 'Le début et la fin changent selon l’année et la distillerie.', s: [['Vivre en Martinique', VE + 'distilleries']] },
+  { id: 'c-memoire', n: '8 et 22 mai, jours de mémoire', m: [5], e: [], l: ['l-8-mai', 'l-22-mai'], d: 'Le 8, Saint-Pierre se souvient de l’éruption de 1902. Le 22, l’île commémore l’abolition de l’esclavage, avec marches et tambours.', s: [] },
+  { id: 'c-yoles', n: 'Tour des yoles', m: [7, 8], e: [], l: ['l-tour-yoles', 'l-yoles-saison'], d: 'Du 25 juillet au 1er août 2027. La saison des courses reprend le 10 janvier.', q: 'Étapes pas encore publiées, dates encore modifiables.', s: [['Vivre en Martinique', VE + 'tour-des-yoles']] },
+  { id: 'c-toussaint', n: 'Toussaint', m: [11], e: [], l: ['l-toussaint'], d: 'Les 1er et 2 novembre, les cimetières s’éclairent de bougies.', r: 'Aucune photo des familles ou des tombes sans leur accord.', s: [] },
+  { id: 'c-nwel', n: 'Chanté Nwèl et illuminations', m: [11, 12], e: [], l: ['l-chante-nwel'], d: 'Cantiques dans les bourgs et maisons couvertes de lumières, jusqu’au 24 décembre.', s: [] }
+);
