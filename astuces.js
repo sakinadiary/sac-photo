@@ -1,5 +1,6 @@
-// Astuces de départ, pour iPhone 13 Pro. Une ligne = un conseil.
+// Astuces de départ, pour iPhone 13 Pro. Une ligne = un conseil. Ensuite, au choix : à qui l'astuce s'adresse, puis son sous-groupe.
 // Ne jamais réutiliser ni changer un id : c'est lui qui relie l'astuce à la version modifiée sur l'iPhone.
+const BM = 'iPhone 13 Pro, avec Blackmagic Camera 3.6';
 const ASTUCES = [
 ['paysage-1','paysage','Lever ou coucher de soleil',`Objectif 1x, le plus lumineux.
 Touche le ciel près du soleil, pas le soleil lui-même, puis baisse un peu l’exposition en glissant le doigt vers le bas.
@@ -124,5 +125,216 @@ Ajoute une petite lumière de côté pour figer le mouvement.`],
 ['macro-4','macro','Gouttes et textures',`Éclaire de côté ou par-derrière pour faire briller les gouttes.
 Place l’iPhone parallèle au sujet pour garder toute la surface nette.
 Baisse un peu l’exposition si les reflets sont blancs.
-Un brumisateur imite très bien la rosée.`]
-].map(a => ({ id: a[0], g: a[1], s: a[2], r: a[3], i: 'iPhone 13 Pro', t: 0 }));
+Un brumisateur imite très bien la rosée.`],
+
+// Vidéo : vérifié le 26 décembre 2026 avec les pages Blackmagic Camera (caractéristiques, App Store, version 3.6), la fiche iPhone 13 Pro d'Apple et worldstandards.eu (50 Hz en Martinique).
+// Les forces de filtre ND sont calculées pour l'objectif 1x (f/1,5) avec une sensibilité proche du minimum.
+['video-1','video','Mes réglages de départ',`Résolution 4K, 25 images par seconde, codec HEVC (H.265).
+Obturateur à 180°, soit 1/50 s. Sensibilité (ISO) la plus basse possible.
+Balance des blancs réglée à la main, puis verrouillée.
+Couleur en Rec.709.
+Touche une valeur en haut de l’écran pour la changer. Le reste est dans les réglages de l’appli.`,BM],
+['video-2','video','Des mouvements naturels : la règle des 180°',`Le temps de pose vaut la moitié d’une image : 1/50 s à 25 images par seconde, 1/60 s à 30, 1/120 s à 60.
+Dans les réglages de la caméra, choisis d’afficher l’obturateur en angle (Shutter Measurement) et mets 180°. Il suivra tout seul si tu changes la cadence.
+Plus rapide que ça, le mouvement devient saccadé. C’est utile seulement pour un effet nerveux.`,BM],
+['video-3','video','Plein soleil avec un filtre ND',`Règle d’abord 25 images par seconde, 180° et la sensibilité au plus bas. L’image sera trop claire : c’est normal.
+Ajoute du ND jusqu’à retrouver une bonne lumière, sans toucher à l’obturateur.
+Pour commencer en 1x : ND64 à ND128 en plein soleil, ND8 à ND16 à l’ombre ou par temps couvert.
+Le 3x reçoit moins de lumière : essaie environ deux crans de moins, par exemple ND16 à ND32 en plein soleil.
+Retire le filtre dès que la lumière baisse.`,BM],
+['video-4','video','Plein soleil sans filtre',`L’ouverture de l’iPhone 13 Pro est fixe : sans ND, seul un obturateur plus rapide assombrit assez l’image.
+Garde la sensibilité au plus bas et laisse l’obturateur monter.
+Évite alors les gestes rapides et les sujets qui traversent le cadre : ce sont eux qui paraissent saccadés.
+Filmer à l’ombre ou en fin de journée règle souvent le problème.`,BM],
+['video-5','video','Tout verrouiller avant de filmer',`Un réglage automatique qui change en plein plan se voit beaucoup.
+Règle la sensibilité, l’obturateur et la balance des blancs, puis verrouille-les.
+Maintiens le doigt sur le sujet pour bloquer la mise au point et l’exposition.
+Active aussi le verrouillage de la balance des blancs pendant l’enregistrement (Lock White Balance on Record).
+Un toucher par erreur peut relancer l’automatique : revérifie juste avant de lancer.`,BM],
+['video-6','video','Garder les mêmes couleurs d’un plan à l’autre',`Balance des blancs : environ 5600 K au soleil, 6500 K sous les nuages, 3200 K sous des lampes chaudes.
+Règle-la avec le filtre déjà en place, car certains ND changent un peu les couleurs.
+Une feuille blanche dans la même lumière que le sujet sert de repère.
+Règle-la à nouveau quand tu changes de lieu, pas au milieu d’un plan.`,BM],
+['video-7','video','Voir si l’image est trop claire',`Active les zébrures (Zebra), vers 95 % : elles couvrent ce qui va devenir blanc sans détail.
+Quelques zébrures sur un reflet ou le soleil, c’est normal. Sur un visage ou une aigrette, assombris.
+Les fausses couleurs (False Color) montrent la lumière par zones, pratique pour garder un visage pareil dans tous les plans.
+Fais un essai de quelques secondes et regarde-le : ces aides ne sont pas toujours exactes.`,BM],
+['video-8','video','Mise au point qui ne pompe pas',`Passe en mise au point manuelle quand le sujet reste à la même distance.
+L’aide à la mise au point (Focus Assist) colore les contours nets.
+Pour passer d’un sujet à l’autre, enregistre des points de mise au point avant de filmer et fais glisser de l’un à l’autre.
+Si le sujet avance vers toi, l’automatique reste souvent plus sûr.`,BM],
+['video-9','video','Choisir la stabilisation',`Sur trépied : coupe-la, ou compare Off et Standard sur un essai.
+À la main : Standard.
+En marchant : Cinematic, ou Extreme si ça bouge beaucoup. L’image est alors plus recadrée, donc cadre un peu plus large.
+Coudes contre le corps, pas courts et souples : ça aide plus que le réglage.`,BM],
+['video-10','video','Couleurs : pas d’Apple Log sur le 13 Pro',`Apple Log demande un iPhone 15 Pro ou un modèle Pro plus récent. Sur le 13 Pro, choisis Rec.709.
+Les réglages et LUT « Apple Log » des tutoriels ne conviennent donc pas à tes images.
+Soigne la lumière dès le tournage : Rec.709 laisse moins de marge pour corriger ensuite.
+Garde un peu de détail dans le ciel, les zones brûlées ne reviennent pas.`,BM],
+['video-11','video','HEVC ou ProRes ?',`HEVC (H.265) suffit presque toujours et prend peu de place. Choisis un débit élevé.
+ProRes supporte mieux les retouches poussées, mais ses fichiers peuvent être jusqu’à 30 fois plus lourds.
+Sur un iPhone 13 Pro de 128 Go, ProRes est limité à 1080p et 30 images par seconde. Avec plus de stockage, il monte à 4K et 30.
+Regarde le temps restant affiché avant une longue prise.`,BM],
+['video-12','video','Un beau ralenti',`Filme à 60 images par seconde avec un obturateur à 1/120 s, puis ralentis au montage dans un projet à 25 : tout va 2,4 fois moins vite.
+Il faut plus de lumière qu’à 25 : retire environ un cran de ND.
+Vagues, ailes, danse et eau qui gicle s’y prêtent bien.
+Garde les plans parlés à 25 images par seconde.`,BM],
+['video-13','video','Des bandes ou un scintillement sous les lampes',`En Martinique le courant est à 50 Hz : filme à 1/50 s ou 1/100 s en intérieur.
+Dans les réglages, choisis 50 Hz pour l’obturateur sans scintillement (Flicker Free).
+Certaines LED scintillent quand même : change un peu la vitesse ou utilise une autre lampe.
+Fais un essai de 10 secondes et regarde bien les murs clairs.`,BM],
+['video-14','video','Filmer le soir ou la nuit',`Retire les filtres ND et CPL. Passe en 1x, l’objectif le plus lumineux.
+Garde 25 images par seconde et 1/50 s, puis monte la sensibilité juste ce qu’il faut.
+Si c’est encore trop sombre et que rien ne bouge, essaie 1/25 s (360°) : les mouvements seront plus flous.
+Rapproche ton sujet d’une lampe : c’est mieux que de monter encore la sensibilité.`,BM],
+['video-15','video','Un son propre',`Choisis ton micro externe dans les réglages Audio et vérifie que l’indicateur bouge.
+Règle le niveau pour que les moments les plus forts n’atteignent jamais le rouge.
+Mets une bonnette en fourrure dès qu’il y a du vent.
+Enregistre 20 secondes d’ambiance sans parler : ça aide beaucoup au montage.`,BM],
+['video-16','video','Retrouver ses réglages en un geste',`Une fois l’appli réglée, enregistre un préréglage (Settings, Presets, Save New Preset).
+Fais-en trois : plein soleil avec ND, intérieur, ralenti.
+Après une mise à jour ou un changement d’objectif, vérifie la cadence et la résolution : elles peuvent changer.
+Les noms des menus peuvent varier un peu selon la version.`,BM],
+
+// Filtres : vérifié le 26 décembre 2026 avec PhotoPills, B&H, PetaPixel, K&F Concept, Urth, l'ASC, Adorama, Digital Camera World, uwphotographyguide.com, How-To Geek et l'assistance Apple (102434).
+['filtre-poser','filtres','Bien poser un filtre sur l’iPhone',`Vérifie qu’il couvre l’objectif que tu utilises, sans coin sombre. Le 0,5x est le plus difficile à couvrir.
+Le filtre doit être bien à plat et propre : une trace de doigt se voit surtout face à la lumière.
+Évite d’en empiler plus de deux.
+Apple prévient que les aimants près des caméras peuvent gêner la mise au point et la stabilisation. Si l’image tremble ou reste floue, essaie sans la bague.
+L’iPhone change parfois d’objectif tout seul. Une appli à réglages manuels, comme Blackmagic Camera, permet de le choisir.`,'','Les bases'],
+['filtre-nd','filtres','ND fixe : des lunettes de soleil',`Il assombrit toute l’image sans changer les couleurs, du moins s’il est de bonne qualité.
+Il sert à garder 1/50 s en vidéo en plein jour, ou à flouter l’eau en photo.
+Chaque cran divise la lumière par deux : ND2 = 1 cran, ND4 = 2, ND8 = 3, ND16 = 4, ND32 = 5, ND64 = 6, ND128 = 7, ND1000 = 10.
+Inutile à l’ombre profonde ou le soir : il ne ferait qu’ajouter du grain.
+Un ND, même très foncé, ne protège pas pour regarder ou photographier le soleil.`,'','Les bases'],
+['filtre-ndv','filtres','ND variable : tourner pour doser',`Il contient deux filtres polarisants. En tournant la bague, tu assombris plus ou moins.
+Règle l’obturateur et la sensibilité d’abord, puis tourne jusqu’à la bonne lumière.
+Il est pratique quand le soleil joue avec les nuages, mais ne le tourne pas en plein plan : la lumière change d’un coup.
+Il peut aussi modifier les reflets et le bleu du ciel : compare avant et après.`,'','Les bases'],
+['filtre-ndx','filtres','Une croix ou des bandes sombres avec le ND variable',`Tu es trop près du maximum : reviens un peu en arrière.
+Le défaut se voit surtout en grand angle. Passe du 0,5x au 1x ou au 3x.
+Regarde un ciel uni pour trouver la limite de ton filtre, puis fais un repère sur la bague.
+S’il faut plus sombre, prends plutôt un ND fixe.
+N’ajoute pas de CPL par-dessus.`,'','Les bases'],
+['filtre-pose','filtres','ND en photo : eau lisse et nuages étirés',`Pose l’iPhone sur un trépied.
+Avec Appareil photo : Live Photo, 3 secondes sans bouger, puis Pose longue dans Photos. Le ND aide si l’image est trop claire.
+Avec une appli de pose longue : essaie 1/2 s pour des vagues qui gardent leur forme, 5 s ou plus pour une mer lisse.
+Fais le cadre et la mise au point avant de poser un filtre très foncé.`,'','Les bases'],
+['filtre-cpl','filtres','CPL (polarisant) : enlever les reflets',`Tourne la bague en regardant l’écran et arrête-toi quand l’effet te plaît. Recommence si tu passes de l’horizontale à la verticale.
+Il enlève les reflets sur l’eau, les vitres et les feuilles mouillées, et rend les verts et les bleus plus riches.
+Pour le ciel, il marche mieux à 90° du soleil : fais un L avec la main, le pouce vers le soleil, l’index montre la bonne direction.
+Il prend environ 1 à 2 crans de lumière.
+Il agit peu sur les reflets du métal. L’effet sur les reflets ne se rattrape pas en retouche.`,'','Les bases'],
+['filtre-cplnon','filtres','CPL : quand le retirer',`Quand le reflet est le sujet : flaque, montagne dans l’eau, arc-en-ciel.
+En 0,5x et en panorama : une partie du ciel devient bien plus foncée que le reste.
+Face au soleil, au lever et au coucher : peu d’effet et plus de reflets parasites.
+Le soir et en intérieur, sauf devant une vitre : il assombrit pour rien.`,'','Les bases'],
+['filtre-ndcpl','filtres','ND et CPL réunis',`Un seul filtre pour assombrir et enlever les reflets : utile pour filmer la mer ou une rivière en plein jour.
+Règle les reflets d’abord, la lumière ensuite.
+Sur les modèles à deux bagues, note laquelle fait quoi avant de partir.
+Mieux vaut ce filtre qu’un CPL posé sur un ND variable, qui risque de tacher le ciel.`,'','Les bases'],
+['filtre-gnd','filtres','ND dégradé (GND) : calmer le ciel',`Sombre en haut, transparent en bas : le ciel garde ses détails et le sol reste clair.
+Transition dure pour un horizon droit, comme la mer. Transition douce pour des mornes ou des arbres.
+Place la limite sur l’horizon en regardant l’écran. Un modèle carré qui coulisse est bien plus facile à régler qu’un rond.
+Sur l’iPhone, le HDR fait déjà une partie de ce travail. Le filtre est surtout utile en vidéo.`,'','Les bases'],
+['filtre-gndinv','filtres','ND dégradé inversé : soleil sur l’horizon',`Il est plus sombre au milieu, là où se trouve le soleil, et s’éclaircit vers le haut.
+Fait pour les levers et couchers de soleil sur la mer, avec un horizon bien droit.
+Place la bande sombre juste sur l’horizon.
+Évite-le si un arbre ou une personne dépasse : son haut deviendrait noir.`,'','Les bases'],
+['filtre-uv','filtres','UV, skylight et protection',`Ils changent très peu l’image d’un téléphone.
+Leur vrai intérêt : arrêter le sable, le sel et les embruns.
+Ils protègent mal d’un choc et peuvent ajouter des reflets la nuit : retire-les face aux lampes.
+Le skylight ajoute une légère teinte rosée.`,'','Les bases'],
+
+['filtre-nuit','filtres','Filtre de nuit (anti-pollution lumineuse)',`Il retient surtout la lumière orange des vieux lampadaires au sodium.
+Il aide peu contre les LED blanches, de plus en plus courantes. L’effet reste discret.
+Il assombrit un peu et peut bleuir l’image : corrige avec la balance des blancs, idéalement en RAW.
+Loin des villes, retire-le : tu gagneras en lumière.
+Il ne remplace pas un lieu bien noir.`,'','Nuit et soleil'],
+['filtre-solaire','filtres','Filtre solaire : soleil et éclipse',`C’est le seul filtre pour photographier le soleil de près ou une éclipse. Un ND ordinaire ne suffit pas.
+Pose-le avant de viser le soleil, et devant la longue-vue ou les jumelles, jamais derrière.
+Ne regarde jamais le soleil à travers : cadre sur l’écran. Pour tes yeux, il faut des lunettes d’éclipse ISO 12312-2.
+Objectif 3x, trépied, flash coupé, exposition baissée. Le soleil restera petit.
+N’en fabrique pas un toi-même.`,'','Nuit et soleil'],
+
+['filtre-nb','filtres','Jaune, orange, rouge, vert : pour le noir et blanc',`Jaune : les nuages se détachent un peu du ciel bleu.
+Orange : même effet, plus marqué. Rouge : ciel presque noir, image très dramatique.
+Vert : sépare mieux les feuillages. Bleu : renforce la brume.
+Passe ensuite la photo en noir et blanc.
+Beaucoup d’applis imitent ces filtres après coup, sans perdre de lumière : essaie d’abord comme ça.`,'','Couleurs'],
+['filtre-chaud','filtres','Réchauffant ou refroidissant',`Le réchauffant dore la peau et les fins de journée. Le refroidissant donne une ambiance de petit matin ou de nuit.
+Verrouille la balance des blancs, sinon l’iPhone efface l’effet.
+Tu obtiens presque la même chose en changeant les kelvins dans Blackmagic Camera.`,'','Couleurs'],
+['filtre-couleur','filtres','Couleur unie ou dégradé coloré',`Il teinte toute l’image, ou seulement le ciel avec un dégradé orange, rose, bleu ou tabac.
+Verrouille la balance des blancs avant de le poser.
+Choisis une scène simple : silhouette, mur, bateau sur l’horizon.
+Pour un dégradé, cale la limite sur l’horizon.
+Un morceau de gélatine colorée devant l’objectif permet d’essayer sans acheter.`,'','Couleurs'],
+['filtre-rehausse','filtres','Rehausseur de rouges',`Il fait ressortir les rouges, les orangés et les bruns : flamboyants, balisiers, terre, toits.
+Il change aussi les autres couleurs : vérifie la peau et les blancs.
+Règle la balance des blancs avec le filtre en place.
+À éviter pour montrer la vraie couleur d’une fleur ou d’un oiseau.`,'','Couleurs'],
+['filtre-orbleu','filtres','Polarisant doré et bleu',`Il teinte les reflets en doré ou en bleu selon la façon dont tu le tournes.
+Cherche de l’eau, du sable mouillé ou une route après la pluie.
+Il dérègle la balance des blancs : règle-la à la main, ou corrige en RAW.
+Il assombrit vite les coins en grand angle : reste en 1x ou en 3x.`,'','Couleurs'],
+['filtre-eau','filtres','Rouge ou magenta : sous l’eau',`Rouge pour l’eau bleue, magenta pour l’eau verte.
+Il rend un peu des rouges que l’eau absorbe. Près de la surface, il rougit trop.
+Il aide pour les sujets à plus d’un mètre. De tout près, une lampe donne de meilleures couleurs.
+Ne combine pas le filtre et la lampe : le sujet deviendrait trop rouge.`,'','Couleurs'],
+['filtre-ir','filtres','Infrarouge : feuillages blancs',`Un filtre 720 nm laisse passer surtout l’infrarouge : les feuilles deviennent claires, le ciel très sombre.
+L’iPhone bloque une bonne partie de l’infrarouge : il faut du plein soleil, un trépied et parfois le mode Nuit.
+Utilise le 1x et plaque bien le filtre pour éviter les fuites de lumière.
+Une tache claire au centre est fréquente. Termine en noir et blanc.
+Ce n’est pas un filtre solaire : ne vise jamais le soleil avec.`,'','Couleurs'],
+
+['filtre-mist','filtres','Black Mist : halo doux de cinéma',`Il adoucit les lumières vives et la peau, et baisse un peu le contraste.
+Commence par 1/8, discret. 1/4 se voit nettement. 1/2 est un effet assumé.
+Très beau avec des lampes, des bougies, un contre-jour ou l’heure dorée.
+Trop de soleil dans l’objectif et l’image devient laiteuse : décale-toi un peu.
+À éviter pour la macro, les oiseaux et tout ce qui demande du détail.`,'','Créatifs'],
+['filtre-blanc','filtres','White Mist, Glow et Gold Mist',`White Mist et Glow : halo plus clair et ombres plus grises que le Black Mist, pour une ambiance de rêve.
+Gold Mist : même douceur avec une teinte chaude, jolie sur la peau et au coucher du soleil.
+Assombris un peu l’image pour garder du détail dans le halo.
+Les forces ne se comparent pas d’une marque à l’autre.`,'','Créatifs'],
+['filtre-soft','filtres','Flou doux (Soft Focus)',`Il pose un voile de flou sur toute l’image, dans l’esprit des vieux portraits.
+Fais la mise au point sur les yeux et compare avec une photo sans filtre.
+Un collant fin tendu devant l’objectif donne un effet proche.
+La version « centre net » garde le milieu clair : place le visage au centre.`,'','Créatifs'],
+['filtre-etoile','filtres','Étoile (Star)',`Chaque point de lumière devient une étoile à 4, 6 ou 8 branches.
+Il faut des points petits et vifs sur fond sombre : guirlandes, bougies, lampadaires, soleil sur les vagues.
+Tourne le filtre pour orienter les branches.
+Assombris l’image pour des étoiles bien dessinées.
+Peu de lumières suffisent : trop d’étoiles brouillent la photo.`,'','Créatifs'],
+['filtre-streak','filtres','Traits de lumière (Streak)',`Il étire chaque lampe en une longue ligne, souvent bleue, comme au cinéma.
+Idéal pour des phares, des néons ou une lampe de poche tournée vers toi, la nuit.
+Tourne-le jusqu’à ce que la ligne soit horizontale.
+Ce n’est pas un objectif anamorphique : l’image n’est pas élargie, il n’y a rien à corriger.`,'','Créatifs'],
+['filtre-prisme','filtres','Prisme et kaléidoscope',`Il multiplie ton sujet ou ajoute des reflets et des éclats.
+Fais la mise au point sur le sujet, verrouille-la, puis pose le filtre.
+Prends un sujet simple sur fond uni : visage, fleur, enseigne.
+Tourne lentement pendant que tu filmes pour un effet de rêve.
+Un prisme en verre tenu à la main au bord de l’objectif permet de doser l’effet.`,'','Créatifs'],
+['filtre-arc','filtres','Arc-en-ciel et halo',`L’arc-en-ciel étale chaque lampe en bandes de couleurs. Le halo dessine un cercle lumineux autour.
+Cherche une lumière forte et isolée, près du bord du cadre ou derrière la tête de quelqu’un.
+Change un peu l’angle : l’effet apparaît et disparaît vite.
+Un cristal, un CD ou un verre à facettes donne des reflets semblables.`,'','Créatifs'],
+['filtre-bonnette','filtres','Bonnette (Close-up)',`C’est une petite loupe pour s’approcher, notée +1, +2, +4 ou +10.
+Mise au point au plus loin, la distance de netteté est d’environ 1 m avec +1, 50 cm avec +2, 25 cm avec +4 et 10 cm avec +10.
+Avec le 3x, tu gardes de la distance avec l’insecte.
+La zone nette est très fine : avance et recule au lieu de toucher l’écran.
+Coupe la macro automatique, qui changerait d’objectif.`,'','Créatifs'],
+['filtre-split','filtres','Demi-bonnette (Split Diopter)',`Une moitié agrandit de près, l’autre laisse voir au loin : une fleur et une personne au fond paraissent nettes ensemble.
+Fais la mise au point sur le fond, puis avance ou recule l’objet proche jusqu’à ce qu’il soit net.
+Cache la limite floue sur une ligne du décor : arbre, porte, horizon.
+Tourne le filtre pour changer le côté agrandi.`,'','Créatifs'],
+['filtre-bokeh','filtres','Formes dans le flou (cœurs, étoiles)',`Un cache découpé change la forme des lumières floues du fond.
+Seul sur l’iPhone, l’effet est faible : l’objectif est trop petit. Il marche mieux avec un adaptateur et un vrai objectif très ouvert, comme un 50 mm.
+Place le sujet près de toi et des guirlandes loin derrière.
+Le flou du mode Portrait est calculé : il ne prend pas la forme du cache.`,'','Créatifs'],
+['filtre-maison','filtres','Filtres faits maison',`Collant tendu : douceur et petits halos.
+Film alimentaire froissé autour de l’objectif, centre laissé libre : bords rêveurs.
+Papier de bonbon transparent : couleur. Verre d’eau ou cristal : reflets.
+Protège l’objectif : rien de gras ni de rugueux contre le verre.
+Jamais de filtre maison pour le soleil.`,'','Créatifs']
+].map(a => ({ id: a[0], g: a[1], s: a[2], r: a[3], i: a[4] ?? 'iPhone 13 Pro', k: a[5], t: 0 }));

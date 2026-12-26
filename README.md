@@ -6,7 +6,7 @@ Les listes restent sur l'appareil : rien n'est envoyé ici.
 
 À chaque modification, changer `VERSION` dans `sw.js`, sinon l'iPhone garde l'ancienne version.
 
-Les astuces de départ sont dans `astuces.js`. Ne change jamais leur `id` : l'appli garde sur l'iPhone les astuces modifiées, reliées par cet `id`.
+Les astuces de départ sont dans `astuces.js`. Ne change jamais leur `id` : l'appli garde sur l'iPhone les astuces modifiées, reliées par cet `id`. Les sources des guides Vidéo et Filtres sont en commentaire dans le fichier.
 
 Les espèces de Martinique sont dans `especes.js`, leurs photos dans `especes/`. Là aussi, les `id` ne changent jamais. Pour remplacer une photo, donner un nouveau nom de fichier : l'iPhone garde les photos déjà téléchargées.
 
