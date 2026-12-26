@@ -1013,6 +1013,9 @@ $('share').onclick=async()=>{if(!copyFile)return;let can=false;try{can=navigator
 $('file').onchange=async e=>{const f=e.target.files[0];fromFile=f?await f.text():'';if(f)$('paste').value=''};
 $('restore').onclick=async()=>{let a=[],b=[],c=[],w=[],j=[],l=[],so=[],nt=[],ph={},im={},fv=[],pc=null;try{const d=JSON.parse($('paste').value.trim()||fromFile);a=[...clean(d.items),...clean((Array.isArray(d.cours)?d.cours:[]).map(x=>({...x,l:'cours'}))),...clean((Array.isArray(d.inspi)?d.inspi:[]).map(x=>({...x,l:'inspi'})))];b=cleanTips(d.tips);c=cleanObs(d.nature);w=cleanArt(d.rue);j=cleanJeux(d.defis);l=cleanPrets(d.prets);so=cleanSorties(d.sorties);nt=cleanNotes(d.notes);fv=cleanPics(d.fav);pc=d.sac;im=d.images||{};ph=d.photos||{}}catch{}
   const count=a.length+b.length+c.length+w.length+j.length+l.length+so.length+nt.length;if(Object.keys(im).length)return addImages(im,a);if(!count)return berr('Ce texte n’est pas une copie de tes listes.');
+  // Une page déjà suivie n'est pas ajoutée deux fois, même si elle a été saisie à la main sous un autre id.
+  const page=x=>x.l==='inspi'&&x.u?x.u.toLowerCase().replace(/^https?:\/\/(www\.)?/,'').replace(/[?#].*$/,'').replace(/\/+$/,''):'',suivies=new Set(items.map(page).filter(Boolean)),su=new Set(items.map(i=>i.id)),inspiSeul=a.length===count&&a.every(x=>x.l==='inspi');a=a.filter(x=>{const k=page(x);if(su.has(x.id)||!k)return true;if(suivies.has(k))return false;suivies.add(k);return true});
+  const neuves=a.filter(x=>!su.has(x.id)).length;
   const m=new Map(items.map(i=>[i.id,i]));for(const x of a)if(!m.has(x.id)||m.get(x.id).t<x.t)m.set(x.id,x);
   const n=new Map(tips.map(i=>[i.id,i]));for(const x of b)if(!n.has(x.id)||n.get(x.id).t<x.t)n.set(x.id,x);
   const o=new Map(obs.map(i=>[i.id,i]));for(const x of c)if(!o.has(x.id)||o.get(x.id).t<x.t)o.set(x.id,x);
@@ -1024,8 +1027,8 @@ $('restore').onclick=async()=>{let a=[],b=[],c=[],w=[],j=[],l=[],so=[],nt=[],ph=
   const need=Object.keys(ph).filter(k=>/^[\w-]+$/.test(k)&&!thumbs.has(k));let bad=0;$('restore').disabled=true;
   for(const k of need){try{await putPic(k,unb64(ph[k][0]),unb64(ph[k][1]))}catch{bad++}}
   $('restore').disabled=false;if(bad)return berr(`${n1(bad,'photo')} impossible${bad>1?'s':''} à restaurer, sans doute par manque de place. Rien d’autre n’a changé.`);
-  $('backup').close();commit([...m.values()],count>1?count+' éléments restaurés':'1 élément restauré',[...n.values()],[...o.values()],[...p.values()],[...z.values()],[...y.values()],[...zo.values()],[...no.values()]);
-  if(fv.length){extra.fav=[...new Set([...extra.fav,...fv])];keep(XKEY,extra)}if(pc&&!localStorage.getItem(PKEY)){pack=cleanPack(pc);keep(PKEY,pack)}draw()};
+  $('backup').close();commit([...m.values()],inspiSeul?neuves?n1(neuves,'inspiration')+(neuves>1?' ajoutées':' ajoutée'):'Rien de nouveau : tu as déjà ces inspirations':count>1?count+' éléments restaurés':'1 élément restauré',[...n.values()],[...o.values()],[...p.values()],[...z.values()],[...y.values()],[...zo.values()],[...no.values()]);
+  if(fv.length){extra.fav=[...new Set([...extra.fav,...fv])];keep(XKEY,extra)}if(pc&&!localStorage.getItem(PKEY)){pack=cleanPack(pc);keep(PKEY,pack)}if(inspiSeul)go('inspi');else draw()};
 // Un fichier d'images complète les objets qui n'ont pas de photo et ajoute ceux qu'il apporte, sans rien changer d'autre.
 async function addImages(im,extra){
   const news=extra.filter(x=>!items.some(i=>i.id===x.id)),list=[...items,...news],want=list.filter(x=>!x.pics.length&&Array.isArray(im[x.id])),got=new Map();let bad=0;$('restore').disabled=true;
