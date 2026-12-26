@@ -144,7 +144,7 @@ fieldset{border:0;margin:0;padding:0}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.gal button{padding:0;aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative}.gal img{width:100%;height:100%;object-fit:cover;display:block}
 .gal .fav::after{content:"\2605";position:absolute;right:5px;top:4px;width:26px;height:26px;border-radius:50%;background:var(--hotbg);color:#fff;font-size:15px;line-height:26px}
 .months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.months button{padding:0;border-radius:22px;background:var(--field);font-weight:600}.months button[aria-pressed=true]{background:var(--sea);color:#fff}
-.grp{border-bottom:1px solid var(--line)}.grp>summary{min-height:60px}.grp>summary h2{margin:0;flex:1}.grp>summary span{color:var(--soft);font-weight:400;font-size:15px;white-space:nowrap}.grp[open]>summary~:last-child{margin-bottom:14px}
+.grp{border-bottom:1px solid var(--line)}.grp>summary{min-height:60px}.grp>summary h2{margin:0;flex:1}.grp>summary span{text-align:right;color:var(--soft);font-weight:400;font-size:15px;white-space:nowrap}.grp[open]>summary~:last-child{margin-bottom:14px}
 .cal summary>span{flex:1}.cal summary small{display:block;color:var(--soft);font-size:15px;font-weight:400}.cal summary img,.cal summary .noimg,.cal summary svg{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;background:var(--field)}
 .cal .in{display:grid;gap:12px;padding:0 0 18px}.cal .in p{margin:0}.cal .soft{color:var(--soft);font-size:15px}.cal .soft a{color:inherit}
 .year{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;text-align:center;font-size:13px;color:var(--soft)}.year span::before{content:"";display:block;height:8px;border-radius:4px;background:var(--line);margin-bottom:3px}.year .on::before{background:var(--hotbg)}.year .on{color:var(--ink);font-weight:700}
@@ -256,6 +256,9 @@ fieldset{border:0;margin:0;padding:0}
   <div id="r-place"><p style="margin:0 0 10px" id="r-where"></p><a class="map" id="r-map" target="_blank" rel="noopener noreferrer">Ouvrir dans Plans</a><p class="names" id="r-pos"></p></div>
   <label class="tick"><input type="checkbox" id="r-v"><span id="r-vl"></span></label>
   <label><span id="r-tl"></span><input id="r-t" type="date"></label>
+  <div id="r-etat"><label class="tick"><input type="checkbox" id="r-ab">Dégradée</label>
+  <label class="tick"><input type="checkbox" id="r-di">N’existe plus</label>
+  <label id="r-ecl" style="margin-top:8px">Constaté le<input id="r-ec" type="date"></label></div>
   <div><b style="font-size:16px">Mes photos</b><div class="shots" id="r-pics" style="margin-top:6px"></div></div>
   <label>Mes notes<textarea id="r-m" rows="3" placeholder="Technique, signature, lumière, meilleur angle…"></textarea></label>
   <details id="r-more"><summary id="r-sum">Compléter la fiche</summary><div class="box">
@@ -267,7 +270,6 @@ fieldset{border:0;margin:0;padding:0}
     <button type="button" class="map" id="r-gps" style="background:var(--field);color:var(--ink)">Noter ma position actuelle</button>
     <p class="names" id="r-ll" role="status"></p>
     <label id="r-yl">Année<input id="r-y" inputmode="numeric" maxlength="4" autocomplete="off"></label>
-    <label id="r-el">État<select id="r-et"><option value="">Pas encore vérifié</option><option value="la">Toujours là</option><option value="abime">Abîmée ou recouverte en partie</option><option value="d">Disparue</option></select></label>
   </div></details>
   <p class="err" id="rerr" role="alert" hidden></p>
   <div class="end"><button type="button" id="rclose">Fermer</button><button class="big">Enregistrer</button></div>
@@ -406,7 +408,7 @@ const ELSE=['x','Lieu à trouver',`<rect width="80" height="180" fill="#4b686a"/
 const COMMUNES='Ajoupa-Bouillon,Basse-Pointe,Bellefontaine,Case-Pilote,Ducos,Fonds-Saint-Denis,Fort-de-France,Grand’Rivière,Gros-Morne,La Trinité,Le Carbet,Le Diamant,Le François,Le Lamentin,Le Lorrain,Le Marigot,Le Marin,Le Morne-Rouge,Le Morne-Vert,Le Prêcheur,Le Robert,Le Vauclin,Les Anses-d’Arlet,Les Trois-Îlets,Macouba,Rivière-Pilote,Rivière-Salée,Saint-Esprit,Saint-Joseph,Saint-Pierre,Sainte-Anne,Sainte-Luce,Sainte-Marie,Schoelcher'.split(',');
 const SOUTH='Ducos,Le Diamant,Le François,Le Lamentin,Le Marin,Le Vauclin,Les Anses-d’Arlet,Rivière-Pilote,Rivière-Salée,Saint-Esprit,Saint-Joseph,Sainte-Anne,Sainte-Luce'.split(',');
 const zoneOf=c=>({'':'x','Fort-de-France':'q','Schoelcher':'s','Les Trois-Îlets':'i'})[c]||(SOUTH.includes(c)?'p':COMMUNES.includes(c)?'n':'x');
-const RVIEWS=[['','Toutes'],['vu','Déjà vues'],['avoir','À voir'],['photo','Avec mes photos'],['ll','Position exacte'],['pa','Fresques anciennes']];
+const RVIEWS=[['','Toutes'],['vu','Déjà vues'],['avoir','À voir'],['abime','Dégradées'],['fini','N’existent plus'],['photo','Avec mes photos'],['ll','Position exacte'],['pa','Fresques anciennes']];
 const LVIEWS=[['','Tous'],['mois','Bien en ce moment'],['avoir','À faire'],['vu','Déjà visités'],['photo','Avec mes photos']];
 const SORTES=[
  ['f','Fêtes',`<rect width="80" height="180" fill="#d81e4a"/><path d="M-4 -4H84V34Q60 46 40 34T-4 34Z" fill="#ffd34d"/><path d="M8 34L16 52L24 38M34 32L40 50L48 34M58 38L66 54L74 36" fill="#fff"/><path d="M14 118Q10 72 40 72T66 118Q62 146 40 150Q18 146 14 118Z" fill="#0b7f88"/><path d="M40 72V96M30 80L40 92L50 80" stroke="#ffd34d" stroke-width="4" fill="none"/><path d="M16 88Q2 70 8 50Q22 60 28 76ZM64 88Q78 70 72 50Q58 60 52 76Z" fill="#ffd34d"/><path d="M22 104Q30 96 37 106Q30 112 22 104ZM58 104Q50 96 43 106Q50 112 58 104Z" fill="#fff"/><path d="M26 126Q40 136 54 126Q48 142 40 142T26 126Z" fill="#ffd34d"/>`],
@@ -488,7 +490,7 @@ const guide=()=>{const m=new Map(tips.map(x=>[x.id,x]));return [...ASTUCES.map(a
 const cleanPics=a=>(Array.isArray(a)?a:[]).map(String).filter(k=>/^[\w-]+$/.test(k));
 const pair=a=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite)?a:null;
 // art : ce que Sakina note sur une œuvre. e ne garde que les champs qui changent la fiche livrée, pour que celle-ci puisse encore être complétée.
-const EDIT=['n','a','c','ad','y','et','z'];
+const EDIT=['n','a','c','ad','y','et','ec','z'];
 const cleanArt=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.id).map(x=>{const e={};for(const k of EDIT)if(typeof x.e?.[k]==='string')e[k]=x.e[k];if(pair(x.e?.ll))e.ll=x.e.ll;return {id:String(x.id),v:x.v?1:0,d:/^\d{4}-\d\d-\d\d$/.test(x.d)?x.d:'',m:String(x.m||''),pics:cleanPics(x.pics),e,t:Number(x.t)||0,...(x.own?{own:1}:{}),...(x.k==='l'?{k:'l'}:{})}});
 const walls=()=>{const m=new Map(art.map(x=>[x.id,x])),mix=(b,o)=>{const x={...b,...o?.e,o,base:b};if(o?.e.c!=null&&o.e.c!==b.c||!b.z)x.z=zoneOf(x.c||'');return x};
   return [...OEUVRES.map(b=>mix(b,m.get(b.id))),...art.filter(x=>x.own&&x.k!=='l').map(x=>mix({id:x.id,own:1},x))]};
@@ -579,17 +581,19 @@ const plis=new Map(),cle=id=>[tab,genre,zone,group,kind,$('q').value.trim(),$('f
 const groupe=(t,r,body,seen,note)=>{const neuf=r.filter(x=>Date.now()-(x.o?.t||x.t||0)<4000).length===1,on=!!($('q').value.trim()||{rue:zone,lieu:zone,nature:group,defi:kind}[tab]||!['rue','lieu','nature','defi'].includes(tab)&&genre)||seen.length<=8;
   if(neuf)plis.set(cle(t),true);
   return `<details class="grp" ${pli(t,on)}><summary><h2>${esc(t)}</h2><span>${note||r.length}</span></summary>${body}</details>`};
+const abim=r=>{const a=r.filter(x=>x.et==='abime').length,d=r.filter(x=>x.et==='d').length;return [a&&n1(a,'dégradée'),d&&n1(d,'disparue')].filter(Boolean).map(t=>'<br>'+t).join('')};
 const compte=r=>`${r.filter(x=>x.o?.v).length} sur ${r.length}`;
+const etat=x=>x.et==='d'||x.et==='abime'?(x.et==='d'?'N’existe plus':'Dégradée')+(x.o?.e?.ec?', constaté le '+esc(day(x.o.e.ec)):x.o?.e?.et?'':', selon une source'):'';
 function drawArt(){
   const all=walls(),q=norm($('q').value.trim()),v=$('fcat').value;
   $('genres').classList.toggle('on',!!zone);
   for(const b of $('genres').children){const g=all.filter(x=>x.z===b.dataset.g);b.setAttribute('aria-pressed',b.dataset.g===zone);b.querySelector('small').textContent=`${g.filter(x=>x.o?.v).length} sur ${g.length}`}
-  const ok={'':()=>1,vu:x=>x.o?.v,avoir:x=>!x.o?.v&&x.et!=='d',photo:x=>x.o?.pics.length,ll:x=>x.ll,pa:x=>x.pa}[v];
+  const ok={'':()=>1,vu:x=>x.o?.v,avoir:x=>!x.o?.v&&x.et!=='d',photo:x=>x.o?.pics.length,ll:x=>x.ll,pa:x=>x.pa,abime:x=>x.et==='abime',fini:x=>x.et==='d'}[v];
   const seen=all.filter(x=>(!zone||x.z===zone)&&ok(x)&&(!q||norm([x.n,x.n2,x.a,x.c,x.q,x.ad,x.fe,x.y,x.d,x.o?.m].join(' ')).includes(q)));
   const vus=seen.filter(x=>x.o?.v).length;
   document.querySelector('.tools').hidden=$('sum').hidden=false;
   $('sum').innerHTML=`<span>${n1(vus,'vue')} sur ${n1(seen.length,'œuvre')}</span>${zone||v||q?'<button id="reset">Tout voir</button>':''}`;
-  $('list').innerHTML=([...ZONES,ELSE].map(g=>{const r=seen.filter(x=>x.z===g[0]);return r.length?groupe(g[1],r,`<ul class="sp">${r.map(x=>{const n=x.n||'Sans titre connu',i=thumb(x.o);return `<li class="row"><button class="item" data-art="${esc(x.id)}">${i?`<img src="${i}" alt="" width="92" height="69">`:`<svg viewBox="0 25 80 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g[2]}</svg>`}<span><b>${esc(n)}</b><small>${esc(x.a||'Artiste inconnu')}${x.y?', '+esc(x.y):''}</small>${place(x)?`<small>${esc(place(x))}</small>`:''}${x.et==='d'?'<small class="warn">Disparue</small>':x.et==='i'||x.et==='abime'?'<small class="warn">Abîmée ou incertaine</small>':''}${x.o?.v?`<small>${x.o.d?'Vue le '+esc(day(x.o.d)):'Vue'}</small>`:''}</span></button><button class="see" data-seen="${esc(x.id)}" aria-pressed="${!!x.o?.v}" aria-label="Vue : ${esc(n)}${x.a?', '+esc(x.a):''}"><i></i></button></li>`}).join('')}</ul>`,seen,compte(r)):''}).join('')||'<div class="empty"><h2>Rien ici</h2><p>Aucune œuvre ne correspond. Touche + pour ajouter ta découverte.</p></div>')+
+  $('list').innerHTML=([...ZONES,ELSE].map(g=>{const r=seen.filter(x=>x.z===g[0]);return r.length?groupe(g[1],r,`<ul class="sp">${r.map(x=>{const n=x.n||'Sans titre connu',i=thumb(x.o);return `<li class="row"><button class="item" data-art="${esc(x.id)}">${i?`<img src="${i}" alt="" width="92" height="69">`:`<svg viewBox="0 25 80 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g[2]}</svg>`}<span><b>${esc(n)}</b><small>${esc(x.a||'Artiste inconnu')}${x.y?', '+esc(x.y):''}</small>${place(x)?`<small>${esc(place(x))}</small>`:''}${etat(x)?`<small class="warn">${etat(x)}</small>`:x.et==='i'?'<small class="warn">État incertain</small>':''}${x.o?.v?`<small>${x.o.d?'Vue le '+esc(day(x.o.d)):'Vue'}</small>`:''}</span></button><button class="see" data-seen="${esc(x.id)}" aria-pressed="${!!x.o?.v}" aria-label="Vue : ${esc(n)}${x.a?', '+esc(x.a):''}"><i></i></button></li>`}).join('')}</ul>`,seen,compte(r)+abim(r)):''}).join('')||'<div class="empty"><h2>Rien ici</h2><p>Aucune œuvre ne correspond. Touche + pour ajouter ta découverte.</p></div>')+
   `<details class="src"><summary>D’où vient cette liste ?</summary><p>${OEUVRES.length} œuvres relevées le 25 décembre 2026 sur des sites publics, surtout ArtMada, MilMurs et Street Art Cities. Les liens sont en bas de chaque fiche.</p><p>Les murs changent vite : une œuvre peut avoir été repeinte. Les photos trouvées en ligne sont protégées, c’est donc à toi de mettre les tiennes.</p></details>`;
 }
 function drawLieux(){
@@ -813,29 +817,31 @@ $('r-c').innerHTML='<option value="">Je ne sais pas</option>'+COMMUNES.map(c=>`<
 const showLL=()=>{$('r-ll').textContent=rll?`Position notée : ${rll.map(n=>n.toFixed(5)).join(', ')}`:'';$('r-ll').hidden=!rll};
 function openArt(id){const L=id?isLieu(id):tab==='lieu',x=(L?spots():walls()).find(i=>i.id===id);rcur=x||null;rlieu=L;const o=x?.o||{};
   $('r-vl').textContent=L?'C’est fait':'Je l’ai vue';$('r-tl').textContent=L?'Date de la visite':'Date de l’observation';$('r-nl').textContent=L?'Nom':'Titre';$('r-n').placeholder=L?'Ex. fête patronale, vieux pont…':'Si tu le connais';$('r-m').placeholder=L?'Lumière, meilleur endroit, horaires, qui contacter…':'Technique, signature, lumière, meilleur angle…';
-  for(const k of['al','yl','el'])$('r-'+k).hidden=L;$('r-kl').hidden=!L||!!(x&&!x.own);$('r-k').value=x?.z||zone||'f';
+  for(const k of['al','yl','etat'])$('r-'+k).hidden=L;$('r-ab').checked=x?.et==='abime';$('r-di').checked=x?.et==='d';$('r-ec').value=/^\d{4}-\d\d-\d\d$/.test(o.e?.ec)?o.e.ec:'';$('r-ecl').hidden=!$('r-ab').checked&&!$('r-di').checked;$('r-kl').hidden=!L||!!(x&&!x.own);$('r-k').value=x?.z||zone||'f';
   $('rtitle').textContent=x?x.n||(L?'Sans nom':'Sans titre connu'):L?'Ajouter un lieu ou une fête':'Ajouter une œuvre';
   $('r-names').innerHTML=L?(x?esc(SORTES.find(g=>g[0]===x.z)?.[1]||''):''):x?[esc(x.a||'Artiste inconnu')+(x.y?', '+esc(x.y):''),x.n2&&'Aussi appelée « '+esc(x.n2)+' »',esc(x.fe||''),x.pa&&'Fresque ou relief ancien'].filter(Boolean).join('<br>'):'';
   const show=(k,t)=>{$('r-'+k).textContent=t||'';$('r-'+k).hidden=!t},nx=x&&L&&nextOf(x);show('when',L&&x&&[nx&&soonText(nx[0])+'.',x.dt&&!nx?'Prochaines dates à confirmer. Dernières connues : '+x.qd:x.qd].filter(Boolean).join(' '));show('q',L&&x?.q&&'À savoir : '+x.q.replace(/^./,c=>c.toLowerCase()));$('r-i').hidden=!(L&&x?.i);$('r-i').lastElementChild.textContent=x?.i||'';
-  const warn=L?x?.r:x&&[x.ac==='p'&&'Lieu privé : demande l’autorisation avant d’entrer.',x.et==='d'&&STATE.d].filter(Boolean).join(' ');$('r-x').textContent=warn||'';$('r-x').hidden=!warn;
-  const text=L?x?.d:x&&[x.d,x.et&&x.et!=='d'&&STATE[x.et],x.m].filter(Boolean).join(' ');$('r-d').textContent=text||'';$('r-d').hidden=!text;
+  const warn=L?x?.r:x&&[x.ac==='p'&&'Lieu privé : demande l’autorisation avant d’entrer.',etat(x)&&etat(x)+'.'].filter(Boolean).join(' ');$('r-x').textContent=warn||'';$('r-x').hidden=!warn;
+  const text=L?x?.d:x&&[x.d,x.et&&x.et!=='d'&&x.et!=='abime'&&STATE[x.et],x.m].filter(Boolean).join(' ');$('r-d').textContent=text||'';$('r-d').hidden=!text;
   const w=x?place(x):'';$('r-place').hidden=!(w||x?.ll);$('r-where').textContent=w;
   const sure=x&&(x.ll||x.po==='p');$('r-map').href='https://maps.apple.com/?'+(x?.ll?`ll=${x.ll.join(',')}&q=${encodeURIComponent(x.n||x.a||'Ici')}`:'q='+encodeURIComponent([x?.ad||x?.q,x?.c,'Martinique'].filter(Boolean).join(', ')));
   $('r-map').hidden=!x?.ll&&!x?.c;$('r-pos').textContent=sure?'':x?.ad||x?.q?'Position approximative : cherche autour de ce repère.':'Lieu exact inconnu : Plans montre seulement la commune.';if(L){$('r-pos').textContent='Plans cherche ce nom : vérifie que c’est le bon endroit.'}$('r-pos').hidden=!!(L?x?.ll:sure);
   $('r-v').checked=x?!!o.v:true;$('r-t').value=o.d||(x?'':today());$('r-m').value=o.m||'';box='r';shots=[...o.pics||[]];drawShots();
   $('r-more').open=!x||!!x.own;$('r-sum').textContent=x&&!x.own?'Compléter ou corriger la fiche':L?'Le lieu ou la fête':'L’œuvre';
-  $('r-n').value=x?.n||'';$('r-a').value=x?.a||'';$('r-c').value=(x?.c||'').replace(/'/g,'’');$('r-ad').value=x?.ad||'';$('r-y').value=x?.y||'';$('r-et').value=o.e?.et||'';rll=x?.ll||null;showLL();
+  $('r-n').value=x?.n||'';$('r-a').value=x?.a||'';$('r-c').value=(x?.c||'').replace(/'/g,'’');$('r-ad').value=x?.ad||'';$('r-y').value=x?.y||'';rll=x?.ll||null;showLL();
   $('rerr').hidden=true;$('rdel').hidden=!x?.own;
   $('r-s').innerHTML=x?.s?'Sources : '+x.s.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(dom(u))}</a>`).join(', '):'';$('r-s').hidden=!x?.s;
   $('rue').showModal();$('rue').scrollTop=0}
 $('r-v').onchange=()=>{if($('r-v').checked&&!$('r-t').value)$('r-t').value=today()};
 $('r-t').onchange=()=>{if($('r-t').value)$('r-v').checked=true};
+// Une œuvre est dégradée ou disparue, pas les deux. La date du jour se met toute seule.
+for(const [a,b] of [['r-ab','r-di'],['r-di','r-ab']])$(a).onchange=()=>{if($(a).checked)$(b).checked=false;const on=$(a).checked||$(b).checked;$('r-ecl').hidden=!on;if($(a).checked)$('r-ec').value=today();if(!on)$('r-ec').value=''};
 $('r-gps').onclick=()=>{$('r-ll').hidden=false;$('r-ll').textContent='Recherche de ta position…';
   if(!navigator.geolocation)return void($('r-ll').textContent='Position indisponible sur cet appareil.');
   navigator.geolocation.getCurrentPosition(p=>{rll=[+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6)];showLL()},e=>{$('r-ll').textContent=e.code===1?'Position refusée. Autorise-la dans Réglages, ou écris un repère.':'Position introuvable. Réessaie à ciel ouvert, ou écris un repère.'},{enableHighAccuracy:true,timeout:20000})};
 $('rform').onsubmit=e=>{e.preventDefault();if(busyPics)return;const x=rcur,b=x?.base||{},f={n:$('r-n').value.trim(),a:$('r-a').value.trim(),c:$('r-c').value,ad:$('r-ad').value.trim(),y:$('r-y').value.trim()},ed={};
   for(const k in f)if(f[k]!==(b[k]||''))ed[k]=f[k];
-  if(rlieu){delete ed.a;delete ed.y;if(!x||x.own)ed.z=$('r-k').value}else if($('r-et').value)ed.et=$('r-et').value;if(rll&&String(rll)!==String(b.ll))ed.ll=rll;
+  if(rlieu){delete ed.a;delete ed.y;if(!x||x.own)ed.z=$('r-k').value}else{const et=$('r-di').checked?'d':$('r-ab').checked?'abime':b.et==='d'||x?.et==='la'?'la':'',ec=/^(d|abime)$/.test(et)?$('r-ec').value:'';if(et&&(et!==b.et||ec))ed.et=et;if(ec)ed.ec=ec}if(rll&&String(rll)!==String(b.ll))ed.ll=rll;
   if((!x||x.own)&&!f.n&&!f.a&&!f.ad&&!f.c&&!rll&&!shots.length&&!$('r-m').value.trim()){$('rerr').textContent=rlieu?'Donne-lui au moins un nom, un lieu ou une photo.':'Ajoute au moins un titre, un artiste, un lieu ou une photo.';$('rerr').hidden=false;return}
   const v=$('r-v').checked?1:0,o={id:x?.id||uid(),v,d:v?$('r-t').value:'',m:$('r-m').value.trim(),pics:shots,e:ed,t:Date.now(),...(!x||x.own?{own:1}:{}),...(rlieu?{k:'l'}:{})};
   $('rue').close();if(!x){$('q').value='';$('fcat').value='';zone=''}commit(items,x?'Fiche enregistrée':rlieu?'Idée ajoutée':'Œuvre ajoutée',tips,obs,putIn(art,o))};
