@@ -178,6 +178,9 @@ fieldset{border:0;margin:0;padding:0}
   <label>Note<textarea id="f-m" rows="3" placeholder="Taille, compatibilité, réglages…"></textarea></label>
   <div><b style="font-size:16px">Photo de l’objet</b><div class="shots" id="f-pics" style="margin-top:6px"></div></div>
   <div id="f-hist"><b style="font-size:16px">Ses prêts</b><ul class="hist" id="f-h"></ul></div>
+  <div id="f-bag"><label>Volume en litres<input id="f-v" inputmode="decimal" autocomplete="off" placeholder="Ex. 10"></label>
+  <fieldset style="margin-top:14px"><legend>Pour quelles situations ?</legend><div class="chips" id="f-s"></div></fieldset>
+  <label class="tick"><input type="checkbox" id="f-t">Peut porter un trépied</label></div>
   <label class="tick" id="f-bl"><input type="checkbox" id="f-b">À recharger avant une sortie</label>
   <div class="end"><button type="button" id="cancel">Fermer</button><button class="big">Enregistrer</button></div>
   <button type="button" class="del" id="del">Supprimer</button>
@@ -342,7 +345,7 @@ const GENRES=[
 // « Filtres » est un sujet de guide, pas un usage : on ne range pas de matériel dedans.
 const USAGES=GENRES.filter(g=>g[0]!=='filtres');
 const OWN=['#7b3f8c','#c2502f','#1f7a8c','#3f7d3a'].map(c=>`<rect width="80" height="180" fill="${c}"/><circle cx="40" cy="78" r="30" fill="#fff" opacity=".22"/><circle cx="40" cy="78" r="23" fill="#04211f"/><circle cx="40" cy="78" r="13" fill="#0b7f88"/><circle cx="33" cy="70" r="5" fill="#fff"/>`);
-const CATS=[['objectif','Objectifs et filtres'],['lumiere','Éclairage'],['micro','Micros'],['stab','Trépieds et supports'],['eau','Étanchéité'],['optique','Longues-vues et jumelles'],['livre','Livres'],['appli','Applications'],['tel','iPhone et accessoires'],['autre','Autre']];
+const CATS=[['objectif','Objectifs et filtres'],['lumiere','Éclairage'],['micro','Micros'],['stab','Trépieds et supports'],['eau','Étanchéité'],['sacs','Sacs'],['optique','Longues-vues et jumelles'],['livre','Livres'],['appli','Applications'],['tel','iPhone et accessoires'],['autre','Autre']];
 const GROUPS=[['o','Oiseaux','colibri-madere'],['r','Reptiles et grenouilles','anolis'],['a','Mammifères','manicou'],['m','Vie marine','tortue-verte'],['b','Petites bêtes','matoutou'],['t','Arbres','cocotier'],['f','Fleurs et plantes','balisier-rouge']];
 const brick='<path d="M0 30H80M0 60H80M0 90H80M0 120H80M0 150H80M40 0V30M12 30V60M62 30V60M40 60V90M12 90V120M62 90V120M40 120V150M12 150V180M62 150V180" stroke="#000" stroke-opacity=".13" stroke-width="1.500"/>';
 const ZONES=[
@@ -382,6 +385,11 @@ const FLAGS={P:'Protégée',M:'Menacée en Martinique',E:'N’existe qu’en Mar
 const pic=id=>`especes/${id}.webp`;
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const STEPS=[['afaire','À suivre'],['encours','En cours'],['fini','Terminées']];
+// Sacs : volume en litres, trépied, et situations où ils conviennent.
+const LIEUX=[['ville','En ville'],['rando','Randonnée'],['plage','Plage ou bateau'],['nage','Dans l’eau'],['pluie','Risque de pluie'],['voyage','Voyage']];
+const cleanBag=b=>({v:Number(b?.v)>0?Number(b.v):null,t:b?.t?1:0,s:LIEUX.map(l=>l[0]).filter(k=>Array.isArray(b?.s)&&b.s.includes(k))});
+// Place prise par un objet, en litres : une estimation par type, pour écarter les sacs trop petits.
+const PLACE={objectif:.5,lumiere:.8,micro:.4,stab:1,eau:1,optique:4,livre:1,appli:0,tel:.4,autre:.5},isTripod=x=>/trepied/.test(norm(x.n));
 const kinds=l=>l==='cours'?STEPS:CATS;
 const gname=k=>GENRES.find(g=>g[0]===k)?.[1]||k;
 // Un usage maison est rangé sous son nom ; il existe tant qu'un objet l'utilise.
@@ -392,7 +400,7 @@ const today=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.get
 const day=s=>{const [y,m,d]=s.split('-').map(Number);return new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,d)).replace(/^1 /,'1er ')};
 const stamp=t=>new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric'}).format(new Date(t));
 const link=u=>{u=String(u||'').trim();if(!u)return '';if(!/^[a-z][a-z\d+.-]*:/i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&x.hostname.includes('.')?x.href:null}catch{return null}};
-const clean=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.n&&x.id).map(x=>({id:String(x.id),l:['envie','cours'].includes(x.l)?x.l:'sac',n:String(x.n),c:kinds(x.l).some(c=>c[0]===x.c)?x.c:x.l==='cours'?'afaire':'autre',g:[...new Set((Array.isArray(x.g)?x.g:[]).map(usage).filter(Boolean))],u:link(x.u)||'',pics:cleanPics(x.pics),...(x.b===0||x.b===1?{b:x.b}:{}),p:Number.isFinite(x.p)?x.p:null,m:String(x.m||''),t:Number(x.t)||0,...(x.lent?.w?{lent:{w:String(x.lent.w),d:/^\d{4}-\d\d-\d\d$/.test(x.lent.d)?x.lent.d:''}}:{})}));
+const clean=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.n&&x.id).map(x=>({id:String(x.id),l:['envie','cours'].includes(x.l)?x.l:'sac',n:String(x.n),c:kinds(x.l).some(c=>c[0]===x.c)?x.c:x.l==='cours'?'afaire':'autre',g:[...new Set((Array.isArray(x.g)?x.g:[]).map(usage).filter(Boolean))],u:link(x.u)||'',pics:cleanPics(x.pics),...(x.b===0||x.b===1?{b:x.b}:{}),p:Number.isFinite(x.p)?x.p:null,m:String(x.m||''),t:Number(x.t)||0,...(x.c==='sacs'?{bag:cleanBag(x.bag)}:{}),...(x.lent?.w?{lent:{w:String(x.lent.w),d:/^\d{4}-\d\d-\d\d$/.test(x.lent.d)?x.lent.d:''}}:{})}));
 // tips ne garde que ce que Sakina a écrit, modifié ou supprimé (del) ; le reste vient d'astuces.js.
 const cleanTips=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.id&&(x.del||(x.s&&x.g))).map(x=>x.del?{id:String(x.id),del:1,t:Number(x.t)||0}:{id:String(x.id),g:usage(x.g),s:String(x.s),r:String(x.r||''),i:String(x.i||''),t:Number(x.t)||0});
 const isBase=id=>ASTUCES.some(a=>a.id===id);
@@ -423,7 +431,7 @@ const span=x=>x.r?(x.d?(x.d===x.r?'Le '+day(x.d):`Du ${day(x.d)} au ${day(x.r)}`
 // sorties : le carnet. sp, ar et eq sont des id d'espèces, d'œuvres et d'objets.
 const ids=a=>[...new Set((Array.isArray(a)?a:[]).map(String))];
 const cleanSorties=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.id).map(x=>({id:String(x.id),n:String(x.n||''),d:isDay(x.d),c:String(x.c||''),g:[...new Set(ids(x.g).map(usage))],w:ids(x.w),sp:ids(x.sp),ar:ids(x.ar),eq:ids(x.eq),m:String(x.m||''),a:String(x.a||''),pics:cleanPics(x.pics),t:Number(x.t)||0}));
-const cleanPack=x=>({g:[...new Set(ids(x?.g).map(usage))],on:ids(x?.on),x:Array.isArray(x?.x)?x.x.filter(e=>e?.id&&e.n).map(e=>({id:String(e.id),n:String(e.n)})):EXTRAS.map(([id,n])=>({id,n}))});
+const cleanPack=x=>({s:LIEUX.map(l=>l[0]).filter(k=>ids(x?.s).includes(k)),b:String(x?.b||''),g:[...new Set(ids(x?.g).map(usage))],on:ids(x?.on),x:Array.isArray(x?.x)?x.x.filter(e=>e?.id&&e.n).map(e=>({id:String(e.id),n:String(e.n)})):EXTRAS.map(([id,n])=>({id,n}))});
 const cleanExtra=x=>({fav:cleanPics(x?.fav),sv:Number(x?.sv)||0,zz:Number(x?.zz)||0});
 let sorties=[],pack=cleanPack(),extra=cleanExtra(),mois=new Date().getMonth()+1,lastGuide='guide';
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify({v:1,...v}))}catch{ok=false}};
@@ -500,12 +508,30 @@ function viewHome(){
   return (due()?`<div class="note"><p><b>${extra.sv?'Ta dernière sauvegarde date du '+esc(stamp(extra.sv)):'Pense à faire une sauvegarde'}</b><br>Tout est gardé seulement sur cet iPhone. Un fichier dans Fichiers te protège s’il est perdu ou changé.</p><div class="acts"><button class="buy" data-backup>Sauvegarder</button><button data-later>Dans une semaine</button></div></div>`:'')+
   `<h2>En ce moment</h2><ul>${live.map(x=>row(`data-defi="${esc(x.id)}"`,thumb(x.o)?tile(x.o,x.n):face(paint(x),'0 25 80 60'),x.n,`<span>Défi, ${when(x.o.d).replace(/^./,c=>c.toLowerCase())}</span>`)).join('')||row('data-go="defi"',face(KINDS[0][2]),'Choisir un défi','<span>Une idée pour la semaine</span>')}${lent.length?row('data-go="pret"',tile(lent[0].x,lent[0].n),n1(lent.length,'objet')+' prêté'+(lent.length>1?'s':''),`<span>${esc([...new Set(lent.map(x=>x.w))].join(', '))}</span>`):''}${last?row(`data-out="${esc(last.id)}"`,thumb(last)?tile(last,'S'):poster('carnet'),outName(last),outSub(last)):row('data-newout',poster('carnet'),'Noter ma première sortie','<span>Lieu, météo, ce que tu as vu</span>')}</ul>`+
   `<h2>En ${MOIS[now-1]} en Martinique</h2><ul>${saison.map(x=>row('data-go="cal"',calPic(x),x.n,'')).join('')}</ul>`}
+// Classe les sacs disponibles : d'abord les situations choisies, puis le trépied et la place, et le plus petit qui suffit.
+const rankBags=chosen=>{
+  const need=chosen.reduce((s,x)=>s+(isTripod(x)?0:PLACE[x.c]??.5),0),tri=chosen.some(isTripod);
+  return items.filter(x=>x.l==='sac'&&x.c==='sacs'&&!x.lent).map(x=>{const b=cleanBag(x.bag),ok=pack.s.filter(k=>b.s.includes(k)),miss=pack.s.filter(k=>!b.s.includes(k)),small=b.v!=null&&need>b.v*.8,noTri=tri&&!b.t;
+    let n=ok.length*4-miss.length*3-(small?8:0)-(noTri?3:0)-(b.v??15)*.05;if(miss.includes('nage')||(!pack.s.includes('nage')&&b.s.length===1&&b.s[0]==='nage'))n-=20;
+    return {x,b,ok,miss,small,noTri,n}}).sort((a,b)=>b.n-a.n)};
+const lieu=k=>LIEUX.find(l=>l[0]===k)[1].toLowerCase();
+const viewBags=chosen=>{
+  const all=rankBags(chosen);if(!all.length)return '<h2>Quel sac prendre ?</h2><p class="lead">Ajoute tes sacs dans Mon matériel, avec le type « Sacs » : l’appli te dira lequel convient.</p>';
+  const why=r=>[[r.b.v!=null?String(r.b.v).replace('.',',')+' L':'',r.ok.length?'adapté : '+r.ok.map(lieu).join(', '):'',r.b.t?'porte un trépied':''].filter(Boolean).join(', '),[r.small?'peut-être trop petit':'',r.noTri?'trépied à porter à part':'',r.miss.length?'pas prévu : '+r.miss.map(lieu).join(', '):''].filter(Boolean).join(', ')];
+  const card=r=>{const [a,b]=why(r);return `<li><button class="item ph pk" style="width:100%" data-bag="${esc(r.x.id)}" aria-pressed="${pack.b===r.x.id}"><i class="ck"></i>${tile(r.x,r.x.n)}<span><b>${esc(r.x.n)}</b>${a?`<span>${esc(a.replace(/^./,c=>c.toUpperCase()))}</span>`:''}${b?`<span class="hotx">${esc(b.replace(/^./,c=>c.toUpperCase()))}</span>`:''}</span></button></li>`};
+  const mine=all.find(r=>r.x.id===pack.b),ask=!pack.s.length&&!chosen.length,top=ask||mine===all[0]?null:all[0],rest=all.filter(r=>r!==mine&&r!==top);
+  return `<h2>Quel sac prendre ?</h2><div class="chips">${LIEUX.map(([k,n])=>`<label><input type="checkbox" data-lieu="${k}"${pack.s.includes(k)?' checked':''}><span>${n}</span></label>`).join('')}</div>`+
+    (ask&&!mine?'<p class="lead" style="margin-top:10px">Choisis où tu vas, ou coche ton matériel.</p>':(mine?`<h3>Ton choix</h3><ul>${card(mine)}</ul>`:'')+(top?`<h3>${top.miss.length||top.small?'Le plus proche, sans être idéal':'Sac conseillé'}</h3><ul>${card(top)}</ul>`:''))+
+    (pack.s.includes('nage')?'<p class="danger">Une bouée de nage ou un sac étanche n’est pas un équipement de sauvetage. Garde l’iPhone dans sa propre pochette étanche.</p>':'')+
+    (rest.length?`<details class="cal"><summary><span>Mes autres sacs (${rest.length})</span></summary><ul>${rest.map(card).join('')}</ul></details>`:'')};
 function viewPrep(){
-  const mine=items.filter(x=>x.l==='sac'),hit=x=>x.g.some(g=>pack.g.includes(g)),free=mine.filter(x=>!x.lent),need=free.filter(x=>pack.g.length&&hit(x)),any=free.filter(x=>!x.g.length),lent=mine.filter(x=>x.lent&&(hit(x)||!x.g.length));
+  const mine=items.filter(x=>x.l==='sac'&&x.c!=='sacs'),hit=x=>x.g.some(g=>pack.g.includes(g)),free=mine.filter(x=>!x.lent),need=free.filter(x=>pack.g.length&&hit(x)),any=free.filter(x=>!x.g.length),lent=mine.filter(x=>x.lent&&(hit(x)||!x.g.length));
   const shown=pack.g.length?[...need,...any]:[],count=[...shown,...pack.x].filter(x=>pack.on.includes(x.id)).length,total=shown.length+pack.x.length;
+  const chosen=[...shown,...pack.x].filter(x=>pack.on.includes(x.id));
   const line=x=>`<li><button class="item ph pk" style="width:100%" data-pack="${esc(x.id)}" aria-pressed="${pack.on.includes(x.id)}"><i class="ck"></i>${tile(x,x.n)}<span><b>${esc(x.n)}</b>${charge(x)?'<span class="hotx">À recharger avant de partir</span>':''}</span></button></li>`;
   const block=(t,a)=>a.length?`<h2>${t}</h2><ul>${a.map(line).join('')}</ul>`:'';
   return `<h2 style="margin-top:4px">Quel type de photos ?</h2><div class="chips">${[...USAGES.map(g=>g[0]),...own()].map(k=>`<label><input type="checkbox" data-use="${esc(k)}"${pack.g.includes(k)?' checked':''}><span>${esc(gname(k))}</span></label>`).join('')}</div>`+
+  (pack.g.length?viewBags(chosen):'')+
   (pack.g.length?`<div class="stat" style="border:0;padding-bottom:0"><div><b>${count} sur ${total} dans le sac</b><button data-unpack style="color:var(--hot);font-weight:600;min-height:0;padding:0">Tout décocher</button></div><div class="gauge"><i style="width:${total?count/total*100:0}%"></i></div></div>`+
   (need.length?block('Pour cette sortie',need):'<p class="lead" style="margin-top:14px">Aucun objet n’a encore cet usage. Tu peux l’ajouter sur la fiche de l’objet, dans Mon matériel.</p>')+block('Utile partout',any)+
   (lent.length?`<h2>Prêtés en ce moment</h2><ul>${lent.map(x=>row(`data-lend="${esc(x.id)}"`,tile(x,x.n),x.n,`<span class="hotx">Chez ${esc(x.lent.w)}${x.lent.d?' depuis le '+esc(day(x.lent.d)):''}</span>`)).join('')}</ul>`:'')+
@@ -557,15 +583,16 @@ $('oclose').onclick=()=>$('out').close();
 $('odel').onclick=()=>{const id=ocur.id;$('out').close();commit(items,'Sortie supprimée',tips,obs,art,jeux,prets,sorties.filter(x=>x.id!==id))};
 const setPack=()=>{keep(PKEY,pack);draw()};
 const addX=()=>{const n=$('x-new').value.trim();if(!n)return;pack.x.push({id:uid(),n});setPack()};
-$('list').onchange=e=>{const k=e.target.dataset.use;if(!k)return;pack.g=e.target.checked?[...pack.g,k]:pack.g.filter(g=>g!==k);setPack();$('list').querySelector(`[data-use="${CSS.escape(k)}"]`)?.focus({preventScroll:true})};
+$('list').onchange=e=>{const l=e.target.dataset.lieu;if(l){pack.s=e.target.checked?[...pack.s,l]:pack.s.filter(x=>x!==l);setPack();$('list').querySelector(`[data-lieu="${l}"]`)?.focus({preventScroll:true});return}const k=e.target.dataset.use;if(!k)return;pack.g=e.target.checked?[...pack.g,k]:pack.g.filter(g=>g!==k);setPack();$('list').querySelector(`[data-use="${CSS.escape(k)}"]`)?.focus({preventScroll:true})};
 $('list').onkeydown=e=>{if(e.target.id==='x-new'&&e.key==='Enter'){e.preventDefault();addX()}};
 // Boutons des pages de l'accueil ; renvoie vrai si le toucher est traité.
 const homeTap=b=>{const d=b.dataset;
   if(d.go)go(d.go);else if('backup'in d)$('save').click();else if('later'in d){extra.zz=Date.now()+7*864e5;keep(XKEY,extra);draw()}
   else if(d.out)openOut(d.out);else if('newout'in d)openOut();
   else if(d.pack){pack.on=pack.on.includes(d.pack)?pack.on.filter(x=>x!==d.pack):[...pack.on,d.pack];setPack();$('list').querySelector(`[data-pack="${CSS.escape(d.pack)}"]`)?.focus({preventScroll:true})}
-  else if('unpack'in d){pack.on=[];setPack()}else if(d.unx){pack.x=pack.x.filter(x=>x.id!==d.unx);setPack()}else if('addx'in d)addX();
-  else if('frompack'in d)openOut('',{g:[...pack.g],eq:items.filter(x=>x.l==='sac'&&pack.on.includes(x.id)).map(x=>x.id)});
+  else if(d.bag){pack.b=pack.b===d.bag?'':d.bag;setPack();$('list').querySelector(`[data-bag="${CSS.escape(d.bag)}"]`)?.focus({preventScroll:true})}
+  else if('unpack'in d){pack.on=[];pack.b='';setPack()}else if(d.unx){pack.x=pack.x.filter(x=>x.id!==d.unx);setPack()}else if('addx'in d)addX();
+  else if('frompack'in d)openOut('',{g:[...pack.g],eq:items.filter(x=>x.l==='sac'&&(pack.on.includes(x.id)||pack.b===x.id)).map(x=>x.id)});
   else if(d.mois){mois=+d.mois;draw()}else if(d.gal)viewPic(d.gal,true);else return false;return true};
 function drawPrets(){
   const all=loans(),q=norm($('q').value.trim()),seen=all.filter(x=>!q||norm(x.n+' '+x.w).includes(q)),live=seen.filter(x=>!x.r);
@@ -615,18 +642,19 @@ function open(id,d){
   const v=d||x||{n:'',c:kinds(tab).some(c=>c[0]===$('fcat').value)?$('fcat').value:kinds(tab)[0][0],g:genre?[genre]:[],u:'',p:null,m:''};
   $('etitle').textContent=x?'Modifier':{sac:'Ajouter du matériel',envie:'Ajouter une envie',cours:'Ajouter une formation'}[tab];
   $('f-n').placeholder=tab==='cours'?'Ex. cours de composition':'Ex. objectif macro à clipser';$('f-m').placeholder=tab==='cours'?'Durée, lieu, ce que tu as appris…':'Taille, compatibilité, réglages…';
-  $('f-n').value=v.n;$('f-c').value=v.c;$('f-u').value=v.u;$('f-p').value=v.p==null?'':String(v.p).replace('.',',');$('f-m').value=v.m;
+  $('f-n').value=v.n;$('f-c').value=v.c;$('f-u').value=v.u;$('f-p').value=v.p==null?'':String(v.p).replace('.',',');$('f-m').value=v.m;const bg=cleanBag(v.bag);$('f-v').value=bg.v==null?'':String(bg.v).replace('.',',');$('f-t').checked=!!bg.t;chipSet('f-s',LIEUX,bg.s);bagForm();
   chips(v.g);$('f-new').value='';
-  box='f';shots=[...x?.pics||[]];drawShots();const past=x?loans().filter(l=>l.o===x.id):[];$('f-hist').hidden=!past.length;$('f-bl').hidden=tab==='cours';$('f-b').checked=!!charge(v);$('f-h').innerHTML=past.map(l=>`<li>${esc(l.w)}, ${esc(span(l).replace(/^./,c=>c.toLowerCase()))}</li>`).join('');
+  box='f';shots=[...x?.pics||[]];drawShots();const past=x?loans().filter(l=>l.o===x.id):[];$('f-hist').hidden=!past.length;$('f-b').checked=!!charge(v);$('f-h').innerHTML=past.map(l=>`<li>${esc(l.w)}, ${esc(span(l).replace(/^./,c=>c.toLowerCase()))}</li>`).join('');
   $('del').hidden=!x;$('err').hidden=true;$('edit').showModal();if(!x&&!d)$('f-n').focus();
 }
-const read=()=>({n:$('f-n').value.trim(),c:$('f-c').value,g:picked(),u:$('f-u').value.trim(),p:$('f-p').value.trim(),m:$('f-m').value.trim()});
+const isBagForm=()=>tab!=='cours'&&$('f-c').value==='sacs',bagForm=()=>{const y=isBagForm();$('f-bag').hidden=!y;$('f-bl').hidden=y||tab==='cours'};$('f-c').addEventListener('change',bagForm);
+const read=()=>({...(isBagForm()?{bag:cleanBag({v:$('f-v').value.trim().replace(',','.'),t:$('f-t').checked,s:[...$('f-s').querySelectorAll('input:checked')].map(i=>i.value)})}:{}),n:$('f-n').value.trim(),c:$('f-c').value,g:picked(),u:$('f-u').value.trim(),p:$('f-p').value.trim(),m:$('f-m').value.trim()});
 const fail=(t,f)=>{$('err').textContent=t;$('err').hidden=false;f.closest('label').after($('err'));f.focus()};
 $('form').onsubmit=e=>{e.preventDefault();if(busyPics)return;addUse();const v=read();
   if(!v.n)return fail('Donne-lui un nom.',$('f-n'));
   const u=link(v.u);if(u===null)return fail('Ce lien ne semble pas valide.',$('f-u'));
   const p=v.p?Number(v.p.replace(/[\s€]/g,'').replace(',','.')):null;if(p!==null&&!(p>=0))return fail('Écris le prix en chiffres.',$('f-p'));
-  const n={...v,u,p,...(tab==='cours'?{}:{b:$('f-b').checked?1:0}),pics:shots,t:Date.now()};
+  const n={...v,u,p,...(tab==='cours'?{}:{b:$('f-b').checked&&v.c!=='sacs'?1:0}),pics:shots,t:Date.now()};
   const next=cur?items.map(i=>i.id===cur?{...i,...n}:i):[...items,{id:uid(),l:tab,...n}];
   $('edit').close();
   if(genre&&!n.g.includes(genre))genre='';if($('fcat').value&&$('fcat').value!==n.c)$('fcat').value='';$('q').value='';
