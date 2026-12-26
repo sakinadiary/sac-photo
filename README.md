@@ -8,4 +8,8 @@ Les listes restent sur l'appareil : rien n'est envoyé ici.
 
 Les astuces de départ sont dans `astuces.js`. Ne change jamais leur `id` : l'appli garde sur l'iPhone les astuces modifiées, reliées par cet `id`.
 
+Les espèces de Martinique sont dans `especes.js`, leurs photos dans `especes/`. Là aussi, les `id` ne changent jamais. Pour remplacer une photo, donner un nouveau nom de fichier : l'iPhone garde les photos déjà téléchargées.
+
+Photos des espèces : publiées sur iNaturalist sous licence CC0, CC BY ou CC BY-SA, recadrées et réduites. Auteur, licence et observation d'origine sont dans le champ `p` de chaque espèce et affichés dans l'appli. Les photos CC BY-SA recadrées restent sous CC BY-SA.
+
 Police : Gabarito, sous licence SIL OFL 1.1 (`OFL.txt`).
