@@ -688,6 +688,53 @@ Enregistre le document Affinity, puis exporte une copie en JPEG pour partager.`,
 ['ret-12','retouche','Ce qui est gratuit dans Affinity',`Les outils principaux sont gratuits avec un compte Canva, y compris sur iPad depuis novembre 2026.
 Les outils d’intelligence artificielle, comme agrandir une image ou réduire le bruit, demandent un abonnement Canva.`,'Affinity sur iPad et Mac','Affinity'],
 
+// Orages : weather.gov/safety/lightning-indoors (à l'intérieur), selectra.info (éclairs au smartphone, d'après Météo-France pour la sécurité),
+// xdcam-user.com (vidéo : obturateur le plus lent possible, éclairs coupés), gearspace.com/threads/thunder.1386987 (son : pluie vers -30 dB, micro au sec),
+// Météo-France Martinique, éléments météo pour le Rectorat, 2016 (saison des pluies, lignes de grains). Valeurs de départ, à ajuster.
+['orage-1','orage','Avant tout : à l’abri',`Un bâtiment en dur, ou une voiture fermée à toit métallique. Dès le premier coup de tonnerre, tu rentres.
+Jamais depuis un balcon, une véranda, une plage, un morne ou sous un arbre.
+Pose l’iPhone sur son trépied près d’une vitre fermée, lance l’appli, puis recule : ne reste pas contre la fenêtre.
+Laisse l’iPhone sur sa batterie, sans câble de charge ni micro à fil dans la main. Évite aussi les robinets et la douche.
+Attends 30 minutes après le dernier coup de tonnerre pour ressortir. Aucune image ne vaut ce risque.`,'','Sécurité'],
+['orage-2','orage','La bonne saison',`La saison des pluies va de juin à novembre. Les lignes de grains, avec de fortes rafales, sont plus fréquentes en septembre et octobre.
+Un orage isolé dure souvent de 1 à 3 heures.
+Regarde la vigilance de Météo-France avant de t’installer. En orange ou en rouge, suis les consignes et laisse la photo de côté.
+Prépare tout à l’avance : batterie pleine, place libre, vitre propre.`,'','Se préparer'],
+['orage-3','orage','S’installer derrière la vitre',`Éteins les lampes de la pièce et nettoie la vitre.
+Mets l’objectif tout près du verre, sans qu’il tremble avec lui : les reflets disparaissent.
+Objectif 1x, sans zoom. Garde des toits ou une colline en bas de l’image pour donner l’échelle.
+Vise la zone où les éclairs reviennent le plus souvent.`,'','Se préparer'],
+['orage-4','orage','Laisser ThunderCatch déclencher',`C’est le plus simple : l’appli surveille l’image et prend la photo quand l’éclair apparaît.
+Touche un point lointain pour la mise au point, démarre, puis recule.
+Trop de photos vides, ou des éclairs manqués : change la sensibilité.
+Tous ses réglages sont dans le guide Applis, partie ThunderCatch.`,'','En photo'],
+['orage-5','orage','De nuit, la pose longue',`ReeXpose, mode Light Trails, iPhone sur trépied : 10 à 20 secondes, ISO bas, et tu recommences.
+Tout éclair qui tombe pendant la pose s’inscrit sur l’image.
+Mise au point à la main sur une lumière lointaine.
+Image trop claire à cause de la ville : raccourcis la pose.`,'','En photo'],
+['orage-6','orage','Avec l’appareil photo d’Apple',`Maintiens le doigt au loin jusqu’à voir AE/AF verrouillé, avant le premier éclair, et assombris un peu.
+Active Live Photos : l’iPhone garde environ 1,5 seconde avant et après. Tu pourras choisir une autre image comme photo principale.
+Ou fais une rafale en glissant le déclencheur vers la gauche.
+Attends-toi à beaucoup d’images vides : c’est normal.`,'','En photo'],
+['orage-7','orage','Filmer avec Blackmagic Camera',`Sur trépied : 4K, 25 images par seconde, et l’obturateur le plus lent, 1/25 s (360°). La règle des 180° ne sert pas ici.
+Un obturateur rapide coupe les éclairs : ils n’apparaissent que sur une partie de l’image.
+ISO pour commencer : 100 à 400 la nuit. Le ciel doit rester sombre entre deux éclairs.
+Mise au point sur une lumière lointaine et balance des blancs vers 5000 K, puis verrouille tout.
+Filme par séquences de 5 à 10 minutes : tu effaceras facilement celles où il ne se passe rien.`,BM,'En vidéo'],
+['orage-8','orage','Sortir une photo de ta vidéo',`Avance image par image jusqu’au plus bel éclair. Un éclair s’étale souvent sur plusieurs images : compare-les.
+Le plus rapide : mets en pause en plein écran et fais une capture d’écran.
+Pour une meilleure qualité, exporte l’image depuis ton logiciel de montage sur le Mac ou l’iPad.
+L’image aura la définition de la vidéo, moins qu’une vraie photo. Filme donc en 4K.`,'','En vidéo'],
+['orage-9','orage','Ralenti ou accéléré ?',`Ralenti : 4K à 60 images par seconde, obturateur à 1/60 s, puis ralentis au montage. À 240 images par seconde, l’image devient sombre et les éclairs risquent d’être coupés.
+Accéléré : filme normalement, puis accélère au montage. Les nuages défilent et tous les éclairs restent.
+Un accéléré fait de photos espacées manque les éclairs qui tombent entre deux photos.`,BM,'En vidéo'],
+['orage-10','orage','Enregistrer le tonnerre',`Reste à l’intérieur. Pose un micro sans fil ou l’iPhone au sec, près d’une ouverture abritée, et éloigne-toi. Pas de micro à fil qui part dehors.
+Règle le niveau sur la pluie, assez bas, vers -30 dB : le tonnerre sera beaucoup plus fort.
+Mets la bonnette contre le vent, et coupe ventilateur, climatisation et frigo voisins si tu peux.
+Laisse tourner longtemps et tais-toi : les roulements lointains sont souvent les plus beaux.`,'','Le son'],
+['orage-11','orage','À quelle distance est l’éclair ?',`Compte les secondes entre l’éclair et le tonnerre, puis divise par 3 : tu as les kilomètres.
+Ce n’est pas une permission de sortir : si tu entends le tonnerre, l’orage est assez près pour toi.
+Au montage, garde ce décalage. Il rend la scène plus vraie.`,'','Le son'],
 // Feux d'artifice : nextpit.com/how-to-take-photos-fireworks-smartphone (1 à 8 s, ISO bas, infini, lumière du jour, premier plan),
 // phonearena.com (ISO 100 à 200, déclencher juste avant l'éclatement), canon.co.uk (vent, repérage, 1 à 2 s sur trépied, exposition -1 ou -2),
 // theshortcut.com (AE/AF, baisser le soleil, pas de zoom, 4K à 24 ou 30 i/s), cultofmac.com (Live Photos), support.apple.com/102519 (Live Photos coupe le mode Nuit),
@@ -918,7 +965,7 @@ const CHOIX = [
   ['etoiles', 'Voie lactée et étoiles', [['PhotoPills', 'D’abord, pour la nuit, l’heure et la direction.', 'PhotoPills'], ['Appareil photo', 'Mode Nuit sur Max et trépied.', '@voielactee'], ['ReeXpose', 'Pour des cercles d’étoiles, en Light Trails.', 'ReeXpose']]],
   ['lune', 'Soleil ou Lune bien placés', [['PhotoPills', 'Le Planner montre d’où ils se lèvent, vus de ta place.', 'PhotoPills'], ['Reeflex', 'Pour baisser l’exposition et garder du détail.', 'Reeflex']]],
   ['feux', 'Feu d’artifice', [['ReeXpose', 'Sur trépied, en Light Trails, 2 à 4 secondes par gerbe.', '@feux'], ['Appareil photo', 'Sans rien régler : Live Photos, puis Pose longue.', '@feux'], ['Reeflex', 'Pour figer une gerbe, avec une vitesse de 1/8 à 1/2 s.', 'Reeflex'], ['Blackmagic Camera', 'Pour filmer sans que la lumière change toute seule.', '@video']]],
-  ['orage', 'Orage', [['ThunderCatch', 'Elle déclenche quand l’éclair apparaît. Reste à l’intérieur.', 'ThunderCatch']]],
+  ['orage', 'Orage', [['ThunderCatch', 'Elle déclenche quand l’éclair apparaît. Reste à l’intérieur.', '@orage'], ['ReeXpose', 'De nuit, sur trépied, en Light Trails, 10 à 20 secondes.', 'ReeXpose'], ['Blackmagic Camera', 'Pour filmer : 25 images par seconde et 1/25 s, tout verrouillé.', '@orage']]],
   ['bouge', 'Oiseau ou sujet rapide', [['Reeflex', 'Vitesse de 1/1000 s ou plus, et rafale.', 'Reeflex'], ['Appareil photo', 'Le plus rapide à ouvrir : glisse le déclencheur vers la gauche.', '@animaux']]],
   ['macro', 'Petit sujet bien net', [['Reeflex', 'Focus Bracketing sur trépied, si rien ne bouge.', 'Reeflex'], ['Appareil photo', 'Pour un insecte : le mode macro se met tout seul.', '@macro']]],
   ['contraste', 'Ciel clair, sol sombre', [['Reeflex', 'Exposure Bracketing : plusieurs photos, de la plus sombre à la plus claire.', 'Reeflex'], ['Lightroom', 'Ou une seule photo, puis baisse Hautes lumières et monte Ombres.', '@retouche']]],
