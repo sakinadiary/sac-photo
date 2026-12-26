@@ -18,4 +18,6 @@ Les défis d'une semaine sont dans `defis.js`, avec des `id` qui ne changent jam
 
 Les photos ajoutées dans l'appli restent dans l'IndexedDB de l'appareil (`sac-photo-photos`) et ne sortent que par le fichier de sauvegarde.
 
+L'historique des prêts reste lui aussi sur l'appareil. « Sauvegarde » accepte un fichier `images` (id d'objet, photo, vignette) qui complète les objets sans photo, sans rien écraser. Ne jamais mettre ce fichier dans ce dépôt.
+
 Police : Gabarito, sous licence SIL OFL 1.1 (`OFL.txt`).
