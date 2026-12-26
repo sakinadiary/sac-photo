@@ -688,6 +688,56 @@ Enregistre le document Affinity, puis exporte une copie en JPEG pour partager.`,
 ['ret-12','retouche','Ce qui est gratuit dans Affinity',`Les outils principaux sont gratuits avec un compte Canva, y compris sur iPad depuis novembre 2026.
 Les outils d’intelligence artificielle, comme agrandir une image ou réduire le bruit, demandent un abonnement Canva.`,'Affinity sur iPad et Mac','Affinity'],
 
+// Feux d'artifice : nextpit.com/how-to-take-photos-fireworks-smartphone (1 à 8 s, ISO bas, infini, lumière du jour, premier plan),
+// phonearena.com (ISO 100 à 200, déclencher juste avant l'éclatement), canon.co.uk (vent, repérage, 1 à 2 s sur trépied, exposition -1 ou -2),
+// theshortcut.com (AE/AF, baisser le soleil, pas de zoom, 4K à 24 ou 30 i/s), cultofmac.com (Live Photos), support.apple.com/102519 (Live Photos coupe le mode Nuit),
+// redsharknews.com (vidéo : mise au point manuelle, niveau du son plus bas). Les valeurs de départ sont à ajuster sur place.
+['feux-1','feux','Avant de partir',`Batterie pleine, batterie externe et de la place libre : tu vas prendre beaucoup de photos.
+Trépied, lingette pour l’objectif et petite lampe pour tes réglages.
+Retire tous les filtres, ND compris.
+Prépare l’appli que tu utiliseras et entraîne-toi la veille sur des phares ou des lampadaires.`,'','Se préparer'],
+['feux-2','feux','Choisir sa place',`Arrive de jour. Repère d’où partent les fusées et ce qui pourrait gêner : lampadaire, arbre, mât.
+Mets-toi avec le vent dans le dos si tu peux : la fumée s’éloigne de toi au lieu de cacher le ciel.
+Un peu de recul vaut mieux que d’être tout près : tout le bouquet entre dans l’image.
+Garde les pieds du trépied hors du passage, et respecte les barrières.`,'','Se préparer'],
+['feux-3','feux','Cadrer avant la première fusée',`Objectif 1x, le plus lumineux. Le 0,5x sert si tu es vraiment tout près.
+Garde un fort, des mâts, des gens de dos ou l’eau en bas : une gerbe seule dans le noir ne raconte pas où tu es.
+Laisse beaucoup de ciel, puis ajuste après les premières fusées. Tu recadreras plus tard.
+Ne zoome pas avec les doigts : l’image perd en netteté.`,'','Se préparer'],
+['feux-4','feux','Le plus simple : l’appareil photo d’Apple',`Active Live Photos, les cercles en haut de l’écran : cela coupe le mode Nuit, qui rend souvent les gerbes trop claires.
+Coupe le flash.
+Maintiens le doigt sur un point lointain et éclairé jusqu’à voir AE/AF verrouillé, puis glisse vers le bas pour assombrir.
+Déclenche quand la fusée monte, juste avant qu’elle s’ouvre.
+Ensuite, dans Photos, ouvre l’image, touche Live Photo et choisis Pose longue : les traînées s’assemblent.`,'','En photo'],
+['feux-5','feux','De belles gerbes avec ReeXpose',`iPhone sur trépied, mode Light Trails, le bouton de droite.
+Pour commencer : pose de 2 à 4 secondes, ISO le plus bas, balance des blancs vers 5000 à 5500 K.
+Mise au point à la main, sur une lumière lointaine, puis n’y touche plus.
+Démarre quand la fusée monte et arrête quand les traînées retombent.
+Trop clair, ou tout se mélange : raccourcis la pose. Seulement des points : allonge-la, jusqu’à 8 secondes.`,'','En photo'],
+['feux-6','feux','Une gerbe figée et nette avec Reeflex',`Règle tout à la main : ISO 100 à 200, vitesse de 1/8 à 1/2 s, trépied.
+Mise au point au plus loin, en vérifiant les contours sur une lumière du décor.
+Prends une rafale au moment où la gerbe s’ouvre et garde la meilleure.
+Choisis le RAW si tu comptes retoucher dans Lightroom.`,'','En photo'],
+['feux-7','feux','Sans trépied',`Pose l’iPhone sur un muret ou une rambarde, ou cale tes coudes contre toi.
+Utilise Live Photos ou la rafale, pas une pose de plusieurs secondes.
+Déclenche avec le bouton du volume ou une télécommande pour ne pas faire bouger l’iPhone.
+Tourne-toi aussi vers les visages éclairés : ce sont souvent les images les plus fortes.`,'','En photo'],
+['feux-8','feux','Déclencher au bon moment',`Les premières fusées ont le ciel le plus propre : tout doit être réglé avant l’heure.
+La fumée s’accumule ensuite. Attends une petite pause ou un coup de vent.
+Le bouquet final est beaucoup plus lumineux : raccourcis la pose ou assombris l’image juste avant.
+Regarde une photo au début pour corriger, puis profite du spectacle.`,'','En photo'],
+['feux-9','feux','Filmer avec Blackmagic Camera',`Sur trépied : 4K, 25 images par seconde, obturateur à 1/50 s.
+Pour commencer, ISO entre 100 et 200 : le ciel doit rester bien noir et les gerbes garder leur couleur. Des gerbes toutes blanches veulent dire trop clair.
+Balance des blancs vers 5500 K, puis verrouille tout : mise au point, ISO, obturateur, couleurs.
+Fais la mise au point sur une lumière lointaine avant le début.
+Filme quelques plans de 20 à 30 secondes, plutôt que tout le spectacle.`,BM,'En vidéo'],
+['feux-10','feux','Le son des explosions',`Baisse le niveau du micro avant le début : les détonations saturent très vite.
+Règle-le sur la première fusée, en gardant de la marge pour le bouquet final.
+Le bruit arrive après la lumière, environ 3 secondes par kilomètre. C’est normal, et tu peux recaler le son au montage.
+Garde une minute avec les voix de la foule : elle donnera vie à ta vidéo.`,'','En vidéo'],
+['feux-11','feux','Retoucher ensuite',`Dans Lightroom, baisse Hautes lumières pour retrouver les couleurs, et Noirs pour nettoyer le ciel.
+Un peu de Correction du voile retire une partie de la fumée. N’en mets pas trop : le ciel devient sale.
+Recadre autour de la plus belle gerbe en gardant un morceau du lieu.`,'','Après'],
 // Applis : vérifié le 26 décembre 2026 avec l'App Store, reeflexstore.com (tutoriels), le guide de PhotoPills, info.gouv.fr et canada.ca (orages), ExpertPhotography (intervalles).
 ['son-1','son','Quelle prise pour ton iPhone ?',`iPhone 14 et avant, dont le 13 Pro : prise Lightning. iPhone 15 et après : USB-C.
 Un micro sans fil est souvent vendu avec plusieurs récepteurs : prends celui qui a la bonne prise.
@@ -867,6 +917,7 @@ const CHOIX = [
   ['phares', 'Traînées de phares', [['ReeXpose', 'Sur trépied, en Light Trails, 20 à 30 secondes.', 'ReeXpose']]],
   ['etoiles', 'Voie lactée et étoiles', [['PhotoPills', 'D’abord, pour la nuit, l’heure et la direction.', 'PhotoPills'], ['Appareil photo', 'Mode Nuit sur Max et trépied.', '@voielactee'], ['ReeXpose', 'Pour des cercles d’étoiles, en Light Trails.', 'ReeXpose']]],
   ['lune', 'Soleil ou Lune bien placés', [['PhotoPills', 'Le Planner montre d’où ils se lèvent, vus de ta place.', 'PhotoPills'], ['Reeflex', 'Pour baisser l’exposition et garder du détail.', 'Reeflex']]],
+  ['feux', 'Feu d’artifice', [['ReeXpose', 'Sur trépied, en Light Trails, 2 à 4 secondes par gerbe.', '@feux'], ['Appareil photo', 'Sans rien régler : Live Photos, puis Pose longue.', '@feux'], ['Reeflex', 'Pour figer une gerbe, avec une vitesse de 1/8 à 1/2 s.', 'Reeflex'], ['Blackmagic Camera', 'Pour filmer sans que la lumière change toute seule.', '@video']]],
   ['orage', 'Orage', [['ThunderCatch', 'Elle déclenche quand l’éclair apparaît. Reste à l’intérieur.', 'ThunderCatch']]],
   ['bouge', 'Oiseau ou sujet rapide', [['Reeflex', 'Vitesse de 1/1000 s ou plus, et rafale.', 'Reeflex'], ['Appareil photo', 'Le plus rapide à ouvrir : glisse le déclencheur vers la gauche.', '@animaux']]],
   ['macro', 'Petit sujet bien net', [['Reeflex', 'Focus Bracketing sur trépied, si rien ne bouge.', 'Reeflex'], ['Appareil photo', 'Pour un insecte : le mode macro se met tout seul.', '@macro']]],
