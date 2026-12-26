@@ -31,3 +31,5 @@ La roue chromatique (guide Couleurs) est dessinée dans `index.html`, sans dépe
 Cadrage : chaque astuce a son schéma, dessiné dans `astuces.js` (SCHEMAS). Astrophoto garde l'identifiant `voielactee` : ne pas le changer, le matériel déjà classé y est relié.
 
 Inspirations (dans Guides) : même stockage que le matériel (`l: 'inspi'`), champ `inspi` dans la sauvegarde. Aucune liste dans ce dépôt.
+
+Guide Applis : catalogue APPLIS et choix par situation CHOIX dans `astuces.js`. Les applis ne comptent pas dans Préparer mon sac, elles y ont leur propre liste.

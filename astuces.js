@@ -685,7 +685,83 @@ Garde le calque de départ et travaille sur une copie.
 Donne un nom à chaque calque : on s’y perd vite.
 Enregistre le document Affinity, puis exporte une copie en JPEG pour partager.`,'Affinity sur iPad et Mac','Affinity'],
 ['ret-12','retouche','Ce qui est gratuit dans Affinity',`Les outils principaux sont gratuits avec un compte Canva, y compris sur iPad depuis novembre 2026.
-Les outils d’intelligence artificielle, comme agrandir une image ou réduire le bruit, demandent un abonnement Canva.`,'Affinity sur iPad et Mac','Affinity']
+Les outils d’intelligence artificielle, comme agrandir une image ou réduire le bruit, demandent un abonnement Canva.`,'Affinity sur iPad et Mac','Affinity'],
+
+// Applis : vérifié le 26 décembre 2026 avec l'App Store, reeflexstore.com (tutoriels), le guide de PhotoPills, info.gouv.fr et canada.ca (orages), ExpertPhotography (intervalles).
+['app-pp-1','applis','À quoi elle sert',`Préparer une photo avant de partir : où et quand seront le Soleil, la Lune et la Voie lactée.
+Elle ne prend pas la photo : elle te dit où te mettre et à quelle heure.`,'','PhotoPills'],
+['app-pp-2','applis','Prévoir un lever de Lune derrière un clocher',`Ouvre le Planner et pose l’épingle rouge là où tu seras.
+Choisis la date et regarde les lignes : elles montrent la direction du lever et du coucher.
+Déplace l’épingle jusqu’à ce que la ligne passe par le clocher.
+Active l’épingle noire pour vérifier qu’un morne ne cache rien, puis enregistre le plan.`,'','PhotoPills'],
+['app-pp-3','applis','Trouver la Voie lactée sur place',`Ouvre Night AR et lève l’iPhone : la Voie lactée se dessine sur le vrai ciel. Le point rouge marque son centre.
+Glisse le doigt vers la gauche ou la droite pour changer l’heure.
+Direction bizarre ? Éloigne-toi du métal et dessine quatre ou cinq fois un 8 avec l’iPhone. Retire aussi les accessoires magnétiques.`,'','PhotoPills'],
+['app-pp-4','applis','Avant une sortie sans réseau',`Les heures du Soleil et de la Lune marchent hors ligne.
+Pour la carte, parcours la zone et zoome dessus chez toi : elle reste souvent en mémoire, mais ce n’est pas garanti.
+Fais une capture d’écran de ton plan, par sécurité.`,'','PhotoPills'],
+['app-rf-1','applis','À quoi elle sert',`Un appareil photo avec tous les réglages à la main : sensibilité (ISO), vitesse (SS), mise au point (MF), couleurs (WB).
+Utile quand l’appareil photo d’Apple décide mal à ta place.
+Certaines fonctions sont payantes.`,'','Reeflex'],
+['app-rf-2','applis','Prendre la main, puis la rendre',`Touche ISO, SS, MF ou WB, puis fais défiler les valeurs.
+Touche deux fois l’image pour revenir en automatique.
+Bandes rouges : trop clair. Bandes bleues : trop sombre. Contours verts : c’est net.`,'','Reeflex'],
+['app-rf-3','applis','Oiseau ou sujet qui bouge',`Monte la vitesse : 1/1000 s ou plus pour un oiseau en vol. Laisse monter les ISO.
+Garde le doigt sur le déclencheur pour la rafale. « Burst on Tap » en prend de 2 à 20 d’un coup.`,'','Reeflex'],
+['app-rf-4','applis','Macro nette de l’avant à l’arrière',`iPhone sur trépied et sujet immobile : une fleur sans vent.
+Choisis Focus Bracketing, règle le point le plus proche et le plus loin, et 10 photos pour commencer.
+Assemble-les ensuite : les versions récentes savent le faire dans l’appli.`,'','Reeflex'],
+['app-rf-5','applis','Ciel très clair et sol sombre',`Exposure Bracketing prend plusieurs photos, de la plus sombre à la plus claire.
+Trépied conseillé, et rien qui bouge.
+Assemble-les plus tard, ou garde simplement la meilleure.`,'','Reeflex'],
+['app-rx-1','applis','À quoi elle sert',`Les poses longues sur trépied, de quelques secondes à plusieurs heures, sans filtre ND obligatoire.
+Elle donne un fichier RAW, à finir dans Lightroom.
+Sans trépied, prends plutôt ReeHeld.`,'','ReeXpose'],
+['app-rx-2','applis','Eau lisse, ou passants qui disparaissent',`Choisis Motion Blur, le bouton de gauche.
+Eau : commence à 5 ou 10 secondes. Foule : une minute ou plus, avec des gens qui marchent.
+Regarde l’image se former en direct et arrête-toi quand elle te plaît.`,'','ReeXpose'],
+['app-rx-3','applis','Phares et cercles d’étoiles',`Choisis Light Trails, le bouton de droite.
+Phares : 20 à 30 secondes, à l’heure bleue, depuis un endroit sûr.
+Étoiles : 30 minutes à une heure en Bulb, vers le nord. Un second appui arrête la photo.
+Retardateur de 10 secondes, batterie externe et mode Avion.`,'','ReeXpose'],
+['app-rh-1','applis','À quoi elle sert',`Les poses longues à main levée, de 1 à 30 secondes. L’appli recale les images entre elles.
+Parfaite en randonnée quand le trépied est resté à la maison.
+Les 10 premières photos sont gratuites, ensuite elle est payante.`,'','ReeHeld'],
+['app-rh-2','applis','Réussir une cascade sans trépied',`Garde un élément fixe dans l’image : rocher, arbre, rive. L’appli s’en sert de repère.
+Commence à 2 ou 3 secondes, puis allonge.
+Coudes contre le corps, ou adossé à un arbre. Touche l’écran pour faire la mise au point avant.`,'','ReeHeld'],
+['app-rl-1','applis','À quoi elle sert',`Les vidéos en accéléré, avec plus de réglages que l’appareil photo d’Apple.
+MAX garde toute l’image, pour recadrer ensuite. 4K donne une vidéo prête à partager. RAW donne des photos séparées, à monter sur ordinateur.`,'','ReeLapse'],
+['app-rl-2','applis','Quel intervalle choisir ?',`Passants pressés, voitures : 1 à 3 s.
+Nuages : 2 à 3 s. Coucher de soleil : 3 à 5 s.
+Étoiles : 20 s ou plus.
+Ombres qui tournent : 10 à 15 s.`,'','ReeLapse'],
+['app-rl-3','applis','Combien de temps rester ?',`Pour 10 secondes de film à 30 images par seconde, il faut 300 photos.
+300 photos toutes les 3 secondes : 15 minutes. Toutes les 20 secondes : 1 h 40.
+L’appli affiche la durée de la prise et celle du film.
+Trépied, batterie externe, et ISO, vitesse et couleurs verrouillés pour éviter que l’image clignote.`,'','ReeLapse'],
+['app-tc-1','applis','À quoi elle sert',`Elle surveille l’image et prend la photo quand un éclair apparaît.
+Touche pour démarrer, puis laisse faire. Si elle se déclenche trop ou pas assez, change la sensibilité.
+D’après l’App Store, la prise est gratuite, mais enregistrer les photos demande la version Pro. Vérifie avant l’orage.`,'','ThunderCatch'],
+['app-tc-2','applis','Bien se placer',`Depuis l’intérieur, derrière une vitre propre, lampe éteinte.
+iPhone calé, objectif 1x, vers la partie la plus active de l’orage.
+Garde un bout de paysage en bas de l’image.
+La nuit, ReeXpose en Light Trails est une autre solution : 10 à 20 secondes, plusieurs fois.`,'','ThunderCatch'],
+['app-tc-3','applis','Ta sécurité d’abord',`Si tu entends le tonnerre, reste dans un bâtiment en dur ou une voiture fermée, à l’écart des ouvertures.
+Jamais sous un arbre, sur la plage, dans l’eau ou sur un point haut, et surtout pas avec un trépied ou une perche.
+Attends 30 minutes après le dernier coup de tonnerre pour ressortir.`,'','ThunderCatch'],
+['app-ts-1','applis','À quoi elle sert',`Donner à une vraie scène l’air d’une maquette : une bande nette, et du flou au-dessus et en dessous.
+Plusieurs applis portent ce nom : les boutons peuvent être différents, mais les conseils qui suivent valent pour toutes.`,'','Tilt Shift'],
+['app-ts-2','applis','Réussir l’effet miniature',`Photographie d’en haut, avec de la distance : un balcon, un morne, un pont.
+Choisis une scène avec des petits éléments : voitures, barques, gens, maisons.
+Pose la bande nette sur le sujet, fine et droite, puis monte un peu les couleurs.
+Un grand bâtiment qui traverse la bande casse l’effet.`,'','Tilt Shift'],
+['app-bm-1','applis','À quoi elle sert',`Filmer avec des réglages fixes : vitesse, ISO, couleurs, mise au point.
+Pour un souvenir rapide, l’appareil photo d’Apple suffit.
+Ses réglages détaillés sont dans le guide Vidéo.`,'','Blackmagic Camera'],
+['app-lr-1','applis','À quoi elles servent',`Lightroom : la lumière et les couleurs, photo par photo ou sur toute une série.
+Affinity : assembler, effacer un gros élément, ajouter du texte.
+Les réglages sont dans le guide Retouche.`,'','Lightroom et Affinity']
 ].map(a => ({ id: a[0], g: a[1], s: a[2], r: a[3], i: a[4] ?? 'iPhone 13 Pro', k: a[5], t: 0 }));
 // Schémas du guide Cadrage, dessinés sur 160 × 100.
 const SCHEMAS = (() => {
@@ -713,3 +789,34 @@ const SCHEMAS = (() => {
     'cadre-13': fond(ciel) + bande(66, mer) + perso(100, 78, 1.1) + '<path fill-rule="evenodd" d="M0 0H160V100H0ZM62 16V88H134V16Z" fill="#12353b" opacity=".6"/>' + trait('M62 16H134V88H62Z', 2)
   };
 })();
+
+// Applis présentées dans le guide : sert à les ajouter à Mon matériel d'un geste. [id, nom, usages, lien, note]
+const APPLIS = [
+  ['app-photopills', 'PhotoPills', ['paysage', 'voielactee', 'archi'], 'https://apps.apple.com/app/id596026805', 'Préparer : Soleil, Lune, Voie lactée'],
+  ['app-reeflex', 'Reeflex', ['paysage', 'macro', 'animaux', 'archi'], 'https://apps.apple.com/app/id1550960155', 'Réglages à la main, rafale, macro nette'],
+  ['app-reexpose', 'ReeXpose', ['paysage', 'voielactee', 'archi'], 'https://apps.apple.com/app/id1624485209', 'Pose longue sur trépied'],
+  ['app-reeheld', 'ReeHeld', ['paysage'], 'https://apps.apple.com/app/id1667982131', 'Pose longue à main levée'],
+  ['app-reelapse', 'ReeLapse', ['paysage', 'video', 'voielactee'], 'https://apps.apple.com/app/id6476781335', 'Vidéos en accéléré'],
+  ['app-thundercatch', 'ThunderCatch', ['paysage'], 'https://apps.apple.com/app/id6736884627', 'Éclairs, depuis un abri'],
+  ['app-tiltshift', 'Tilt Shift', ['paysage', 'archi'], '', 'Effet miniature'],
+  ['app-blackmagic', 'Blackmagic Camera', ['video'], 'https://www.blackmagicdesign.com/products/blackmagiccamera', 'Vidéo avec réglages fixes'],
+  ['app-lightroom', 'Lightroom', [], 'https://apps.apple.com/app/id878783582', 'Retouche'],
+  ['app-affinity', 'Affinity', [], 'https://www.affinity.studio/', 'Retouche et montage']
+];
+// Quelle appli choisir : [id, situation, [[appli, pourquoi, partie du guide ou guide à ouvrir]]]
+const CHOIX = [
+  ['eau', 'Eau toute lisse', [['ReeXpose', 'Avec un trépied, en Motion Blur, 5 à 10 secondes.', 'ReeXpose'], ['ReeHeld', 'Sans trépied, 2 ou 3 secondes pour commencer.', 'ReeHeld']]],
+  ['foule', 'Effacer les passants', [['ReeXpose', 'Sur trépied, en Motion Blur, une minute ou plus.', 'ReeXpose'], ['ReeHeld', 'Sans trépied, jusqu’à 30 secondes, si les gens marchent vite.', 'ReeHeld']]],
+  ['phares', 'Traînées de phares', [['ReeXpose', 'Sur trépied, en Light Trails, 20 à 30 secondes.', 'ReeXpose']]],
+  ['etoiles', 'Voie lactée et étoiles', [['PhotoPills', 'D’abord, pour la nuit, l’heure et la direction.', 'PhotoPills'], ['Appareil photo', 'Mode Nuit sur Max et trépied.', '@voielactee'], ['ReeXpose', 'Pour des cercles d’étoiles, en Light Trails.', 'ReeXpose']]],
+  ['lune', 'Soleil ou Lune bien placés', [['PhotoPills', 'Le Planner montre d’où ils se lèvent, vus de ta place.', 'PhotoPills'], ['Reeflex', 'Pour baisser l’exposition et garder du détail.', 'Reeflex']]],
+  ['orage', 'Orage', [['ThunderCatch', 'Elle déclenche quand l’éclair apparaît. Reste à l’intérieur.', 'ThunderCatch']]],
+  ['bouge', 'Oiseau ou sujet rapide', [['Reeflex', 'Vitesse de 1/1000 s ou plus, et rafale.', 'Reeflex'], ['Appareil photo', 'Le plus rapide à ouvrir : glisse le déclencheur vers la gauche.', '@animaux']]],
+  ['macro', 'Petit sujet bien net', [['Reeflex', 'Focus Bracketing sur trépied, si rien ne bouge.', 'Reeflex'], ['Appareil photo', 'Pour un insecte : le mode macro se met tout seul.', '@macro']]],
+  ['contraste', 'Ciel clair, sol sombre', [['Reeflex', 'Exposure Bracketing : plusieurs photos, de la plus sombre à la plus claire.', 'Reeflex'], ['Lightroom', 'Ou une seule photo, puis baisse Hautes lumières et monte Ombres.', '@retouche']]],
+  ['accelere', 'Vidéo en accéléré', [['ReeLapse', 'Tu choisis l’intervalle et tu verrouilles les réglages.', 'ReeLapse'], ['Appareil photo', 'Le mode Accéléré, quand tu veux faire simple.', '@voielactee']]],
+  ['film', 'Filmer proprement', [['Blackmagic Camera', 'Vitesse, ISO et couleurs restent fixes pendant le plan.', '@video']]],
+  ['mini', 'Effet miniature', [['Tilt Shift', 'Photo prise d’en haut, avec de la distance.', 'Tilt Shift']]],
+  ['gens', 'Portrait ou souvenir', [['Appareil photo', 'Mode Portrait en 3x : inutile de chercher plus loin.', '@portrait']]],
+  ['finir', 'Retoucher', [['Lightroom', 'Lumière, couleurs, et toute une série de la même façon.', '@retouche'], ['Affinity', 'Assembler, effacer un gros élément, ajouter du texte.', '@retouche']]]
+];
