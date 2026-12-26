@@ -245,7 +245,8 @@ Rapproche ton sujet d’une lampe : c’est mieux que de monter encore la sensib
 ['video-15','video','Un son propre',`Choisis ton micro externe dans les réglages Audio et vérifie que l’indicateur bouge.
 Règle le niveau pour que les moments les plus forts n’atteignent jamais le rouge.
 Mets une bonnette en fourrure dès qu’il y a du vent.
-Enregistre 20 secondes d’ambiance sans parler : ça aide beaucoup au montage.`,BM],
+Enregistre 20 secondes d’ambiance sans parler : ça aide beaucoup au montage.
+Pour choisir ton micro selon la situation, ouvre le guide Son.`,BM],
 ['video-16','video','Retrouver ses réglages en un geste',`Une fois l’appli réglée, enregistre un préréglage (Settings, Presets, Save New Preset).
 Fais-en trois : plein soleil avec ND, intérieur, ralenti.
 Après une mise à jour ou un changement d’objectif, vérifie la cadence et la résolution : elles peuvent changer.
@@ -688,6 +689,53 @@ Enregistre le document Affinity, puis exporte une copie en JPEG pour partager.`,
 Les outils d’intelligence artificielle, comme agrandir une image ou réduire le bruit, demandent un abonnement Canva.`,'Affinity sur iPad et Mac','Affinity'],
 
 // Applis : vérifié le 26 décembre 2026 avec l'App Store, reeflexstore.com (tutoriels), le guide de PhotoPills, info.gouv.fr et canada.ca (orages), ExpertPhotography (intervalles).
+['son-1','son','Quelle prise pour ton iPhone ?',`iPhone 14 et avant, dont le 13 Pro : prise Lightning. iPhone 15 et après : USB-C.
+Un micro sans fil est souvent vendu avec plusieurs récepteurs : prends celui qui a la bonne prise.
+Un micro uniquement USB-C ne se branche pas directement sur un 13 Pro.`,'','Brancher'],
+['son-2','son','Un micro à prise XLR ou jack',`XLR : micro, puis préampli, puis adaptateur jack vers Lightning, puis iPhone.
+La fiche jack doit avoir trois anneaux noirs (TRRS). Avec deux anneaux (TRS), l’iPhone n’entend souvent rien : il faut un petit adaptateur TRS vers TRRS.
+Certains adaptateurs Lightning ne laissent passer que le casque. Fais l’essai chez toi avant de partir.`,'','Brancher'],
+['son-3','son','Est-ce bien le bon micro ?',`Branche le micro avant d’ouvrir l’appli.
+Lance un enregistrement, tapote le micro, puis le bas de l’iPhone. À la réécoute, le coup le plus fort montre quel micro a servi.
+Avec iOS 26 : Centre de contrôle, nom de l’appli en haut, puis Entrée.`,'','Brancher'],
+['son-4','son','Quelle appli ouvrir ?',`Avec l’image : Blackmagic Camera. Choisis le micro dans Audio.
+Le son seul : une appli qui enregistre en WAV, comme Voice Record Pro, citée par le laboratoire d’ornithologie de Cornell.
+Un chant d’oiseau à reconnaître : Merlin Bird ID, qui garde aussi un WAV. Vérifie d’abord quels oiseaux de Martinique il connaît.
+Une idée ou une voix, vite fait : Dictaphone.`,'','Régler'],
+['son-5','son','Les réglages de départ',`WAV, 48 kHz, 24 bits. Avec un seul micro, mono suffit.
+Coupe le gain automatique : sinon le souffle monte à chaque silence.
+Pour la nature et les ambiances, coupe la réduction de bruit : elle efface justement ce que tu cherches. Garde-la pour une voix dans le bruit.`,'','Régler'],
+['son-6','son','Trouver le bon niveau',`Fais un essai pendant le moment le plus fort.
+Les pointes doivent rester vers -12 dB et ne jamais toucher 0 : un son saturé ne se répare pas.
+Trop fort même au minimum, comme devant des tambours ? Recule.`,'','Régler'],
+['son-7','son','Contre le vent',`La bonnette en fourrure est l’accessoire le plus utile dehors.
+Mets-toi dos au vent, derrière un mur ou un gros arbre, et le micro près du sol.
+Le filtre Low Cut enlève le grondement, pas les claquements.`,'','Enregistrer'],
+['son-8','son','Ne pas s’entendre soi-même',`Mode Avion, bracelets et clés dans le sac, pieds immobiles.
+Pose l’iPhone ou le micro au lieu de le tenir.
+Laisse tourner au moins une minute, sans parler. À la fin, dis le lieu, la date et ce que tu as entendu.`,'','Enregistrer'],
+['son-9','son','Un oiseau de loin',`S’approcher un peu compte plus que tout réglage, sans jamais faire fuir l’oiseau.
+Parabole : vise lentement et écoute au casque. Le son devient plus clair et plus brillant quand tu es dans l’axe.
+Viens à l’aube : plus de chants, moins de vent et de voitures.
+N’attire pas un oiseau en lui passant son chant, surtout près d’un nid.`,'','Enregistrer'],
+['son-10','son','Sous l’eau',`Laisse pendre le micro à mi-profondeur, sans toucher le fond ni la coque, et fais une boucle molle avec le câble.
+Coupe le moteur et attends que tout se calme. Écoute les crépitements du récif et les poissons.
+Alimentation 48 V du préampli coupée : un hydrophone passif n’en a pas besoin.
+Seuls le micro et son câble vont dans l’eau. Préampli, adaptateur et iPhone restent au sec. Rince le micro à l’eau douce.`,'','Enregistrer'],
+['son-11','son','Écouter la matière',`Colle un micro de contact, ou un hydrophone prévu pour ça, sur un objet : clôture, ponton, tronc, coque, bambou, pluie sur une tôle.
+Il doit bien appuyer : ventouse, pâte adhésive ou pince.
+Le niveau change énormément : commence bas.`,'','Enregistrer'],
+['son-12','son','Casque ou pas ?',`Avec un adaptateur Lightning, la prise est occupée : branche le casque sur le préampli ou l’interface.
+Un casque Bluetooth a du retard, et peut changer le micro utilisé. Garde-le pour réécouter.`,'','Enregistrer'],
+['son-13','son','Le son qui sauve ta vidéo',`À chaque endroit filmé, garde une minute d’ambiance sans rien dire. Glissée sous tes plans, elle cache les coupes.
+Si le son est enregistré à part, frappe dans tes mains devant l’image : le pic sert à tout caler.
+La suite est dans le guide Vidéo.`,'','Avec tes images'],
+['son-14','son','Une carte postale sonore',`Choisis cinq sons d’un même lieu : un large, deux de près, une voix, un silence.
+Trente secondes chacun. Mets-les dans l’ordre d’une balade, avec une seule photo.
+Idées : le marché à l’ouverture, la pluie sur la tôle, les grenouilles à la nuit, un atelier.`,'','Avec tes images'],
+['son-15','son','Demander avant d’enregistrer',`Une voix permet de reconnaître quelqu’un : demande, et dis ce que tu en feras.
+Enregistrer une conversation privée à l’insu des gens est interdit.
+Avant de publier un groupe ou une chanson, demande aux musiciens.`,'','Avec tes images'],
 ['app-pp-1','applis','À quoi elle sert',`Préparer une photo avant de partir : où et quand seront le Soleil, la Lune et la Voie lactée.
 Elle ne prend pas la photo : elle te dit où te mettre et à quelle heure.`,'','PhotoPills'],
 ['app-pp-2','applis','Prévoir un lever de Lune derrière un clocher',`Ouvre le Planner et pose l’épingle rouge là où tu seras.
@@ -830,3 +878,27 @@ const CHOIX = [
   ['gens', 'Portrait ou souvenir', [['Appareil photo', 'Mode Portrait en 3x : inutile de chercher plus loin.', '@portrait']]],
   ['finir', 'Retoucher', [['Lightroom', 'Lumière, couleurs, et toute une série de la même façon.', '@retouche'], ['Affinity', 'Assembler, effacer un gros élément, ajouter du texte.', '@retouche']]]
 ];
+// Guide Son. Types de micros : [nom, comment le reconnaître dans les listes de l'iPhone, branchement]. Jamais de matériel personnel ici.
+const MICROS = {
+  iphone: ['Le micro de l’iPhone', null, ''],
+  sansfil: ['Micro sans fil', /sans[- ]fil|cravate/, 'le récepteur à prise Lightning, directement sur l’iPhone 13 Pro.'],
+  hydro: ['Hydrophone ou micro de contact', /hydrophone|micro de contact|piezo/, 'prise XLR dans le préampli, 48 V coupé, puis adaptateur jack vers Lightning qui accepte un micro. À essayer au sec d’abord.'],
+  parabole: ['Micro parabolique', /parabol/, 'il lui faut son interface audio, puis un adaptateur jack vers Lightning qui accepte un micro.'],
+  spatial: ['Micro spatial', /spatial|binaural/, 's’il est en USB-C, il attendra un iPhone 15 ou plus récent.'],
+  ultra: ['Capsule à ultrasons', /ultrason|chauve/, 'même interface et même adaptateur que la parabole.']
+};
+// [id, situation, [[micro, comment faire]], conseil]
+const CHOIX_SON = [
+  ['voix', 'Quelqu’un qui parle', [['sansfil', 'Accroché au col, à une main du menton, sans frottement de tissu ni de collier.'], ['iphone', 'Tout près : 30 cm de la bouche, dos au bruit.']], 'Fais parler la personne dix secondes de son petit-déjeuner pour régler le niveau.'],
+  ['moi', 'Ma voix sur une vidéo', [['sansfil', 'Le plus régulier si tu bouges.'], ['iphone', 'Dictaphone, dans une pièce avec des rideaux, un lit ou des vêtements.']], 'Enregistre deux fois : la deuxième est presque toujours meilleure.'],
+  ['carnaval', 'Carnaval, tambours, foule', [['iphone', 'Recule de quelques mètres et vise le groupe. Trente secondes sans bouger valent mieux que cinq minutes en marchant.'], ['spatial', 'Il garde l’impression d’avoir la foule tout autour.'], ['sansfil', 'Pour une voix dans la foule, pas pour les tambours : de près, il sature.']], 'Protège tes oreilles, et surveille que le niveau ne touche pas 0.'],
+  ['musique', 'Concert, bèlè, chanté nwèl', [['iphone', 'Posé devant le groupe, à quelques mètres, à hauteur des mains.'], ['spatial', 'Au milieu du cercle, avec l’accord du groupe.']], 'Sans réduction de bruit : elle abîme la musique. Demande l’accord avant de publier.'],
+  ['oiseau', 'Un oiseau précis', [['parabole', 'Le meilleur choix de loin. Vise lentement, avec un casque.'], ['iphone', 'Avec Merlin Bird ID, si l’oiseau est proche et l’air calme.']], 'Un micro sans fil sur ta veste enregistrera surtout ta respiration.'],
+  ['ambiance', 'Forêt, pluie, grenouilles', [['spatial', 'Posé sur un petit trépied, tu t’éloignes et tu attends.'], ['iphone', 'Posé sur une pierre ou un trépied, protégé de la pluie.']], 'À la tombée de la nuit, les grenouilles prennent le relais des oiseaux.'],
+  ['mer', 'Vagues, rivière, cascade', [['iphone', 'Assez loin pour entendre chaque vague, avec un rocher entre toi et le vent.'], ['spatial', 'Pour le va-et-vient de la mer, avec sa bonnette.']], 'De trop près, une cascade ne fait qu’un souffle. Recule, ou cherche un petit filet d’eau.'],
+  ['souseau', 'Sous l’eau', [['hydro', 'Depuis un ponton ou un bateau à l’arrêt, câble sans tension.']], 'N’utilise pas l’iPhone dans son caisson pour ça : on entend surtout le boîtier. Ne t’approche jamais d’un animal pour l’enregistrer.'],
+  ['matiere', 'Vibrations : ponton, tronc, tôle', [['hydro', 'Bien plaqué contre l’objet, avec une ventouse ou de la pâte adhésive.'], ['iphone', 'Posé à plat sur l’objet, micro du bas vers lui. Plus faible, mais amusant.']], 'Commence avec un niveau bas, puis monte.'],
+  ['chauve', 'Chauves-souris', [['ultra', 'Il ramène leurs ultrasons vers des sons que tu entends. Au crépuscule, près d’un point d’eau.']], 'L’iPhone seul n’entend presque rien : leurs cris sont trop aigus.'],
+  ['gestes', 'Un artisan, la cuisine, un atelier', [['sansfil', 'Posé tout près du geste, plutôt que sur la personne.'], ['iphone', 'À 20 ou 30 cm des mains, pendant que tu ne filmes pas.']], 'Prends chaque son seul : la lame, la terre, le feu. Tu les poseras ensuite sur tes images.']
+];
+// Sources du guide Son (26/12/2026) : support.ebird.org (Smartphone recording tips), parrotnotes.app (External microphone iPhone), blackmagicdesign.com (tech specs iOS), fiches des fabricants de micros.

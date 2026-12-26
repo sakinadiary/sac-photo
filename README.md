@@ -35,3 +35,5 @@ Inspirations (dans Guides) : même stockage que le matériel (`l: 'inspi'`), cha
 Guide Applis : catalogue APPLIS et choix par situation CHOIX dans `astuces.js`. Les applis ne comptent pas dans Préparer mon sac, elles y ont leur propre liste.
 
 Lieux et fêtes (onglet « À voir ») : `lieux.js`, `id` fixes. Les dates connues (`dt`) sont à compléter chaque année, et les accès à revérifier. Les visites sont gardées avec le street art, marquées `k: 'l'`.
+
+Guide Son : `MICROS` et `CHOIX_SON` dans `astuces.js`. Les micros sont reconnus par leur nom dans les listes de l'iPhone ; aucun matériel personnel dans ce dépôt.
