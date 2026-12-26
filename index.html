@@ -159,7 +159,7 @@ const GENRES=[
  ['macro','Macro',`<rect width="80" height="180" fill="#0d6b4e"/><path d="M-10 150Q30 120 90 158V190H-10Z" fill="#0a4f3d"/>${[0,72,144,216,288].map(a=>`<g transform="rotate(${a} 30 84)"><path d="M30 84Q0 58 14 30Q30 14 46 30Q60 58 30 84Z" fill="#ee3a63"/><path d="M30 84Q42 52 40 24Q60 40 48 66Z" fill="#c21f4e"/></g>`).join('')}<circle cx="30" cy="84" r="9" fill="#8f1038"/><path d="M30 84Q48 78 62 58" stroke="#ffd34d" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#ffe58a"><circle cx="62" cy="57" r="4"/><circle cx="56" cy="60" r="3"/><circle cx="66" cy="64" r="3"/><circle cx="54" cy="69" r="3"/></g><circle cx="16" cy="112" r="6" fill="#fff" opacity=".45"/><circle cx="14" cy="110" r="2" fill="#fff"/>`]
 ];
 const OWN=['#7b3f8c','#c2502f','#1f7a8c','#3f7d3a'].map(c=>`<rect width="80" height="180" fill="${c}"/><circle cx="40" cy="78" r="30" fill="#fff" opacity=".22"/><circle cx="40" cy="78" r="23" fill="#04211f"/><circle cx="40" cy="78" r="13" fill="#0b7f88"/><circle cx="33" cy="70" r="5" fill="#fff"/>`);
-const CATS=[['objectif','Objectifs'],['lumiere','Éclairage'],['micro','Micros'],['stab','Trépieds et supports'],['eau','Étanchéité'],['optique','Longues-vues et jumelles'],['appli','Applications'],['tel','iPhone et accessoires'],['autre','Autre']];
+const CATS=[['objectif','Objectifs et filtres'],['lumiere','Éclairage'],['micro','Micros'],['stab','Trépieds et supports'],['eau','Étanchéité'],['optique','Longues-vues et jumelles'],['appli','Applications'],['tel','iPhone et accessoires'],['autre','Autre']];
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const gname=k=>GENRES.find(g=>g[0]===k)?.[1]||k;
 // Un usage maison est rangé sous son nom ; il existe tant qu'un objet l'utilise.
