@@ -12,4 +12,8 @@ Les espèces de Martinique sont dans `especes.js`, leurs photos dans `especes/`.
 
 Photos des espèces : publiées sur iNaturalist sous licence CC0, CC BY ou CC BY-SA, recadrées et réduites. Auteur, licence et observation d'origine sont dans le champ `p` de chaque espèce et affichés dans l'appli. Les photos CC BY-SA recadrées restent sous CC BY-SA.
 
+L'inventaire du street art est dans `rue.js` (liens vers les sources, aucune photo copiée). Ses `id` ne changent jamais non plus.
+
+Les photos ajoutées dans l'appli restent dans l'IndexedDB de l'appareil (`sac-photo-photos`) et ne sortent que par le fichier de sauvegarde.
+
 Police : Gabarito, sous licence SIL OFL 1.1 (`OFL.txt`).

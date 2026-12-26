@@ -87,6 +87,16 @@ nav button[aria-current=page]{background:var(--sea);color:#fff}
 .desc{margin:0;font-size:18px}
 .tick{display:flex;align-items:center;gap:12px;min-height:48px;font-size:18px}
 .tick input{flex:none;width:28px;height:28px;min-height:0;margin:0;accent-color:var(--hotbg)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.shots button{padding:0;border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--field);font-weight:600;font-size:15px;line-height:1.25}
+.shots img{width:100%;height:100%;object-fit:cover;display:block}
+.sp svg{flex:none;width:92px;height:69px;border-radius:10px}
+.map{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:26px;background:var(--sea);color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+.box{display:grid;gap:14px;padding:4px 0 16px}
+#view{background:#000;color:#fff;width:100%;height:100dvh;max-height:none;border-radius:0}
+#view>div{height:100%;display:flex;flex-direction:column}
+#view img{flex:1;min-height:0;width:100%;object-fit:contain}
+#view .end{padding:12px var(--r) calc(12px + var(--b)) var(--l)}#view .end button{background:#ffffff26}
 .cred{font-size:14px;color:var(--soft);margin:0}.cred a,.src a{color:inherit}
 .src p{margin:0 0 10px;color:var(--soft)}
 #add{position:fixed;right:var(--r);bottom:calc(82px + var(--b));width:60px;height:60px;border-radius:50%;background:var(--hotbg);color:#fff;font-size:34px;line-height:1;padding:0 0 4px;z-index:2;box-shadow:0 3px 12px #0005}
@@ -124,7 +134,8 @@ fieldset{border:0;margin:0;padding:0}
 <button id="nav-sac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 12H5zM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/><circle cx="12" cy="14" r="2.6"/></svg>Matériel</button>
 <button id="tab-guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 3.5 5v13.5c3.500-.4 6.500 0 8.500 1.500 2-1.500 5-1.900 8.500-1.500V5C17 4.600 14 5 12 6.500zM12 6.500V20"/></svg>Guides</button>
 <button id="tab-cours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 9.500 12 5l9.500 4.500L12 14zM6.500 11.500V16c1.500 1.600 3.300 2.300 5.500 2.300s4-.7 5.500-2.300v-4.500M21.500 9.500V15"/></svg>Formations</button>
-<button id="tab-nature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C4 10 9 4.500 20 4c.5 10.500-4.500 16-12.500 14.500M4 21c2-5 5.500-9 10.500-11.500"/></svg>Nature</button></nav>
+<button id="tab-nature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C4 10 9 4.500 20 4c.5 10.500-4.500 16-12.500 14.500M4 21c2-5 5.500-9 10.500-11.500"/></svg>Nature</button>
+<button id="tab-rue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V11.500a4 4 0 0 1 8 0V21zM9 7.500V4h4v3.500M7 14.500h8M17.500 4.500h.1M20.500 3h.1M20.500 6h.1"/></svg>Street art</button></nav>
 <button id="add" aria-label="Ajouter">+</button>
 <div id="toast" role="status" hidden><span></span><button>Annuler</button></div>
 
@@ -174,17 +185,46 @@ fieldset{border:0;margin:0;padding:0}
   <label class="tick"><input type="checkbox" id="n-v">Je l’ai vu</label>
   <label>Date de l’observation<input id="n-t" type="date"></label>
   <label class="tick"><input type="checkbox" id="n-ph">Je l’ai pris en photo</label>
+  <div><b style="font-size:16px">Mes photos</b><div class="shots" id="n-pics" style="margin-top:6px"></div></div>
   <label>Mes notes<textarea id="n-m" rows="3" placeholder="Lieu, comportement, réglages…"></textarea></label>
   <div class="end"><button type="button" id="nclose">Fermer</button><button class="big">Enregistrer</button></div>
   <button type="button" class="del" id="ndel">Supprimer</button>
   <p class="cred" id="n-c"></p>
 </form></dialog>
 
+<dialog id="rue" aria-labelledby="rtitle"><form id="rform" novalidate>
+  <div><h2 id="rtitle"></h2><p class="names" id="r-names"></p></div>
+  <p class="danger" id="r-x"></p>
+  <p class="desc" id="r-d"></p>
+  <div id="r-place"><p style="margin:0 0 10px" id="r-where"></p><a class="map" id="r-map" target="_blank" rel="noopener noreferrer">Ouvrir dans Plans</a><p class="names" id="r-pos"></p></div>
+  <label class="tick"><input type="checkbox" id="r-v">Je l’ai vue</label>
+  <label>Date de l’observation<input id="r-t" type="date"></label>
+  <div><b style="font-size:16px">Mes photos</b><div class="shots" id="r-pics" style="margin-top:6px"></div></div>
+  <label>Mes notes<textarea id="r-m" rows="3" placeholder="Technique, signature, lumière, meilleur angle…"></textarea></label>
+  <details id="r-more"><summary id="r-sum">Compléter la fiche</summary><div class="box">
+    <label>Titre<input id="r-n" autocomplete="off" placeholder="Si tu le connais"></label>
+    <label>Artiste<input id="r-a" autocomplete="off" autocapitalize="words" placeholder="Pseudo ou signature"></label>
+    <label>Commune<select id="r-c"></select></label>
+    <label>Adresse ou repère<input id="r-ad" autocomplete="off" placeholder="Ex. mur derrière le marché"></label>
+    <button type="button" class="map" id="r-gps" style="background:var(--field);color:var(--ink)">Noter ma position actuelle</button>
+    <p class="names" id="r-ll" role="status"></p>
+    <label>Année<input id="r-y" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+    <label>État<select id="r-et"><option value="">Pas encore vérifié</option><option value="la">Toujours là</option><option value="abime">Abîmée ou recouverte en partie</option><option value="d">Disparue</option></select></label>
+  </div></details>
+  <p class="err" id="rerr" role="alert" hidden></p>
+  <div class="end"><button type="button" id="rclose">Fermer</button><button class="big">Enregistrer</button></div>
+  <button type="button" class="del" id="rdel">Supprimer</button>
+  <p class="cred" id="r-s"></p>
+</form></dialog>
+
+<input type="file" id="shoot" accept="image/*" multiple hidden>
+<dialog id="view" aria-label="Photo"><div><img id="v-img" alt="Ma photo"><div class="end"><button id="v-del">Retirer</button><button id="v-close">Fermer</button></div></div></dialog>
+
 <dialog id="backup" aria-labelledby="btitle"><div class="pad">
   <h2 id="btitle">Sauvegarde</h2>
-  <p>Tes listes, tes formations, tes astuces et tes observations restent sur cet appareil. Garde une copie de temps en temps, par exemple dans Notes ou Fichiers.</p>
-  <button class="big" id="copy">Copier mes listes</button>
-  <div class="end" id="filebox"><button id="share">Enregistrer un fichier</button></div>
+  <p>Tout reste sur cet appareil. Garde une copie de temps en temps. Seul le fichier contient tes photos : range-le dans Fichiers.</p>
+  <button class="big" id="copy">Copier sans les photos</button>
+  <div class="end"><button id="share">Enregistrer un fichier</button></div>
   <label>Restaurer une copie<textarea id="paste" rows="3" placeholder="Colle ici le texte copié"></textarea></label>
   <label>Ou choisir un fichier<input id="file" type="file" accept=".json,.txt,application/json,text/plain"></label>
   <p class="err" id="berr" role="alert" hidden></p>
@@ -193,11 +233,12 @@ fieldset{border:0;margin:0;padding:0}
 
 <script src="astuces.js"></script>
 <script src="especes.js"></script>
+<script src="rue.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
-const KEY='sac-photo-v1',GKEY='sac-photo-guides-v1',NKEY='sac-photo-nature-v1',PICS='sac-photo-images';
+const KEY='sac-photo-v1',GKEY='sac-photo-guides-v1',NKEY='sac-photo-nature-v1',RKEY='sac-photo-rue-v1',PICS='sac-photo-images';
 const GENRES=[
  ['paysage','Paysage',`<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f6b"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient></defs><rect width="80" height="180" fill="url(#g1)"/><circle cx="24" cy="62" r="13" fill="#fff4d6"/><path d="M-5 112Q14 96 26 84Q38 66 46 68Q54 70 62 86Q72 100 90 106V180H-5Z" fill="#b45a72"/><path d="M46 68Q54 70 62 86Q72 100 90 106V180H52Q58 120 46 68Z" fill="#8c3f61"/><path d="M-5 128Q20 112 44 124T90 118V180H-5Z" fill="#2f7a5c"/><path d="M-5 146Q30 132 90 146V180H-5Z" fill="#0f5a4c"/>`],
  ['digiscopie','Digiscopie',`<rect width="80" height="180" fill="#0b2f33"/><circle cx="40" cy="80" r="37" fill="#8fd3cf"/><g><clipPath id="c2"><circle cx="40" cy="80" r="37"/></clipPath><g clip-path="url(#c2)"><path d="M0 96Q30 84 80 100V130H0Z" fill="#5fae8f"/><path d="M14 104Q42 94 70 98" stroke="#5b3b2a" stroke-width="4" fill="none"/><path d="M30 98Q24 78 38 68Q40 56 50 57Q58 58 57 67Q58 84 46 97L40 116L34 114Z" fill="#f4f1e6"/><path d="M30 98Q24 78 38 68Q44 80 40 97L38 115L33 113Z" fill="#c4d2cd"/><path d="M57 63L72 67L57 69Z" fill="#f29a2e"/><circle cx="52" cy="64" r="2" fill="#0b2f33"/></g></g><circle cx="40" cy="80" r="37" fill="none" stroke="#021d20" stroke-width="4"/><path d="M14 58Q22 46 36 45" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>`],
@@ -210,6 +251,21 @@ const GENRES=[
 const OWN=['#7b3f8c','#c2502f','#1f7a8c','#3f7d3a'].map(c=>`<rect width="80" height="180" fill="${c}"/><circle cx="40" cy="78" r="30" fill="#fff" opacity=".22"/><circle cx="40" cy="78" r="23" fill="#04211f"/><circle cx="40" cy="78" r="13" fill="#0b7f88"/><circle cx="33" cy="70" r="5" fill="#fff"/>`);
 const CATS=[['objectif','Objectifs et filtres'],['lumiere','Éclairage'],['micro','Micros'],['stab','Trépieds et supports'],['eau','Étanchéité'],['optique','Longues-vues et jumelles'],['livre','Livres'],['appli','Applications'],['tel','iPhone et accessoires'],['autre','Autre']];
 const GROUPS=[['o','Oiseaux','colibri-madere'],['r','Reptiles et grenouilles','anolis'],['a','Mammifères','manicou'],['m','Vie marine','tortue-verte'],['b','Petites bêtes','matoutou'],['t','Arbres','cocotier'],['f','Fleurs et plantes','balisier-rouge']];
+const brick='<path d="M0 30H80M0 60H80M0 90H80M0 120H80M0 150H80M40 0V30M12 30V60M62 30V60M40 60V90M12 90V120M62 90V120M40 120V150M12 150V180M62 150V180" stroke="#000" stroke-opacity=".13" stroke-width="1.500"/>';
+const ZONES=[
+ ['c','Centre de Fort-de-France',`<rect width="80" height="180" fill="#f6b13d"/>${brick}<path d="M36 78Q30 40 66 16Q72 52 50 82Z" fill="#0b7f88"/><path d="M34 80Q14 52 6 60Q8 92 38 96Z" fill="#3aa9ab"/><path d="M28 74Q42 62 52 76Q58 100 30 142Q30 112 26 98Z" fill="#17614a"/><circle cx="42" cy="72" r="12" fill="#17614a"/><path d="M52 70L78 62L53 76Z" fill="#0a2b2e"/><circle cx="46" cy="70" r="2.500" fill="#fff"/><path d="M34 84Q44 96 50 84Q48 108 36 112Z" fill="#d81e4a"/>`],
+ ['q','Quartiers de Fort-de-France',`<rect width="80" height="180" fill="#d81e4a"/>${brick}<path d="M20 180Q26 128 30 120Q18 108 20 82Q18 58 40 52Q64 54 62 78Q70 92 63 95Q64 116 48 116L50 136Q74 146 78 180Z" fill="#3b1a26"/><path d="M18 82Q8 40 42 30Q74 32 66 66Q46 50 34 74Q30 96 22 98Z" fill="#ffd34d"/><circle cx="26" cy="38" r="10" fill="#3aa9ab"/><circle cx="50" cy="26" r="12" fill="#ff8f6b"/><path d="M50 78Q54 75 58 78" stroke="#fff" stroke-width="2.500" fill="none"/>`],
+ ['d','Dillon',`<rect width="80" height="180" fill="#1d5fa0"/>${brick}<circle cx="42" cy="58" r="29" fill="#4fc3e8"/><path d="M22 40Q36 30 44 40Q40 54 28 56Q18 58 22 40ZM48 60Q64 52 68 66Q62 84 50 84Q42 72 48 60Z" fill="#6cbf5a"/><path d="M10 180Q14 116 28 92Q30 82 38 86Q44 94 34 108Q34 140 36 180ZM74 180Q74 122 60 92Q54 82 50 90Q52 106 56 116L56 180Z" fill="#7a4028"/>`],
+ ['s','Schoelcher',`<rect width="80" height="180" fill="#e8744a"/>${brick}<path d="M40 62m0 0a6 6 0 1 1 6 6a14 14 0 1 1 14-14a24 24 0 1 1-24-20" transform="translate(-6 8)" stroke="#fff4d6" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-4 118L12 102L28 118L44 102L60 118L76 102L92 118M-4 136L12 120L28 136L44 120L60 136L76 120L92 136" stroke="#5b1f2e" stroke-width="6" fill="none"/>`],
+ ['i','Les Trois-Îlets',`<rect width="80" height="180" fill="#ffd0d8"/>${brick}<circle cx="46" cy="58" r="30" fill="#ff5c7a"/><path d="M34 120Q60 118 56 96Q50 82 38 78Q22 72 30 54Q38 44 48 52L62 60L48 62Q38 60 38 66Q42 72 54 78Q74 92 62 116Q50 132 28 126Z" fill="#fff"/><path d="M46 126V180M56 122V180" stroke="#0a2b2e" stroke-width="3"/><path d="M0 150Q20 142 40 150T80 150V180H0Z" fill="#3aa9ab" opacity=".85"/>`],
+ ['n','Nord',`<rect width="80" height="180" fill="#5b3f94"/>${brick}<path d="M36 180Q22 140 36 112Q48 88 40 70Q22 72 8 50Q28 40 42 56Q46 32 72 28Q74 54 54 68Q62 96 54 120Q50 150 62 180Z" fill="#35c4ae"/><path d="M40 92Q46 96 52 92M36 108Q44 114 54 108M34 124Q42 132 53 124M34 140Q44 148 55 140" stroke="#0d6b5e" stroke-width="3" fill="none"/><circle cx="16" cy="96" r="5" fill="#ffd34d"/><circle cx="68" cy="88" r="4" fill="#ff8f6b"/>`],
+ ['p','Sud et Lamentin',`<rect width="80" height="180" fill="#0f7f86"/>${brick}<path d="M18 62Q2 50 4 34Q22 38 30 56ZM58 58Q70 38 80 42Q80 58 64 70ZM20 100Q4 106 6 122Q20 116 30 106ZM56 106Q66 124 78 118Q76 104 62 96Z" fill="#ffd34d"/><circle cx="42" cy="40" r="11" fill="#ffd34d"/><ellipse cx="41" cy="80" rx="25" ry="32" fill="#d1492e"/><path d="M41 58L54 68V88L41 100L28 88V68ZM41 48V58M54 68L64 62M54 88L64 96M41 100V112M28 88L18 96M28 68L18 62" stroke="#ffe9b0" stroke-width="3" fill="none"/>`]];
+const ELSE=['x','Lieu à trouver',`<rect width="80" height="180" fill="#4b686a"/>${brick}`];
+const COMMUNES='Ajoupa-Bouillon,Basse-Pointe,Bellefontaine,Case-Pilote,Ducos,Fonds-Saint-Denis,Fort-de-France,Grand’Rivière,Gros-Morne,La Trinité,Le Carbet,Le Diamant,Le François,Le Lamentin,Le Lorrain,Le Marigot,Le Marin,Le Morne-Rouge,Le Morne-Vert,Le Prêcheur,Le Robert,Le Vauclin,Les Anses-d’Arlet,Les Trois-Îlets,Macouba,Rivière-Pilote,Rivière-Salée,Saint-Esprit,Saint-Joseph,Saint-Pierre,Sainte-Anne,Sainte-Luce,Sainte-Marie,Schoelcher'.split(',');
+const SOUTH='Ducos,Le Diamant,Le François,Le Lamentin,Le Marin,Le Vauclin,Les Anses-d’Arlet,Rivière-Pilote,Rivière-Salée,Saint-Esprit,Saint-Joseph,Sainte-Anne,Sainte-Luce'.split(',');
+const zoneOf=c=>({'':'x','Fort-de-France':'q','Schoelcher':'s','Les Trois-Îlets':'i'})[c]||(SOUTH.includes(c)?'p':COMMUNES.includes(c)?'n':'x');
+const RVIEWS=[['','Toutes'],['vu','Déjà vues'],['avoir','À voir'],['photo','Avec mes photos'],['ll','Position exacte'],['pa','Fresques anciennes']];
+const STATE={v:'Présentée comme visible par une source récente.',n:'Aucune source ne dit si elle existe encore.',i:'Ancienne, fragile ou abîmée : à vérifier sur place.',d:'Disparue, selon une source.',la:'Toujours là, d’après toi.',abime:'Abîmée ou recouverte en partie, d’après toi.'};
 const VIEWS=[['','Toutes'],['vu','Déjà vues'],['avoir','À voir'],['photo','Prises en photo'],['reste','Vues, sans photo'],['danger','À ne pas toucher']];
 const FLAGS={P:'Protégée',M:'Menacée en Martinique',E:'N’existe qu’en Martinique',I:'Introduite par l’homme'};
 const pic=id=>`especes/${id}.webp`;
@@ -230,19 +286,26 @@ const clean=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.n&&x.id).map(x=>({id:Strin
 const cleanTips=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.id&&(x.del||(x.s&&x.g))).map(x=>x.del?{id:String(x.id),del:1,t:Number(x.t)||0}:{id:String(x.id),g:usage(x.g),s:String(x.s),r:String(x.r||''),i:String(x.i||''),t:Number(x.t)||0});
 const isBase=id=>ASTUCES.some(a=>a.id===id);
 const guide=()=>{const m=new Map(tips.map(x=>[x.id,x]));return [...ASTUCES.map(a=>m.get(a.id)||a),...tips.filter(x=>!isBase(x.id))].filter(x=>!x.del)};
+const cleanPics=a=>(Array.isArray(a)?a:[]).map(String).filter(k=>/^[\w-]+$/.test(k));
+const pair=a=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite)?a:null;
+// art : ce que Sakina note sur une œuvre. e ne garde que les champs qui changent la fiche livrée, pour que celle-ci puisse encore être complétée.
+const EDIT=['n','a','c','ad','y','et'];
+const cleanArt=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.id).map(x=>{const e={};for(const k of EDIT)if(typeof x.e?.[k]==='string')e[k]=x.e[k];if(pair(x.e?.ll))e.ll=x.e.ll;return {id:String(x.id),v:x.v?1:0,d:/^\d{4}-\d\d-\d\d$/.test(x.d)?x.d:'',m:String(x.m||''),pics:cleanPics(x.pics),e,t:Number(x.t)||0,...(x.own?{own:1}:{})}});
+const walls=()=>{const m=new Map(art.map(x=>[x.id,x])),mix=(b,o)=>{const x={...b,...o?.e,o,base:b};if(o?.e.c!=null&&o.e.c!==b.c||!b.z)x.z=zoneOf(x.c||'');return x};
+  return [...OEUVRES.map(b=>mix(b,m.get(b.id))),...art.filter(x=>x.own).map(x=>mix({id:x.id,own:1},x))]};
 // obs : une ligne par espèce cochée ou annotée ; own marque les espèces ajoutées par Sakina.
-const cleanObs=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.id&&(!x.own||x.n)).map(x=>({id:String(x.id),v:x.v?1:0,d:/^\d{4}-\d\d-\d\d$/.test(x.d)?x.d:'',ph:x.ph?1:0,m:String(x.m||''),t:Number(x.t)||0,...(x.own?{own:1,n:String(x.n),g:GROUPS.some(g=>g[0]===x.g)?x.g:'o'}:{})}));
+const cleanObs=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.id&&(!x.own||x.n)).map(x=>({id:String(x.id),v:x.v?1:0,d:/^\d{4}-\d\d-\d\d$/.test(x.d)?x.d:'',ph:x.ph?1:0,m:String(x.m||''),pics:cleanPics(x.pics),t:Number(x.t)||0,...(x.own?{own:1,n:String(x.n),g:GROUPS.some(g=>g[0]===x.g)?x.g:'o'}:{})}));
 const wild=()=>{const m=new Map(obs.map(x=>[x.id,x]));return [...ESPECES.map(e=>({...e,o:m.get(e.id)})),...obs.filter(x=>x.own).map(x=>({id:x.id,g:x.g,n:x.n,own:1,o:x}))]};
-let items=[],tips=[],obs=[],group='',tab='sac',genre='',cur=null,undo=null,timer,ok=true;
-const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){items=clean(d.items);tab=['envie','guide','cours','nature'].includes(d.tab)?d.tab:'sac'}const g=JSON.parse(localStorage.getItem(GKEY)||'null');if(g)tips=cleanTips(g.tips);const n=JSON.parse(localStorage.getItem(NKEY)||'null');if(n)obs=cleanObs(n.obs)}catch{ok=false}};
-const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:1,tab,items}));localStorage.setItem(GKEY,JSON.stringify({v:1,tips}));localStorage.setItem(NKEY,JSON.stringify({v:1,obs}));ok=true}catch{ok=false}};
+let items=[],tips=[],obs=[],art=[],group='',zone='',tab='sac',genre='',cur=null,undo=null,timer,ok=true;
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){items=clean(d.items);tab=['envie','guide','cours','nature','rue'].includes(d.tab)?d.tab:'sac'}const g=JSON.parse(localStorage.getItem(GKEY)||'null');if(g)tips=cleanTips(g.tips);const n=JSON.parse(localStorage.getItem(NKEY)||'null');if(n)obs=cleanObs(n.obs);const w=JSON.parse(localStorage.getItem(RKEY)||'null');if(w)art=cleanArt(w.art)}catch{ok=false}};
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:1,tab,items}));localStorage.setItem(GKEY,JSON.stringify({v:1,tips}));localStorage.setItem(NKEY,JSON.stringify({v:1,obs}));localStorage.setItem(RKEY,JSON.stringify({v:1,art}));ok=true}catch{ok=false}};
 const toast=(t,back)=>{clearTimeout(timer);undo=back||null;$('toast').firstChild.textContent=t;$('toast').lastChild.hidden=!back;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,7000)};
-const commit=(next,msg,nextTips=tips,nextObs=obs)=>{const old=items,oldTips=tips,oldObs=obs;items=next;tips=nextTips;obs=nextObs;store();draw();if(!ok)toast('Impossible d’enregistrer sur cet appareil. Copie tes listes avant de fermer.');else if(msg)toast(msg,()=>{items=old;tips=oldTips;obs=oldObs;store();draw()})};
+const commit=(next,msg,nextTips=tips,nextObs=obs,nextArt=art)=>{const old=items,oldTips=tips,oldObs=obs,oldArt=art;items=next;tips=nextTips;obs=nextObs;art=nextArt;store();draw();if(!ok)toast('Impossible d’enregistrer sur cet appareil. Copie tes listes avant de fermer.');else if(msg)toast(msg,()=>{items=old;tips=oldTips;obs=oldObs;art=oldArt;store();draw()})};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 const opts=a=>a.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
 let menu='';
-const menus=()=>{if(menu===tab)return;menu=tab;if(tab==='nature'){$('fcat').innerHTML=opts(VIEWS);$('fcat').setAttribute('aria-label','Afficher');return}
+const menus=()=>{if(menu===tab)return;menu=tab;if(tab==='nature'){$('fcat').innerHTML=opts(VIEWS);$('fcat').setAttribute('aria-label','Afficher');return}if(tab==='rue'){$('fcat').innerHTML=opts(RVIEWS);$('fcat').setAttribute('aria-label','Afficher');return}
   $('fcat').innerHTML=tab==='cours'?'<option value="">Toutes</option>'+opts(STEPS):'<option value="">Tous les types</option>'+(tab==='sac'?'<option value="@pret">Prêtés</option>':'')+opts(CATS);
   $('fcat').setAttribute('aria-label',tab==='cours'?'Avancement':'Type de matériel');
   $('f-c').innerHTML=opts(kinds(tab));$('f-cl').textContent=tab==='cours'?'Avancement':'Type'};
@@ -251,11 +314,11 @@ const picked=()=>[...$('f-g').querySelectorAll(':checked')].map(c=>c.value);
 const addUse=()=>{let k=usage($('f-new').value);k=picked().find(x=>norm(x)===norm(k))||k;$('f-new').value='';if(k)chips([...new Set([...picked(),k])])};
 $('gadd').onclick=addUse;$('f-new').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addUse()}};
 let strip='';
-const tiles=()=>{if(tab==='nature'){if(strip!=='nature'){strip='nature';$('genres').innerHTML=GROUPS.map(g=>`<button data-g="${g[0]}" aria-pressed="false"><img src="${pic(g[2])}" alt=""><span>${g[1]}<small></small></span></button>`).join('')}return}const o=own(),k=JSON.stringify(o);if(k===strip)return;strip=k;$('genres').innerHTML=[...GENRES,...o.map((n,i)=>[n,n,OWN[i%OWN.length]])].map(g=>`<button data-g="${esc(g[0])}" aria-pressed="false"><svg viewBox="0 0 80 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g[2]}</svg><span>${esc(g[1])}<small></small></span></button>`).join('')};
+const tiles=()=>{if(tab==='rue'){if(strip!=='rue'){strip='rue';$('genres').innerHTML=ZONES.map(g=>`<button data-g="${g[0]}" aria-pressed="false"><svg viewBox="0 0 80 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g[2]}</svg><span>${g[1]}<small></small></span></button>`).join('')}return}if(tab==='nature'){if(strip!=='nature'){strip='nature';$('genres').innerHTML=GROUPS.map(g=>`<button data-g="${g[0]}" aria-pressed="false"><img src="${pic(g[2])}" alt=""><span>${g[1]}<small></small></span></button>`).join('')}return}const o=own(),k=JSON.stringify(o);if(k===strip)return;strip=k;$('genres').innerHTML=[...GENRES,...o.map((n,i)=>[n,n,OWN[i%OWN.length]])].map(g=>`<button data-g="${esc(g[0])}" aria-pressed="false"><svg viewBox="0 0 80 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g[2]}</svg><span>${esc(g[1])}<small></small></span></button>`).join('')};
 
-const head=()=>{$('title').textContent={sac:'Mon matériel',envie:'Envies',guide:'Guides',cours:'Formations',nature:'Faune et flore'}[tab];
+const head=()=>{$('title').textContent={sac:'Mon matériel',envie:'Envies',guide:'Guides',cours:'Formations',nature:'Faune et flore',rue:'Street art'}[tab];
   const bag=tab==='sac'||tab==='envie';$('seg').hidden=!bag;$('nav-sac').setAttribute('aria-current',bag?'page':'false');
-  for(const t of['sac','envie','guide','cours','nature'])$('tab-'+t).setAttribute('aria-current',t===tab?'page':'false')};
+  for(const t of['sac','envie','guide','cours','nature','rue'])$('tab-'+t).setAttribute('aria-current',t===tab?'page':'false')};
 const n1=(n,s)=>`${n} ${s}${n>1?'s':''}`;
 let pics='';
 function drawNature(){
@@ -267,15 +330,29 @@ function drawNature(){
   const vus=seen.filter(x=>x.o?.v).length;
   document.querySelector('.tools').hidden=$('sum').hidden=false;
   $('sum').innerHTML=`<span>${n1(vus,'vue')} sur ${n1(seen.length,'espèce')}</span>${group||v||q?'<button id="reset">Tout voir</button>':''}`;
-  $('list').innerHTML=(pics?`<p class="names">${pics}</p>`:'')+(GROUPS.map(g=>{const r=seen.filter(x=>x.g===g[0]);return r.length?`<h2>${g[1]}</h2><ul class="sp">${r.map(x=>`<li class="row"><button class="item" data-sp="${esc(x.id)}">${x.p?`<img src="${pic(x.id)}" alt="" width="92" height="69" loading="lazy" decoding="async">`:`<i class="noimg" aria-hidden="true">${esc(x.n[0].toUpperCase())}</i>`}<span><b>${esc(x.n)}</b>${x.k&&norm(x.k)!==norm(x.n)?`<small>${esc(x.k)}</small>`:''}${x.x?'<small class="warn">Ne pas toucher</small>':''}${x.o?.v?`<small>${x.o.d?'Vu le '+esc(day(x.o.d)):'Vu'}${x.o.ph?', en photo':''}</small>`:''}</span></button><button class="see" data-see="${esc(x.id)}" aria-pressed="${!!x.o?.v}" aria-label="Vu : ${esc(x.n)}"><i></i></button></li>`).join('')}</ul>`:''}).join('')||'<div class="empty"><h2>Rien ici</h2><p>Aucune espèce ne correspond. Touche + pour ajouter la tienne.</p></div>')+
+  $('list').innerHTML=(pics?`<p class="names">${pics}</p>`:'')+(GROUPS.map(g=>{const r=seen.filter(x=>x.g===g[0]);return r.length?`<h2>${g[1]}</h2><ul class="sp">${r.map(x=>`<li class="row"><button class="item" data-sp="${esc(x.id)}">${x.own&&thumb(x.o)?`<img src="${thumb(x.o)}" alt="" width="92" height="69">`:x.p?`<img src="${pic(x.id)}" alt="" width="92" height="69" loading="lazy" decoding="async">`:`<i class="noimg" aria-hidden="true">${esc(x.n[0].toUpperCase())}</i>`}<span><b>${esc(x.n)}</b>${x.k&&norm(x.k)!==norm(x.n)?`<small>${esc(x.k)}</small>`:''}${x.x?'<small class="warn">Ne pas toucher</small>':''}${x.o?.v?`<small>${x.o.d?'Vu le '+esc(day(x.o.d)):'Vu'}${x.o.ph?', en photo':''}</small>`:''}</span></button><button class="see" data-see="${esc(x.id)}" aria-pressed="${!!x.o?.v}" aria-label="Vu : ${esc(x.n)}"><i></i></button></li>`).join('')}</ul>`:''}).join('')||'<div class="empty"><h2>Rien ici</h2><p>Aucune espèce ne correspond. Touche + pour ajouter la tienne.</p></div>')+
   `<details class="src"><summary>Sources et photos</summary><p>Présence en Martinique : observations vérifiées sur iNaturalist. Noms locaux, protection et espèces menacées : liste rouge de l’OFB, DEAL Martinique, arrêtés de protection et sosdom.</p><p>Photos libres de droits publiées sur iNaturalist, recadrées et allégées. L’auteur et la licence sont en bas de chaque fiche.</p><p>Une photo ne suffit pas toujours pour identifier un animal ou une plante. Ne mange et ne touche rien sur la seule foi de cette liste.</p></details>`;
+}
+const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return u}};
+const place=x=>[x.ad||x.q,x.c].filter(Boolean).join(', ');
+function drawArt(){
+  const all=walls(),q=norm($('q').value.trim()),v=$('fcat').value;
+  $('genres').classList.toggle('on',!!zone);
+  for(const b of $('genres').children){const g=all.filter(x=>x.z===b.dataset.g);b.setAttribute('aria-pressed',b.dataset.g===zone);b.querySelector('small').textContent=`${g.filter(x=>x.o?.v).length} sur ${g.length}`}
+  const ok={'':()=>1,vu:x=>x.o?.v,avoir:x=>!x.o?.v&&x.et!=='d',photo:x=>x.o?.pics.length,ll:x=>x.ll,pa:x=>x.pa}[v];
+  const seen=all.filter(x=>(!zone||x.z===zone)&&ok(x)&&(!q||norm([x.n,x.n2,x.a,x.c,x.q,x.ad,x.fe,x.y,x.d,x.o?.m].join(' ')).includes(q)));
+  const vus=seen.filter(x=>x.o?.v).length;
+  document.querySelector('.tools').hidden=$('sum').hidden=false;
+  $('sum').innerHTML=`<span>${n1(vus,'vue')} sur ${n1(seen.length,'œuvre')}</span>${zone||v||q?'<button id="reset">Tout voir</button>':''}`;
+  $('list').innerHTML=([...ZONES,ELSE].map(g=>{const r=seen.filter(x=>x.z===g[0]);return r.length?`<h2>${g[1]}</h2><ul class="sp">${r.map(x=>{const n=x.n||'Sans titre connu',i=thumb(x.o);return `<li class="row"><button class="item" data-art="${esc(x.id)}">${i?`<img src="${i}" alt="" width="92" height="69">`:`<svg viewBox="0 25 80 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g[2]}</svg>`}<span><b>${esc(n)}</b><small>${esc(x.a||'Artiste inconnu')}${x.y?', '+esc(x.y):''}</small>${place(x)?`<small>${esc(place(x))}</small>`:''}${x.et==='d'?'<small class="warn">Disparue</small>':x.et==='i'||x.et==='abime'?'<small class="warn">Abîmée ou incertaine</small>':''}${x.o?.v?`<small>${x.o.d?'Vue le '+esc(day(x.o.d)):'Vue'}</small>`:''}</span></button><button class="see" data-seen="${esc(x.id)}" aria-pressed="${!!x.o?.v}" aria-label="Vue : ${esc(n)}${x.a?', '+esc(x.a):''}"><i></i></button></li>`}).join('')}</ul>`:''}).join('')||'<div class="empty"><h2>Rien ici</h2><p>Aucune œuvre ne correspond. Touche + pour ajouter ta découverte.</p></div>')+
+  `<details class="src"><summary>D’où vient cette liste ?</summary><p>${OEUVRES.length} œuvres relevées le 25 décembre 2026 sur des sites publics, surtout ArtMada, MilMurs et Street Art Cities. Les liens sont en bas de chaque fiche.</p><p>Les murs changent vite : une œuvre peut avoir été repeinte. Les photos trouvées en ligne sont protégées, c’est donc à toi de mettre les tiennes.</p></details>`;
 }
 function draw(){
   head();
   menus();
   tiles();if(genre&&!GENRES.some(g=>g[0]===genre)&&!own().includes(genre))genre='';
   const isG=tab==='guide',all=isG?guide().map(x=>({...x,g:[x.g]})):items.filter(x=>x.l===tab),q=norm($('q').value.trim()),fc=$('fcat').value;
-  $('fcat').hidden=isG;if(tab==='nature')return drawNature();
+  $('fcat').hidden=isG;if(tab==='nature')return drawNature();if(tab==='rue')return drawArt();
   $('genres').classList.toggle('on',!!genre);
   for(const b of $('genres').children){b.setAttribute('aria-pressed',b.dataset.g===genre);b.querySelector('small').textContent=all.filter(x=>x.g.includes(b.dataset.g)).length||''}
   const seen=all.filter(x=>(!genre||x.g.includes(genre))&&(!fc||(fc==='@pret'?x.lent:x.c===fc))&&(!q||norm(isG?[x.s,x.r,x.i,gname(x.g[0])].join(' '):x.n+' '+x.m+' '+(x.lent?.w||'')).includes(q)));
@@ -312,7 +389,67 @@ $('form').onsubmit=e=>{e.preventDefault();addUse();const v=read();
   commit(next,cur?'Modifié':{sac:'Ajouté à ton matériel',envie:'Ajouté à tes envies',cours:'Formation ajoutée'}[tab])};
 $('del').onclick=()=>{const id=cur;$('edit').close();commit(items.filter(i=>i.id!==id),'Supprimé')};
 $('cancel').onclick=()=>$('edit').close();
-$('add').onclick=()=>tab==='nature'?openSp():tab==='guide'?openTip():open();
+$('add').onclick=()=>tab==='rue'?openArt():tab==='nature'?openSp():tab==='guide'?openTip():open();
+// Les photos de Sakina sont dans IndexedDB : le stockage des listes est trop petit pour elles.
+const thumbs=new Map();const thumb=o=>o?.pics.map(k=>thumbs.get(k)).find(Boolean)||'';
+let base;
+const db=()=>base??=new Promise((ok,no)=>{const q=indexedDB.open('sac-photo-photos',1);q.onupgradeneeded=()=>{q.result.createObjectStore('full');q.result.createObjectStore('thumb')};q.onsuccess=()=>ok(q.result);q.onerror=()=>{base=null;no(q.error)}});
+const io=async(mode,f)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction(['full','thumb'],mode),r=f(t.objectStore('full'),t.objectStore('thumb'));t.oncomplete=()=>ok(r?.result);t.onerror=t.onabort=()=>no(t.error)})};
+const jpg=b=>new Blob([b],{type:'image/jpeg'});
+const putPic=async(k,full,small)=>{await io('readwrite',(f,t)=>{f.put(full,k);t.put(small,k)});thumbs.set(k,URL.createObjectURL(jpg(small)))};
+const shrink=(img,max,q)=>new Promise((ok,no)=>{const z=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*z);c.height=Math.round(img.naturalHeight*z);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?b.arrayBuffer().then(ok,no):no(),'image/jpeg',q)});
+const takePic=async file=>{const u=URL.createObjectURL(file),img=new Image;try{img.src=u;await img.decode();const k=uid();await putPic(k,await shrink(img,1600,.82),await shrink(img,360,.75));return k}finally{URL.revokeObjectURL(u)}};
+// Au démarrage : charge les vignettes et efface les photos que plus aucune fiche n'utilise.
+async function loadPics(){
+  try{const used=new Set([...obs,...art].flatMap(x=>x.pics));if(!used.size&&!(await indexedDB.databases?.())?.some(d=>d.name==='sac-photo-photos'))return;
+    let keys;await io('readonly',(f,t)=>{const a=t.getAllKeys(),b=t.getAll();b.onsuccess=()=>{keys=a.result;a.result.forEach((k,i)=>thumbs.set(k,URL.createObjectURL(jpg(b.result[i]))))}});
+    if(ok&&used.size){const lost=keys.filter(k=>!used.has(k));if(lost.length)await io('readwrite',(f,t)=>{for(const k of lost){f.delete(k);t.delete(k);thumbs.delete(k)}})}
+    if(!document.querySelector('dialog[open]'))draw()}catch{}}
+let shots=[],box='',busyPics=0;
+const drawShots=()=>{$(box+'-pics').innerHTML=shots.map((k,i)=>`<button type="button" data-shot="${k}" aria-label="Voir ma photo ${i+1}">${thumbs.get(k)?`<img src="${thumbs.get(k)}" alt="">`:'Photo absente'}</button>`).join('')+`<button type="button" data-shoot>${busyPics?'Ajout…':'Ajouter une photo'}</button>`};
+for(const b of['n','r'])$(b+'-pics').onclick=e=>{const k=e.target.closest('button');if(!k)return;if(k.dataset.shot)viewPic(k.dataset.shot);else if(!busyPics){$('shoot').value='';$('shoot').click()}};
+$('shoot').onchange=async()=>{const files=[...$('shoot').files],at=box,mine=shots;let bad=0;if(!files.length)return;busyPics=1;drawShots();
+  for(const f of files){try{mine.push(await takePic(f))}catch{bad++}if(shots===mine)drawShots()}
+  busyPics=0;if(shots!==mine)return drawShots();if(mine.length){$(at+'-v').checked=true;$(at+'-v').onchange();if(at==='n')$('n-ph').checked=true}drawShots();
+  const er=$(at==='n'?'nerr':'rerr');er.hidden=!bad;if(bad)er.textContent=bad>1?`${bad} photos n’ont pas pu être ajoutées.`:'Une photo n’a pas pu être ajoutée.'};
+let vcur='';
+async function viewPic(k){vcur=k;$('v-img').src=thumbs.get(k)||'';$('view').showModal();try{const b=await io('readonly',f=>f.get(k));if(b&&vcur===k)$('v-img').src=URL.createObjectURL(jpg(b))}catch{}}
+$('v-close').onclick=()=>$('view').close();$('view').onclose=()=>{if($('v-img').src!==thumbs.get(vcur))URL.revokeObjectURL($('v-img').src);vcur=''};
+$('v-del').onclick=()=>{shots.splice(shots.indexOf(vcur),1);$('view').close();drawShots()};
+
+let rcur=null,rll=null;
+$('r-c').innerHTML='<option value="">Je ne sais pas</option>'+COMMUNES.map(c=>`<option>${c}</option>`).join('');
+const showLL=()=>{$('r-ll').textContent=rll?`Position notée : ${rll.map(n=>n.toFixed(5)).join(', ')}`:'';$('r-ll').hidden=!rll};
+function openArt(id){const x=walls().find(i=>i.id===id);rcur=x||null;const o=x?.o||{};
+  $('rtitle').textContent=x?x.n||'Sans titre connu':'Ajouter une œuvre';
+  $('r-names').innerHTML=x?[esc(x.a||'Artiste inconnu')+(x.y?', '+esc(x.y):''),x.n2&&'Aussi appelée « '+esc(x.n2)+' »',esc(x.fe||''),x.pa&&'Fresque ou relief ancien'].filter(Boolean).join('<br>'):'';
+  const warn=x&&[x.ac==='p'&&'Lieu privé : demande l’autorisation avant d’entrer.',x.et==='d'&&STATE.d].filter(Boolean).join(' ');$('r-x').textContent=warn||'';$('r-x').hidden=!warn;
+  const text=x&&[x.d,x.et&&x.et!=='d'&&STATE[x.et],x.m].filter(Boolean).join(' ');$('r-d').textContent=text||'';$('r-d').hidden=!text;
+  const w=x?place(x):'';$('r-place').hidden=!(w||x?.ll);$('r-where').textContent=w;
+  const sure=x&&(x.ll||x.po==='p');$('r-map').href='https://maps.apple.com/?'+(x?.ll?`ll=${x.ll.join(',')}&q=${encodeURIComponent(x.n||x.a||'Street art')}`:'q='+encodeURIComponent([x?.ad||x?.q,x?.c,'Martinique'].filter(Boolean).join(', ')));
+  $('r-map').hidden=!x?.ll&&!x?.c;$('r-pos').textContent=sure?'':x?.ad||x?.q?'Position approximative : cherche autour de ce repère.':'Lieu exact inconnu : Plans montre seulement la commune.';$('r-pos').hidden=!!sure;
+  $('r-v').checked=x?!!o.v:true;$('r-t').value=o.d||(x?'':today());$('r-m').value=o.m||'';box='r';shots=[...o.pics||[]];drawShots();
+  $('r-more').open=!x||!!x.own;$('r-sum').textContent=x&&!x.own?'Compléter ou corriger la fiche':'L’œuvre';
+  $('r-n').value=x?.n||'';$('r-a').value=x?.a||'';$('r-c').value=(x?.c||'').replace(/'/g,'’');$('r-ad').value=x?.ad||'';$('r-y').value=x?.y||'';$('r-et').value=o.e?.et||'';rll=x?.ll||null;showLL();
+  $('rerr').hidden=true;$('rdel').hidden=!x?.own;
+  $('r-s').innerHTML=x?.s?'Sources : '+x.s.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(dom(u))}</a>`).join(', '):'';$('r-s').hidden=!x?.s;
+  $('rue').showModal();$('rue').scrollTop=0}
+$('r-v').onchange=()=>{if($('r-v').checked&&!$('r-t').value)$('r-t').value=today()};
+$('r-t').onchange=()=>{if($('r-t').value)$('r-v').checked=true};
+$('r-gps').onclick=()=>{$('r-ll').hidden=false;$('r-ll').textContent='Recherche de ta position…';
+  if(!navigator.geolocation)return void($('r-ll').textContent='Position indisponible sur cet appareil.');
+  navigator.geolocation.getCurrentPosition(p=>{rll=[+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6)];showLL()},e=>{$('r-ll').textContent=e.code===1?'Position refusée. Autorise-la dans Réglages, ou écris un repère.':'Position introuvable. Réessaie à ciel ouvert, ou écris un repère.'},{enableHighAccuracy:true,timeout:20000})};
+$('rform').onsubmit=e=>{e.preventDefault();if(busyPics)return;const x=rcur,b=x?.base||{},f={n:$('r-n').value.trim(),a:$('r-a').value.trim(),c:$('r-c').value,ad:$('r-ad').value.trim(),y:$('r-y').value.trim()},ed={};
+  for(const k in f)if(f[k]!==(b[k]||''))ed[k]=f[k];
+  if($('r-et').value)ed.et=$('r-et').value;if(rll&&String(rll)!==String(b.ll))ed.ll=rll;
+  if((!x||x.own)&&!f.n&&!f.a&&!f.ad&&!f.c&&!rll&&!shots.length&&!$('r-m').value.trim()){$('rerr').textContent='Ajoute au moins un titre, un artiste, un lieu ou une photo.';$('rerr').hidden=false;return}
+  const v=$('r-v').checked?1:0,o={id:x?.id||uid(),v,d:v?$('r-t').value:'',m:$('r-m').value.trim(),pics:shots,e:ed,t:Date.now(),...(!x||x.own?{own:1}:{})};
+  $('rue').close();if(!x){$('q').value='';$('fcat').value='';zone=''}commit(items,x?'Fiche enregistrée':'Œuvre ajoutée',tips,obs,putIn(art,o))};
+$('rclose').onclick=()=>$('rue').close();
+$('rdel').onclick=()=>{const id=rcur.id;$('rue').close();commit(items,'Œuvre supprimée',tips,obs,art.filter(o=>o.id!==id))};
+const putIn=(a,n)=>a.some(o=>o.id===n.id)?a.map(o=>o.id===n.id?n:o):[...a,n];
+const seen1=id=>{const o=art.find(i=>i.id===id)||{id,d:'',m:'',pics:[],e:{}},v=o.v?0:1;
+  commit(items,v?'Vue aujourd’hui. Touche la fiche pour changer la date.':'Décochée',tips,obs,putIn(art,{...o,v,d:v?today():'',t:Date.now()}));document.querySelector(`[data-seen="${CSS.escape(id)}"]`)?.focus({preventScroll:true})};
 let ncur=null;
 $('n-g').innerHTML=opts(GROUPS);
 function openSp(id){const x=wild().find(i=>i.id===id);ncur=x||null;const o=x?.o||{},mine=!x||x.own;
@@ -321,21 +458,21 @@ function openSp(id){const x=wild().find(i=>i.id===id);ncur=x||null;const o=x?.o|
   $('n-flags').innerHTML=[...(x?.f||'')].map(f=>`<span>${FLAGS[f]}</span>`).join('');$('n-flags').hidden=!x?.f;
   $('n-x').textContent=x?.x||'';$('n-x').hidden=!x?.x;$('n-d').textContent=x?.d||'';$('n-d').hidden=!x?.d;
   $('n-own').hidden=!mine;$('n-own').style.display=mine?'grid':'none';$('n-n').value=x?.n||'';$('n-g').value=x?.g||group||'o';
-  $('n-v').checked=x?!!o.v:true;$('n-t').value=o.d||(x?'':today());$('n-ph').checked=!!o.ph;$('n-m').value=o.m||'';
+  $('n-v').checked=x?!!o.v:true;$('n-t').value=o.d||(x?'':today());$('n-ph').checked=!!o.ph;$('n-m').value=o.m||'';box='n';shots=[...o.pics||[]];drawShots();$('nerr').textContent='Donne-lui un nom.';
   $('nerr').hidden=true;$('ndel').hidden=!x?.own;
   const [a,l,u,mq]=x?.p||[];$('n-c').hidden=!x?.p;
   $('n-c').innerHTML=x?.p?`Photo : ${esc(a)}, <a href="https://creativecommons.org/${l==='CC0'?'publicdomain/zero/1.0':'licenses/'+(l==='CC BY'?'by':'by-sa')+'/4.0'}/deed.fr" target="_blank" rel="noopener noreferrer">${l}</a>, <a href="https://www.inaturalist.org/observations/${u}" target="_blank" rel="noopener noreferrer">iNaturalist</a>, recadrée. ${mq?'Prise en Martinique.':'Prise dans une île voisine.'}`:'';
   $('nature').showModal();$('nature').scrollTop=0;if(!x)$('n-n').focus()}
-const putObs=n=>obs.some(o=>o.id===n.id)?obs.map(o=>o.id===n.id?n:o):[...obs,n];
+const putObs=n=>putIn(obs,n);
 $('n-v').onchange=()=>{if($('n-v').checked&&!$('n-t').value)$('n-t').value=today()};
 $('n-t').onchange=()=>{if($('n-t').value)$('n-v').checked=true};
 $('n-ph').onchange=()=>{if($('n-ph').checked){$('n-v').checked=true;$('n-v').onchange()}};
-$('nform').onsubmit=e=>{e.preventDefault();const x=ncur,n=$('n-n').value.trim();if((!x||x.own)&&!n){$('nerr').hidden=false;$('n-n').focus();return}
-  const v=$('n-v').checked?1:0,o={id:x?.id||uid(),v,d:v?$('n-t').value:'',ph:$('n-ph').checked?1:0,m:$('n-m').value.trim(),t:Date.now(),...(!x||x.own?{own:1,n,g:$('n-g').value}:{})};
+$('nform').onsubmit=e=>{e.preventDefault();if(busyPics)return;const x=ncur,n=$('n-n').value.trim();if((!x||x.own)&&!n){$('nerr').textContent='Donne-lui un nom.';$('nerr').hidden=false;$('n-n').focus();return}
+  const v=$('n-v').checked?1:0,o={id:x?.id||uid(),v,d:v?$('n-t').value:'',ph:$('n-ph').checked?1:0,m:$('n-m').value.trim(),pics:shots,t:Date.now(),...(!x||x.own?{own:1,n,g:$('n-g').value}:{})};
   $('nature').close();if(!x){$('q').value='';$('fcat').value='';if(group&&group!==o.g)group=''}commit(items,x?'Fiche enregistrée':'Espèce ajoutée',tips,putObs(o))};
 $('nclose').onclick=()=>$('nature').close();
 $('ndel').onclick=()=>{const id=ncur.id;$('nature').close();commit(items,'Espèce supprimée',tips,obs.filter(o=>o.id!==id))};
-const see=id=>{const x=wild().find(i=>i.id===id),o=x.o||{id,d:'',ph:0,m:''},v=o.v?0:1;
+const see=id=>{const x=wild().find(i=>i.id===id),o=x.o||{id,d:'',ph:0,m:'',pics:[]},v=o.v?0:1;
   commit(items,v?'Vu aujourd’hui. Touche la fiche pour changer la date.':'Décoché',tips,putObs({...o,v,d:v?today():'',ph:v?o.ph:0,t:Date.now()}));document.querySelector(`[data-see="${CSS.escape(id)}"]`)?.focus({preventScroll:true})};
 let tcur=null;
 const phone=()=>[...tips].filter(x=>x.i).sort((a,b)=>b.t-a.t)[0]?.i||'iPhone 13 Pro';
@@ -357,16 +494,16 @@ $('tclose').onclick=()=>$('tip').close();
 $('torig').onclick=()=>{$('tip').close();commit(items,'Astuce d’origine remise',tips.filter(x=>x.id!==tcur))};
 $('tdel').onclick=()=>{$('tip').close();const r=tips.filter(x=>x.id!==tcur);commit(items,'Astuce supprimée',isBase(tcur)?[...r,{id:tcur,del:1,t:Date.now()}]:r)};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.see)see(b.dataset.see);else if(b.dataset.sp)openSp(b.dataset.sp);else if(b.dataset.tip)openTip(b.dataset.tip);else if('new'in b.dataset)open();else if(b.dataset.edit)open(b.dataset.edit);
+  if(b.dataset.seen)seen1(b.dataset.seen);else if(b.dataset.art)openArt(b.dataset.art);else if(b.dataset.see)see(b.dataset.see);else if(b.dataset.sp)openSp(b.dataset.sp);else if(b.dataset.tip)openTip(b.dataset.tip);else if('new'in b.dataset)open();else if(b.dataset.edit)open(b.dataset.edit);
   else if(b.dataset.step)commit(items.map(i=>i.id===b.dataset.step?{...i,c:i.c==='afaire'?'encours':'fini',t:Date.now()}:i),items.find(i=>i.id===b.dataset.step).c==='afaire'?'Formation commencée':'Formation terminée');
   else if(b.dataset.lend)lend(b.dataset.lend);
   else if(b.dataset.back)commit(items.map(i=>{if(i.id!==b.dataset.back)return i;const {lent,...n}=i;return {...n,t:Date.now()}}),'Rendu');
   else if(b.dataset.buy)commit(items.map(i=>i.id===b.dataset.buy?{...i,l:'sac',t:Date.now()}:i),'Passé dans Mon matériel')};
-$('genres').onclick=e=>{const b=e.target.closest('button');if(b){if(tab==='nature')group=group===b.dataset.g?'':b.dataset.g;else genre=genre===b.dataset.g?'':b.dataset.g;draw()}};
-$('sum').onclick=e=>{if(e.target.id==='reset'){if(tab==='nature')group='';else genre='';$('q').value='';$('fcat').value='';draw()}};
+$('genres').onclick=e=>{const b=e.target.closest('button');if(b){if(tab==='rue')zone=zone===b.dataset.g?'':b.dataset.g;else if(tab==='nature')group=group===b.dataset.g?'':b.dataset.g;else genre=genre===b.dataset.g?'':b.dataset.g;draw()}};
+$('sum').onclick=e=>{if(e.target.id==='reset'){if(tab==='rue')zone='';else if(tab==='nature')group='';else genre='';$('q').value='';$('fcat').value='';draw()}};
 $('q').oninput=$('fcat').onchange=draw;
 let bag='sac';
-for(const t of['sac','envie','guide','cours','nature'])$('tab-'+t).onclick=()=>{tab=t;if(t==='sac'||t==='envie')bag=t;$('fcat').value='';$('q').value='';store();draw();scrollTo(0,0)};
+for(const t of['sac','envie','guide','cours','nature','rue'])$('tab-'+t).onclick=()=>{tab=t;if(t==='sac'||t==='envie')bag=t;$('fcat').value='';$('q').value='';store();draw();scrollTo(0,0)};
 $('nav-sac').onclick=()=>$('tab-'+bag).click();
 $('toast').lastChild.onclick=()=>{$('toast').hidden=true;undo?.()};
 
@@ -378,23 +515,36 @@ $('lform').onsubmit=e=>{e.preventDefault();const v=readLend();if(!v.w){$('lerr')
   $('lend').close();commit(items.map(i=>i.id===lending?{...i,lent:v,t:Date.now()}:i),'Prêt noté')};
 $('lclose').onclick=()=>$('lend').close();
 
-const dump=()=>JSON.stringify({app:'sac-photo',v:1,items:items.filter(i=>i.l!=='cours'),cours:items.filter(i=>i.l==='cours'),tips,nature:obs});
+const dump=()=>JSON.stringify({app:'sac-photo',v:1,items:items.filter(i=>i.l!=='cours'),cours:items.filter(i=>i.l==='cours'),tips,nature:obs,rue:art});
 const berr=t=>{$('berr').textContent=t;$('berr').hidden=!t};
-$('save').onclick=()=>{berr('');$('paste').value='';$('file').value='';$('backup').showModal()};
+const b64=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result.slice(r.result.indexOf(',')+1));r.onerror=no;r.readAsDataURL(jpg(b))});
+const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt()).buffer;
+// Le fichier est préparé dès l'ouverture : l'iPhone n'autorise le partage que juste après un toucher.
+let copyFile=null,fromFile='';
+const prepare=async()=>{copyFile=null;const b=$('share');b.disabled=true;b.textContent='Préparation…';let lost=0;
+  const parts=[dump().slice(0,-1)],keys=[...new Set([...obs,...art].flatMap(x=>x.pics))];let n=0;
+  for(const k of keys){try{let s,f;await io('readonly',(x,y)=>{const p=x.get(k),q=y.get(k);q.onsuccess=()=>{f=p.result;s=q.result}});if(!f||!s)throw 0;parts.push(`${n++?',':',"photos":{'}"${k}":["${await b64(f)}","${await b64(s)}"]`)}catch{lost++}}
+  parts.push(n?'}}':'}');copyFile=new File(parts,`mon-sac-photo-${today()}.json`,{type:'application/json'});b.disabled=false;
+  b.textContent='Enregistrer un fichier'+(n?` avec ${n1(n,'photo')} (${Math.max(1,Math.round(copyFile.size/1e6))} Mo)`:'');if(lost)berr(n1(lost,'photo')+(lost>1?' sont introuvables.':' est introuvable.'))};
+$('save').onclick=()=>{berr('');$('paste').value='';$('file').value='';fromFile='';$('backup').showModal();prepare()};
 $('bclose').onclick=()=>$('backup').close();
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(dump());$('backup').close();toast('Copié. Colle le texte dans Notes pour le garder.')}catch{$('paste').value=dump();$('paste').select();berr('Copie automatique refusée : sélectionne le texte ci-dessous et copie-le.')}};
-const mk=()=>new File([dump()],'mon-sac-photo.json',{type:'application/json'});
-try{$('filebox').hidden=!navigator.canShare?.({files:[mk()]})}catch{$('filebox').hidden=true}
-$('share').onclick=async()=>{try{await navigator.share({files:[mk()]})}catch(e){if(e.name!=='AbortError')berr('Le fichier n’a pas pu être enregistré. Utilise « Copier mes listes ».')}};
-$('file').onchange=async e=>{const f=e.target.files[0];if(f)$('paste').value=await f.text()};
-$('restore').onclick=()=>{let a=[],b=[],c=[];try{const d=JSON.parse($('paste').value);a=[...clean(d.items),...clean((Array.isArray(d.cours)?d.cours:[]).map(x=>({...x,l:'cours'})))];b=cleanTips(d.tips);c=cleanObs(d.nature)}catch{}
-  const count=a.length+b.length+c.length;if(!count)return berr('Ce texte n’est pas une copie de tes listes.');
+$('share').onclick=async()=>{if(!copyFile)return;let can=false;try{can=navigator.canShare?.({files:[copyFile]})}catch{}
+  if(!can){const a=document.createElement('a');a.href=URL.createObjectURL(copyFile);a.download=copyFile.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return}
+  try{await navigator.share({files:[copyFile]})}catch(e){if(e.name!=='AbortError')berr('Le fichier n’a pas pu être enregistré. Réessaie, ou utilise « Copier sans les photos ».')}};
+$('file').onchange=async e=>{const f=e.target.files[0];fromFile=f?await f.text():'';if(f)$('paste').value=''};
+$('restore').onclick=async()=>{let a=[],b=[],c=[],w=[],ph={};try{const d=JSON.parse($('paste').value.trim()||fromFile);a=[...clean(d.items),...clean((Array.isArray(d.cours)?d.cours:[]).map(x=>({...x,l:'cours'})))];b=cleanTips(d.tips);c=cleanObs(d.nature);w=cleanArt(d.rue);ph=d.photos||{}}catch{}
+  const count=a.length+b.length+c.length+w.length;if(!count)return berr('Ce texte n’est pas une copie de tes listes.');
   const m=new Map(items.map(i=>[i.id,i]));for(const x of a)if(!m.has(x.id)||m.get(x.id).t<x.t)m.set(x.id,x);
   const n=new Map(tips.map(i=>[i.id,i]));for(const x of b)if(!n.has(x.id)||n.get(x.id).t<x.t)n.set(x.id,x);
   const o=new Map(obs.map(i=>[i.id,i]));for(const x of c)if(!o.has(x.id)||o.get(x.id).t<x.t)o.set(x.id,x);
-  $('backup').close();commit([...m.values()],count>1?count+' éléments restaurés':'1 élément restauré',[...n.values()],[...o.values()])};
+  const p=new Map(art.map(i=>[i.id,i]));for(const x of w)if(!p.has(x.id)||p.get(x.id).t<x.t)p.set(x.id,x);
+  const need=Object.keys(ph).filter(k=>/^[\w-]+$/.test(k)&&!thumbs.has(k));let bad=0;$('restore').disabled=true;
+  for(const k of need){try{await putPic(k,unb64(ph[k][0]),unb64(ph[k][1]))}catch{bad++}}
+  $('restore').disabled=false;if(bad)return berr(`${n1(bad,'photo')} impossible${bad>1?'s':''} à restaurer, sans doute par manque de place. Rien d’autre n’a changé.`);
+  $('backup').close();commit([...m.values()],count>1?count+' éléments restaurés':'1 élément restauré',[...n.values()],[...o.values()],[...p.values()])};
 
-const start=d=>{load();if(d?.tab){tab=d.tab;genre=d.genre||''}draw();if(d?.form)open(d.id,d.form);if(d?.lend)lend(d.lid,d.lend);if(d?.tip)openTip(d.tid,d.tip);if(!ok)toast('Le stockage est bloqué ici : tes listes ne seront pas gardées.')};
+const start=d=>{load();if(d?.tab){tab=d.tab;genre=d.genre||''}draw();loadPics();if(d?.form)open(d.id,d.form);if(d?.lend)lend(d.lid,d.lend);if(d?.tip)openTip(d.tid,d.tip);if(!ok)toast('Le stockage est bloqué ici : tes listes ne seront pas gardées.')};
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({tab,genre,id:cur,form:$('edit').open?read():null,lid:lending,lend:$('lend').open?readLend():null,tid:tcur,tip:$('tip').open?readTip():null}));
 hot?.ready?hot.ready(start):start(hot?.data);
