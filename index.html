@@ -62,7 +62,7 @@ details[open] summary::after{rotate:225deg;translate:0 3px}
 .empty{padding:34px 0;max-width:34em}.empty h2{font-size:26px;margin:0 0 8px}.empty p{margin:0 0 18px;color:var(--soft)}
 .big{background:var(--hotbg);color:#fff;border-radius:26px;min-height:52px;padding:0 24px;font-weight:700;font-size:18px}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:8px var(--r) calc(8px + var(--b)) var(--l);display:flex;gap:2px;justify-content:center;z-index:2}
-nav button{flex:1 1 0;padding:5px 0 4px;font-size:13px;line-height:1.2;max-width:130px;border-radius:16px;min-height:52px;font-weight:600;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button{flex:1 1 auto;padding:5px 3px 4px;white-space:nowrap;font-size:13px;line-height:1.2;max-width:130px;border-radius:16px;min-height:52px;font-weight:600;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px}
 nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-current=page]{background:var(--sea);color:#fff}
 #seg{display:flex;gap:4px;padding:4px;margin-bottom:12px;border-radius:26px;background:var(--field)}
@@ -116,6 +116,11 @@ fieldset{border:0;margin:0;padding:0}
 .end{display:flex;gap:10px}.end button{flex:1;border-radius:26px;min-height:52px;font-weight:700;background:var(--field)}.end .big{background:var(--hotbg)}
 .del{color:var(--hot);font-weight:600}.err{color:var(--hot);margin:0;font-weight:600}
 .pad p{margin:0;color:var(--soft)}
+.draw{display:block;width:100%;margin-top:16px}
+.week{display:flex;gap:4px;margin:7px 0 3px;max-width:220px}.week i{flex:1;height:7px;border-radius:4px;background:var(--line)}.week i.on{background:var(--hotbg)}
+.ideas{margin:0;padding:0;list-style:none}.ideas li{border:0;padding:0 0 8px 18px;position:relative}.ideas li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--hot)}
+.swatch{display:block;width:100%;height:120px}
+@media(max-width:380px){nav button{font-size:12px;padding-inline:1px}}
 #toast{position:fixed;left:50%;translate:-50%;bottom:calc(152px + var(--b));width:max-content;max-width:calc(100% - 32px);background:#0a2b2e;color:#fff;border:1px solid #3d6b6b;border-radius:16px;padding:6px 8px 6px 18px;display:flex;align-items:center;gap:10px;z-index:3}
 #toast button{color:#ff9db0;font-weight:700;padding:0 10px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -135,7 +140,8 @@ fieldset{border:0;margin:0;padding:0}
 <button id="tab-guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 3.5 5v13.5c3.500-.4 6.500 0 8.500 1.500 2-1.500 5-1.900 8.500-1.500V5C17 4.600 14 5 12 6.500zM12 6.500V20"/></svg>Guides</button>
 <button id="tab-cours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 9.500 12 5l9.500 4.500L12 14zM6.500 11.500V16c1.500 1.600 3.300 2.300 5.500 2.300s4-.7 5.500-2.300v-4.500M21.500 9.500V15"/></svg>Formations</button>
 <button id="tab-nature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C4 10 9 4.500 20 4c.5 10.500-4.500 16-12.500 14.500M4 21c2-5 5.500-9 10.500-11.500"/></svg>Nature</button>
-<button id="tab-rue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V11.500a4 4 0 0 1 8 0V21zM9 7.500V4h4v3.500M7 14.500h8M17.500 4.500h.1M20.500 3h.1M20.500 6h.1"/></svg>Street art</button></nav>
+<button id="tab-rue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V11.500a4 4 0 0 1 8 0V21zM9 7.500V4h4v3.500M7 14.500h8M17.500 4.500h.1M20.500 3h.1M20.500 6h.1"/></svg>Street art</button>
+<button id="tab-defi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5c4-2.500 7 2 12.500 0l-2 4.500 2 4.500C13 16 10 11.500 6 14"/></svg>Défis</button></nav>
 <button id="add" aria-label="Ajouter">+</button>
 <div id="toast" role="status" hidden><span></span><button>Annuler</button></div>
 
@@ -217,6 +223,26 @@ fieldset{border:0;margin:0;padding:0}
   <p class="cred" id="r-s"></p>
 </form></dialog>
 
+<dialog id="defi" aria-labelledby="dtitle"><svg class="swatch" id="d-pic" viewBox="0 0 80 24" preserveAspectRatio="none" aria-hidden="true"></svg><form id="dform" novalidate>
+  <div id="d-info"><h2 id="dtitle"></h2><p class="names" id="d-names"></p></div>
+  <p class="desc" id="d-d"></p>
+  <ul class="ideas" id="d-i"></ul>
+  <div class="box" id="d-own"><label>Nom du défi<input id="d-n" autocomplete="off" enterkeyhint="done" placeholder="Ex. que des triangles"></label>
+  <label>Type<select id="d-g"></select></label>
+  <label>Consigne<textarea id="d-c" rows="2" placeholder="Ce qu’il faut photographier"></textarea></label>
+  <label>Idées, une par ligne<textarea id="d-l" rows="3" placeholder="Facultatif"></textarea></label></div>
+  <div class="box" id="d-live"><div><b id="d-when" style="font-size:18px"></b><div class="week" id="d-week" aria-hidden="true"></div></div>
+  <label>Commencé le<input id="d-t" type="date"></label>
+  <div><b style="font-size:16px">Mes photos</b><div class="shots" id="d-pics" style="margin-top:6px"></div></div>
+  <label>Mes notes<textarea id="d-m" rows="3" placeholder="Ce qui a marché, ce que tu referais…"></textarea></label>
+  <label class="tick"><input type="checkbox" id="d-v">Défi réussi</label></div>
+  <p class="err" id="derr" role="alert" hidden></p>
+  <div class="end"><button type="button" id="dclose">Fermer</button><button class="big" id="d-save">Enregistrer</button></div>
+  <button type="button" class="map" id="d-other" style="background:var(--field);color:var(--ink)">Tirer un autre défi</button>
+  <button type="button" class="del" id="dstop">Remettre dans les défis à faire</button>
+  <button type="button" class="del" id="ddel">Supprimer</button>
+</form></dialog>
+
 <input type="file" id="shoot" accept="image/*" multiple hidden>
 <dialog id="view" aria-label="Photo"><div><img id="v-img" alt="Ma photo"><div class="end"><button id="v-del">Retirer</button><button id="v-close">Fermer</button></div></div></dialog>
 
@@ -234,11 +260,12 @@ fieldset{border:0;margin:0;padding:0}
 <script src="astuces.js"></script>
 <script src="especes.js"></script>
 <script src="rue.js"></script>
+<script src="defis.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
-const KEY='sac-photo-v1',GKEY='sac-photo-guides-v1',NKEY='sac-photo-nature-v1',RKEY='sac-photo-rue-v1',PICS='sac-photo-images';
+const KEY='sac-photo-v1',GKEY='sac-photo-guides-v1',NKEY='sac-photo-nature-v1',RKEY='sac-photo-rue-v1',DKEY='sac-photo-defis-v1',PICS='sac-photo-images';
 const GENRES=[
  ['paysage','Paysage',`<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f6b"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient></defs><rect width="80" height="180" fill="url(#g1)"/><circle cx="24" cy="62" r="13" fill="#fff4d6"/><path d="M-5 112Q14 96 26 84Q38 66 46 68Q54 70 62 86Q72 100 90 106V180H-5Z" fill="#b45a72"/><path d="M46 68Q54 70 62 86Q72 100 90 106V180H52Q58 120 46 68Z" fill="#8c3f61"/><path d="M-5 128Q20 112 44 124T90 118V180H-5Z" fill="#2f7a5c"/><path d="M-5 146Q30 132 90 146V180H-5Z" fill="#0f5a4c"/>`],
  ['digiscopie','Digiscopie',`<rect width="80" height="180" fill="#0b2f33"/><circle cx="40" cy="80" r="37" fill="#8fd3cf"/><g><clipPath id="c2"><circle cx="40" cy="80" r="37"/></clipPath><g clip-path="url(#c2)"><path d="M0 96Q30 84 80 100V130H0Z" fill="#5fae8f"/><path d="M14 104Q42 94 70 98" stroke="#5b3b2a" stroke-width="4" fill="none"/><path d="M30 98Q24 78 38 68Q40 56 50 57Q58 58 57 67Q58 84 46 97L40 116L34 114Z" fill="#f4f1e6"/><path d="M30 98Q24 78 38 68Q44 80 40 97L38 115L33 113Z" fill="#c4d2cd"/><path d="M57 63L72 67L57 69Z" fill="#f29a2e"/><circle cx="52" cy="64" r="2" fill="#0b2f33"/></g></g><circle cx="40" cy="80" r="37" fill="none" stroke="#021d20" stroke-width="4"/><path d="M14 58Q22 46 36 45" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>`],
@@ -266,6 +293,15 @@ const SOUTH='Ducos,Le Diamant,Le François,Le Lamentin,Le Marin,Le Vauclin,Les A
 const zoneOf=c=>({'':'x','Fort-de-France':'q','Schoelcher':'s','Les Trois-Îlets':'i'})[c]||(SOUTH.includes(c)?'p':COMMUNES.includes(c)?'n':'x');
 const RVIEWS=[['','Toutes'],['vu','Déjà vues'],['avoir','À voir'],['photo','Avec mes photos'],['ll','Position exacte'],['pa','Fresques anciennes']];
 const STATE={v:'Présentée comme visible par une source récente.',n:'Aucune source ne dit si elle existe encore.',i:'Ancienne, fragile ou abîmée : à vérifier sur place.',d:'Disparue, selon une source.',la:'Toujours là, d’après toi.',abime:'Abîmée ou recouverte en partie, d’après toi.'};
+const KINDS=[
+ ['c','Couleurs',`<rect width="80" height="180" fill="#fff4d6"/><path d="M40 78L40 10A68 68 0 0 1 99 44Z" fill="#f5c21b"/><path d="M40 78L99 44A68 68 0 0 1 99 112Z" fill="#f0791f"/><path d="M40 78L99 112A68 68 0 0 1 40 146Z" fill="#d3222f"/><path d="M40 78L40 146A68 68 0 0 1-19 112Z" fill="#7a4bb0"/><path d="M40 78L-19 112A68 68 0 0 1-19 44Z" fill="#1f6fc4"/><path d="M40 78L-19 44A68 68 0 0 1 40 10Z" fill="#2f8f4e"/><circle cx="40" cy="78" r="19" fill="#fff4d6"/><circle cx="40" cy="78" r="9" fill="#0a2b2e"/>`],
+ ['t','Thèmes',`<rect width="80" height="180" fill="#e2653f"/><path d="M0 128H80V180H0Z" fill="#8d3527"/><path d="M20 128V62A20 20 0 0 1 60 62V128Z" fill="#ffe2a0"/><path d="M20 128H60L78 180H8Z" fill="#f7c573"/><path d="M20 128V62A20 20 0 0 1 28 46V136Z" fill="#0b7f88"/><path d="M60 128V62A20 20 0 0 0 52 46V136Z" fill="#075f67"/><circle cx="41" cy="82" r="6" fill="#3b1a26"/><path d="M34 92Q41 86 48 92L46 110V130H42V112H40V130H36V110Z" fill="#3b1a26"/><path d="M36 130H46L58 180H40Z" fill="#3b1a26" opacity=".55"/>`],
+ ['o','Objets',`<rect width="80" height="180" fill="#f5c21b"/><path d="M0 122H80V180H0Z" fill="#df9f12"/><path d="M22 138L74 150L80 158L30 152Z" fill="#8a5a05" opacity=".45"/><path d="M22 28H28V140H22ZM54 28H60V96H54Z" fill="#a31236"/><path d="M22 34H60V42H22ZM22 50H60V58H22ZM22 66H60V74H22Z" fill="#d81e4a"/><path d="M22 90H60L68 104H26Z" fill="#ff5c7a"/><path d="M26 104H68V110H26Z" fill="#a31236"/><path d="M27 110H33V150H27ZM62 110H68V146H62Z" fill="#d81e4a"/>`],
+ ['s','Styles',`<rect width="80" height="180" fill="#e9e9e4"/><path d="M40 0H80V180H40Z" fill="#16191a"/><path d="M40 28A50 50 0 0 0 40 128Z" fill="#16191a"/><path d="M40 28A50 50 0 0 1 40 128Z" fill="#e9e9e4"/><path d="M40 44A34 34 0 0 0 40 112Z" fill="#e9e9e4"/><path d="M40 44A34 34 0 0 1 40 112Z" fill="#16191a"/><path d="M40 60A18 18 0 0 0 40 96Z" fill="#16191a"/><path d="M40 60A18 18 0 0 1 40 96Z" fill="#e9e9e4"/><path d="M0 140H40V148H0ZM0 156H40V164H0Z" fill="#16191a"/><path d="M40 140H80V148H40ZM40 156H80V164H40Z" fill="#e9e9e4"/>`],
+ ['l','Lumière',`<rect width="80" height="180" fill="#2a1d4e"/><path d="M40 70L-10 150V180H10ZM40 70L22 180H46ZM40 70L62 180H90V168ZM40 70L-10 88V112ZM40 70L90 84V116ZM40 70L-10 34V52ZM40 70L90 26V48ZM40 70L8-4H26ZM40 70L52-4H70Z" fill="#ff9d4d" opacity=".75"/><circle cx="40" cy="70" r="25" fill="#ffc766"/><circle cx="40" cy="70" r="16" fill="#fff4d6"/><path d="M0 146Q20 134 40 146T80 142V180H0Z" fill="#140c2b"/>`],
+ ['n','Nature',`<rect width="80" height="180" fill="#0d5b46"/><path d="M8 168Q-6 70 66 12Q92 96 8 168Z" fill="#46b44f"/><path d="M8 168Q24 84 66 12Q92 96 8 168Z" fill="#2b8a45"/><path d="M8 168Q28 88 66 12M20 126L12 96M30 102L24 68M42 74L38 46M20 126L48 118M30 102L64 88M42 74L74 56" stroke="#c8e78a" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M48 92Q62 112 48 120Q34 112 48 92Z" fill="#bff2f0"/><path d="M44 110Q48 115 52 111" stroke="#fff" stroke-width="2.500" fill="none" stroke-linecap="round"/>`],
+ ['m','Martinique',`<rect width="80" height="180" fill="#ffb27d"/><path d="M-6 104Q18 82 34 48Q40 42 48 50Q62 82 88 98V120H-6Z" fill="#2f7a5c"/><path d="M40 45Q44 45 48 50Q62 82 88 98V120H52Q54 80 40 45Z" fill="#1b5b45"/><path d="M14 54Q26 42 38 50Q52 42 62 54Q50 60 38 57Q26 62 14 54Z" fill="#fff4e6"/><path d="M0 110H80V180H0Z" fill="#0b8c97"/><path d="M0 126Q20 120 40 126T80 126M0 160Q20 154 40 160T80 160" stroke="#7fd6d2" stroke-width="2.500" fill="none"/><path d="M44 92V140" stroke="#3b1a26" stroke-width="3"/><path d="M42 92L14 100V132L42 134Z" fill="#ffd34d"/><path d="M42 106L14 111V121L42 121Z" fill="#d81e4a"/><path d="M8 138H70Q64 150 52 150H22Q12 148 8 138Z" fill="#fff"/><path d="M10 142H68L66 146H13Z" fill="#d81e4a"/>`]];
+const DVIEWS=[['','Tous'],['afaire','À faire'],['encours','En cours'],['fini','Réussis']];
 const VIEWS=[['','Toutes'],['vu','Déjà vues'],['avoir','À voir'],['photo','Prises en photo'],['reste','Vues, sans photo'],['danger','À ne pas toucher']];
 const FLAGS={P:'Protégée',M:'Menacée en Martinique',E:'N’existe qu’en Martinique',I:'Introduite par l’homme'};
 const pic=id=>`especes/${id}.webp`;
@@ -296,16 +332,25 @@ const walls=()=>{const m=new Map(art.map(x=>[x.id,x])),mix=(b,o)=>{const x={...b
 // obs : une ligne par espèce cochée ou annotée ; own marque les espèces ajoutées par Sakina.
 const cleanObs=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.id&&(!x.own||x.n)).map(x=>({id:String(x.id),v:x.v?1:0,d:/^\d{4}-\d\d-\d\d$/.test(x.d)?x.d:'',ph:x.ph?1:0,m:String(x.m||''),pics:cleanPics(x.pics),t:Number(x.t)||0,...(x.own?{own:1,n:String(x.n),g:GROUPS.some(g=>g[0]===x.g)?x.g:'o'}:{})}));
 const wild=()=>{const m=new Map(obs.map(x=>[x.id,x]));return [...ESPECES.map(e=>({...e,o:m.get(e.id)})),...obs.filter(x=>x.own).map(x=>({id:x.id,g:x.g,n:x.n,own:1,o:x}))]};
-let items=[],tips=[],obs=[],art=[],group='',zone='',tab='sac',genre='',cur=null,undo=null,timer,ok=true;
-const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){items=clean(d.items);tab=['envie','guide','cours','nature','rue'].includes(d.tab)?d.tab:'sac'}const g=JSON.parse(localStorage.getItem(GKEY)||'null');if(g)tips=cleanTips(g.tips);const n=JSON.parse(localStorage.getItem(NKEY)||'null');if(n)obs=cleanObs(n.obs);const w=JSON.parse(localStorage.getItem(RKEY)||'null');if(w)art=cleanArt(w.art)}catch{ok=false}};
-const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:1,tab,items}));localStorage.setItem(GKEY,JSON.stringify({v:1,tips}));localStorage.setItem(NKEY,JSON.stringify({v:1,obs}));localStorage.setItem(RKEY,JSON.stringify({v:1,art}));ok=true}catch{ok=false}};
+// jeux : un défi commencé (d), réussi (v, f) ou ajouté par Sakina (own).
+const isDay=d=>/^\d{4}-\d\d-\d\d$/.test(d)?d:'';
+const cleanJeux=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.id&&(!x.own||x.n)).map(x=>({id:String(x.id),v:x.v?1:0,d:isDay(x.d),f:isDay(x.f),m:String(x.m||''),pics:cleanPics(x.pics),t:Number(x.t)||0,...(x.own?{own:1,n:String(x.n),g:KINDS.some(k=>k[0]===x.g)?x.g:'t',c:String(x.c||''),l:String(x.l||'')}:{})}));
+const games=()=>{const m=new Map(jeux.map(x=>[x.id,x]));return [...DEFIS.map(x=>({...x,o:m.get(x.id)})),...jeux.filter(x=>x.own).map(x=>({id:x.id,g:x.g,n:x.n,d:x.c,i:x.l.split('\n').map(l=>l.trim()).filter(Boolean),own:1,o:x}))]};
+const step=x=>x.o?.v?'fini':x.o?.d?'encours':'afaire';
+const utc=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+const dayNo=d=>Math.round((utc(today())-utc(d))/864e5)+1;
+const when=d=>{const n=dayNo(d);return n<1?'Commence le '+day(d):n>7?'Semaine terminée':n===7?'Dernier jour':`Jour ${n} sur 7`};
+const week=d=>Array.from({length:7},(_,i)=>`<i${i<dayNo(d)?' class="on"':''}></i>`).join('');
+let items=[],tips=[],obs=[],art=[],jeux=[],kind='',group='',zone='',tab='sac',genre='',cur=null,undo=null,timer,ok=true;
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){items=clean(d.items);tab=['envie','guide','cours','nature','rue','defi'].includes(d.tab)?d.tab:'sac'}const g=JSON.parse(localStorage.getItem(GKEY)||'null');if(g)tips=cleanTips(g.tips);const n=JSON.parse(localStorage.getItem(NKEY)||'null');if(n)obs=cleanObs(n.obs);const w=JSON.parse(localStorage.getItem(RKEY)||'null');if(w)art=cleanArt(w.art);const j=JSON.parse(localStorage.getItem(DKEY)||'null');if(j)jeux=cleanJeux(j.jeux)}catch{ok=false}};
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:1,tab,items}));localStorage.setItem(GKEY,JSON.stringify({v:1,tips}));localStorage.setItem(NKEY,JSON.stringify({v:1,obs}));localStorage.setItem(RKEY,JSON.stringify({v:1,art}));localStorage.setItem(DKEY,JSON.stringify({v:1,jeux}));ok=true}catch{ok=false}};
 const toast=(t,back)=>{clearTimeout(timer);undo=back||null;$('toast').firstChild.textContent=t;$('toast').lastChild.hidden=!back;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,7000)};
-const commit=(next,msg,nextTips=tips,nextObs=obs,nextArt=art)=>{const old=items,oldTips=tips,oldObs=obs,oldArt=art;items=next;tips=nextTips;obs=nextObs;art=nextArt;store();draw();if(!ok)toast('Impossible d’enregistrer sur cet appareil. Copie tes listes avant de fermer.');else if(msg)toast(msg,()=>{items=old;tips=oldTips;obs=oldObs;art=oldArt;store();draw()})};
+const commit=(next,msg,nextTips=tips,nextObs=obs,nextArt=art,nextJeux=jeux)=>{const old=items,oldTips=tips,oldObs=obs,oldArt=art,oldJeux=jeux;items=next;tips=nextTips;obs=nextObs;art=nextArt;jeux=nextJeux;store();draw();if(!ok)toast('Impossible d’enregistrer sur cet appareil. Copie tes listes avant de fermer.');else if(msg)toast(msg,()=>{items=old;tips=oldTips;obs=oldObs;art=oldArt;jeux=oldJeux;store();draw()})};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 const opts=a=>a.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
 let menu='';
-const menus=()=>{if(menu===tab)return;menu=tab;if(tab==='nature'){$('fcat').innerHTML=opts(VIEWS);$('fcat').setAttribute('aria-label','Afficher');return}if(tab==='rue'){$('fcat').innerHTML=opts(RVIEWS);$('fcat').setAttribute('aria-label','Afficher');return}
+const menus=()=>{if(menu===tab)return;menu=tab;if(tab==='nature'){$('fcat').innerHTML=opts(VIEWS);$('fcat').setAttribute('aria-label','Afficher');return}if(tab==='defi'){$('fcat').innerHTML=opts(DVIEWS);$('fcat').setAttribute('aria-label','Afficher');return}if(tab==='rue'){$('fcat').innerHTML=opts(RVIEWS);$('fcat').setAttribute('aria-label','Afficher');return}
   $('fcat').innerHTML=tab==='cours'?'<option value="">Toutes</option>'+opts(STEPS):'<option value="">Tous les types</option>'+(tab==='sac'?'<option value="@pret">Prêtés</option>':'')+opts(CATS);
   $('fcat').setAttribute('aria-label',tab==='cours'?'Avancement':'Type de matériel');
   $('f-c').innerHTML=opts(kinds(tab));$('f-cl').textContent=tab==='cours'?'Avancement':'Type'};
@@ -314,11 +359,11 @@ const picked=()=>[...$('f-g').querySelectorAll(':checked')].map(c=>c.value);
 const addUse=()=>{let k=usage($('f-new').value);k=picked().find(x=>norm(x)===norm(k))||k;$('f-new').value='';if(k)chips([...new Set([...picked(),k])])};
 $('gadd').onclick=addUse;$('f-new').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addUse()}};
 let strip='';
-const tiles=()=>{if(tab==='rue'){if(strip!=='rue'){strip='rue';$('genres').innerHTML=ZONES.map(g=>`<button data-g="${g[0]}" aria-pressed="false"><svg viewBox="0 0 80 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g[2]}</svg><span>${g[1]}<small></small></span></button>`).join('')}return}if(tab==='nature'){if(strip!=='nature'){strip='nature';$('genres').innerHTML=GROUPS.map(g=>`<button data-g="${g[0]}" aria-pressed="false"><img src="${pic(g[2])}" alt=""><span>${g[1]}<small></small></span></button>`).join('')}return}const o=own(),k=JSON.stringify(o);if(k===strip)return;strip=k;$('genres').innerHTML=[...GENRES,...o.map((n,i)=>[n,n,OWN[i%OWN.length]])].map(g=>`<button data-g="${esc(g[0])}" aria-pressed="false"><svg viewBox="0 0 80 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g[2]}</svg><span>${esc(g[1])}<small></small></span></button>`).join('')};
+const tiles=()=>{if(tab==='rue'||tab==='defi'){if(strip!==tab){strip=tab;$('genres').innerHTML=(tab==='rue'?ZONES:KINDS).map(g=>`<button data-g="${g[0]}" aria-pressed="false"><svg viewBox="0 0 80 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g[2]}</svg><span>${g[1]}<small></small></span></button>`).join('')}return}if(tab==='nature'){if(strip!=='nature'){strip='nature';$('genres').innerHTML=GROUPS.map(g=>`<button data-g="${g[0]}" aria-pressed="false"><img src="${pic(g[2])}" alt=""><span>${g[1]}<small></small></span></button>`).join('')}return}const o=own(),k=JSON.stringify(o);if(k===strip)return;strip=k;$('genres').innerHTML=[...GENRES,...o.map((n,i)=>[n,n,OWN[i%OWN.length]])].map(g=>`<button data-g="${esc(g[0])}" aria-pressed="false"><svg viewBox="0 0 80 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g[2]}</svg><span>${esc(g[1])}<small></small></span></button>`).join('')};
 
-const head=()=>{$('title').textContent={sac:'Mon matériel',envie:'Envies',guide:'Guides',cours:'Formations',nature:'Faune et flore',rue:'Street art'}[tab];
+const head=()=>{$('title').textContent={sac:'Mon matériel',envie:'Envies',guide:'Guides',cours:'Formations',nature:'Faune et flore',rue:'Street art',defi:'Défis'}[tab];
   const bag=tab==='sac'||tab==='envie';$('seg').hidden=!bag;$('nav-sac').setAttribute('aria-current',bag?'page':'false');
-  for(const t of['sac','envie','guide','cours','nature','rue'])$('tab-'+t).setAttribute('aria-current',t===tab?'page':'false')};
+  for(const t of['sac','envie','guide','cours','nature','rue','defi'])$('tab-'+t).setAttribute('aria-current',t===tab?'page':'false')};
 const n1=(n,s)=>`${n} ${s}${n>1?'s':''}`;
 let pics='';
 function drawNature(){
@@ -347,12 +392,25 @@ function drawArt(){
   $('list').innerHTML=([...ZONES,ELSE].map(g=>{const r=seen.filter(x=>x.z===g[0]);return r.length?`<h2>${g[1]}</h2><ul class="sp">${r.map(x=>{const n=x.n||'Sans titre connu',i=thumb(x.o);return `<li class="row"><button class="item" data-art="${esc(x.id)}">${i?`<img src="${i}" alt="" width="92" height="69">`:`<svg viewBox="0 25 80 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g[2]}</svg>`}<span><b>${esc(n)}</b><small>${esc(x.a||'Artiste inconnu')}${x.y?', '+esc(x.y):''}</small>${place(x)?`<small>${esc(place(x))}</small>`:''}${x.et==='d'?'<small class="warn">Disparue</small>':x.et==='i'||x.et==='abime'?'<small class="warn">Abîmée ou incertaine</small>':''}${x.o?.v?`<small>${x.o.d?'Vue le '+esc(day(x.o.d)):'Vue'}</small>`:''}</span></button><button class="see" data-seen="${esc(x.id)}" aria-pressed="${!!x.o?.v}" aria-label="Vue : ${esc(n)}${x.a?', '+esc(x.a):''}"><i></i></button></li>`}).join('')}</ul>`:''}).join('')||'<div class="empty"><h2>Rien ici</h2><p>Aucune œuvre ne correspond. Touche + pour ajouter ta découverte.</p></div>')+
   `<details class="src"><summary>D’où vient cette liste ?</summary><p>${OEUVRES.length} œuvres relevées le 25 décembre 2026 sur des sites publics, surtout ArtMada, MilMurs et Street Art Cities. Les liens sont en bas de chaque fiche.</p><p>Les murs changent vite : une œuvre peut avoir été repeinte. Les photos trouvées en ligne sont protégées, c’est donc à toi de mettre les tiennes.</p></details>`;
 }
+const paint=x=>x.k?x.k.split(',').map((c,i,a)=>`<rect x="${80/a.length*i}" width="${80/a.length+.5}" height="180" fill="${c}"/>`).join(''):KINDS.find(k=>k[0]===x.g)[2];
+function drawDefis(){
+  const all=games(),q=norm($('q').value.trim()),v=$('fcat').value;
+  $('genres').classList.toggle('on',!!kind);
+  for(const b of $('genres').children){const g=all.filter(x=>x.g===b.dataset.g);b.setAttribute('aria-pressed',b.dataset.g===kind);b.querySelector('small').textContent=`${g.filter(x=>x.o?.v).length} sur ${g.length}`}
+  const seen=all.filter(x=>(!kind||x.g===kind)&&(!v||step(x)===v)&&(!q||norm([x.n,x.d,...x.i,x.o?.m].join(' ')).includes(q)));
+  const won=seen.filter(x=>x.o?.v).length,live=seen.filter(x=>step(x)==='encours').sort((a,b)=>b.o.d.localeCompare(a.o.d));
+  document.querySelector('.tools').hidden=$('sum').hidden=false;
+  $('sum').innerHTML=`<span>${n1(won,'réussi')} sur ${n1(seen.length,'défi')}</span>${kind||v||q?'<button id="reset">Tout voir</button>':''}`;
+  const li=x=>{const o=x.o,i=thumb(o),e=step(x);return `<li class="row"><button class="item" data-defi="${esc(x.id)}">${i?`<img src="${i}" alt="" width="92" height="69">`:`<svg viewBox="0 25 80 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${paint(x)}</svg>`}<span><b>${esc(x.n)}</b>${e==='encours'?`<small class="warn">${when(o.d)}</small><i class="week" aria-hidden="true">${week(o.d)}</i>`:e==='fini'?`<small>Réussi${o.f?' le '+esc(day(o.f)):''}</small>`:x.d?`<small>${esc(x.d)}</small>`:''}</span></button><button class="see" data-won="${esc(x.id)}" aria-pressed="${e==='fini'}" aria-label="Réussi : ${esc(x.n)}"><i></i></button></li>`};
+  const block=(t,r)=>r.length?`<h2>${t}</h2><ul class="sp">${r.map(li).join('')}</ul>`:'';
+  $('list').innerHTML=(all.some(x=>step(x)==='afaire'&&(!kind||x.g===kind))?'<button class="big draw" data-draw>Tirer un défi au hasard</button>':'')+(block('En cours',live)+KINDS.map(k=>block(k[1],seen.filter(x=>x.g===k[0]&&step(x)!=='encours'))).join('')||'<div class="empty"><h2>Rien ici</h2><p>Aucun défi ne correspond. Touche + pour inventer le tien.</p></div>');
+}
 function draw(){
   head();
   menus();
   tiles();if(genre&&!GENRES.some(g=>g[0]===genre)&&!own().includes(genre))genre='';
   const isG=tab==='guide',all=isG?guide().map(x=>({...x,g:[x.g]})):items.filter(x=>x.l===tab),q=norm($('q').value.trim()),fc=$('fcat').value;
-  $('fcat').hidden=isG;if(tab==='nature')return drawNature();if(tab==='rue')return drawArt();
+  $('fcat').hidden=isG;if(tab==='nature')return drawNature();if(tab==='rue')return drawArt();if(tab==='defi')return drawDefis();
   $('genres').classList.toggle('on',!!genre);
   for(const b of $('genres').children){b.setAttribute('aria-pressed',b.dataset.g===genre);b.querySelector('small').textContent=all.filter(x=>x.g.includes(b.dataset.g)).length||''}
   const seen=all.filter(x=>(!genre||x.g.includes(genre))&&(!fc||(fc==='@pret'?x.lent:x.c===fc))&&(!q||norm(isG?[x.s,x.r,x.i,gname(x.g[0])].join(' '):x.n+' '+x.m+' '+(x.lent?.w||'')).includes(q)));
@@ -389,7 +447,7 @@ $('form').onsubmit=e=>{e.preventDefault();addUse();const v=read();
   commit(next,cur?'Modifié':{sac:'Ajouté à ton matériel',envie:'Ajouté à tes envies',cours:'Formation ajoutée'}[tab])};
 $('del').onclick=()=>{const id=cur;$('edit').close();commit(items.filter(i=>i.id!==id),'Supprimé')};
 $('cancel').onclick=()=>$('edit').close();
-$('add').onclick=()=>tab==='rue'?openArt():tab==='nature'?openSp():tab==='guide'?openTip():open();
+$('add').onclick=()=>tab==='defi'?openDefi():tab==='rue'?openArt():tab==='nature'?openSp():tab==='guide'?openTip():open();
 // Les photos de Sakina sont dans IndexedDB : le stockage des listes est trop petit pour elles.
 const thumbs=new Map();const thumb=o=>o?.pics.map(k=>thumbs.get(k)).find(Boolean)||'';
 let base;
@@ -401,17 +459,17 @@ const shrink=(img,max,q)=>new Promise((ok,no)=>{const z=Math.min(1,max/Math.max(
 const takePic=async file=>{const u=URL.createObjectURL(file),img=new Image;try{img.src=u;await img.decode();const k=uid();await putPic(k,await shrink(img,1600,.82),await shrink(img,360,.75));return k}finally{URL.revokeObjectURL(u)}};
 // Au démarrage : charge les vignettes et efface les photos que plus aucune fiche n'utilise.
 async function loadPics(){
-  try{const used=new Set([...obs,...art].flatMap(x=>x.pics));if(!used.size&&!(await indexedDB.databases?.())?.some(d=>d.name==='sac-photo-photos'))return;
+  try{const used=new Set([...obs,...art,...jeux].flatMap(x=>x.pics));if(!used.size&&!(await indexedDB.databases?.())?.some(d=>d.name==='sac-photo-photos'))return;
     let keys;await io('readonly',(f,t)=>{const a=t.getAllKeys(),b=t.getAll();b.onsuccess=()=>{keys=a.result;a.result.forEach((k,i)=>thumbs.set(k,URL.createObjectURL(jpg(b.result[i]))))}});
     if(ok&&used.size){const lost=keys.filter(k=>!used.has(k));if(lost.length)await io('readwrite',(f,t)=>{for(const k of lost){f.delete(k);t.delete(k);thumbs.delete(k)}})}
     if(!document.querySelector('dialog[open]'))draw()}catch{}}
 let shots=[],box='',busyPics=0;
 const drawShots=()=>{$(box+'-pics').innerHTML=shots.map((k,i)=>`<button type="button" data-shot="${k}" aria-label="Voir ma photo ${i+1}">${thumbs.get(k)?`<img src="${thumbs.get(k)}" alt="">`:'Photo absente'}</button>`).join('')+`<button type="button" data-shoot>${busyPics?'Ajout…':'Ajouter une photo'}</button>`};
-for(const b of['n','r'])$(b+'-pics').onclick=e=>{const k=e.target.closest('button');if(!k)return;if(k.dataset.shot)viewPic(k.dataset.shot);else if(!busyPics){$('shoot').value='';$('shoot').click()}};
+for(const b of['n','r','d'])$(b+'-pics').onclick=e=>{const k=e.target.closest('button');if(!k)return;if(k.dataset.shot)viewPic(k.dataset.shot);else if(!busyPics){$('shoot').value='';$('shoot').click()}};
 $('shoot').onchange=async()=>{const files=[...$('shoot').files],at=box,mine=shots;let bad=0;if(!files.length)return;busyPics=1;drawShots();
   for(const f of files){try{mine.push(await takePic(f))}catch{bad++}if(shots===mine)drawShots()}
-  busyPics=0;if(shots!==mine)return drawShots();if(mine.length){$(at+'-v').checked=true;$(at+'-v').onchange();if(at==='n')$('n-ph').checked=true}drawShots();
-  const er=$(at==='n'?'nerr':'rerr');er.hidden=!bad;if(bad)er.textContent=bad>1?`${bad} photos n’ont pas pu être ajoutées.`:'Une photo n’a pas pu être ajoutée.'};
+  busyPics=0;if(shots!==mine)return drawShots();if(mine.length&&at!=='d'){$(at+'-v').checked=true;$(at+'-v').onchange();if(at==='n')$('n-ph').checked=true}drawShots();
+  const er=$(at+'err');er.hidden=!bad;if(bad)er.textContent=bad>1?`${bad} photos n’ont pas pu être ajoutées.`:'Une photo n’a pas pu être ajoutée.'};
 let vcur='';
 async function viewPic(k){vcur=k;$('v-img').src=thumbs.get(k)||'';$('view').showModal();try{const b=await io('readonly',f=>f.get(k));if(b&&vcur===k)$('v-img').src=URL.createObjectURL(jpg(b))}catch{}}
 $('v-close').onclick=()=>$('view').close();$('view').onclose=()=>{if($('v-img').src!==thumbs.get(vcur))URL.revokeObjectURL($('v-img').src);vcur=''};
@@ -450,6 +508,30 @@ $('rdel').onclick=()=>{const id=rcur.id;$('rue').close();commit(items,'Œuvre su
 const putIn=(a,n)=>a.some(o=>o.id===n.id)?a.map(o=>o.id===n.id?n:o):[...a,n];
 const seen1=id=>{const o=art.find(i=>i.id===id)||{id,d:'',m:'',pics:[],e:{}},v=o.v?0:1;
   commit(items,v?'Vue aujourd’hui. Touche la fiche pour changer la date.':'Décochée',tips,obs,putIn(art,{...o,v,d:v?today():'',t:Date.now()}));document.querySelector(`[data-seen="${CSS.escape(id)}"]`)?.focus({preventScroll:true})};
+let dcur=null,tirage=false;
+$('d-g').innerHTML=opts(KINDS);
+const showWeek=()=>{const d=$('d-t').value;$('d-week').hidden=!d;$('d-week').innerHTML=d?week(d):'';$('d-when').textContent=d?when(d):$('d-v').checked?'Réussi':''};
+function openDefi(id,rand){const x=games().find(i=>i.id===id);dcur=x||null;tirage=!!rand;const o=x?.o||{},live=!!x&&step(x)!=='afaire',mine=!x||!!x.own;
+  $('d-pic').style.display=x?'':'none';$('d-pic').setAttribute('viewBox',x?.k?'0 0 80 24':'0 48 80 26');$('d-pic').setAttribute('preserveAspectRatio',x?.k?'none':'xMidYMid slice');$('d-pic').innerHTML=x?paint(x):'';
+  $('dtitle').textContent=x?x.n:'Inventer un défi';$('d-names').textContent=x?KINDS.find(k=>k[0]===x.g)[1]+', une semaine':'';
+  $('d-d').textContent=x?.d||'';$('d-d').hidden=!x?.d;$('d-i').innerHTML=(x?.i||[]).map(l=>`<li>${esc(l)}</li>`).join('');$('d-i').hidden=!x?.i.length;
+  $('d-own').hidden=!mine;$('d-n').value=x?.n||'';$('d-g').value=x?.g||kind||'t';$('d-c').value=x?.d||'';$('d-l').value=(x?.i||[]).join('\n');
+  $('d-live').hidden=!live;$('d-t').value=o.d||'';$('d-v').checked=!!o.v;$('d-m').value=o.m||'';box='d';shots=[...o.pics||[]];drawShots();showWeek();
+  $('derr').hidden=true;$('d-save').textContent=x&&!live?'Commencer':'Enregistrer';$('d-other').hidden=!tirage;$('dstop').hidden=!live;$('ddel').hidden=!x?.own;
+  if(!$('defi').open)$('defi').showModal();$('defi').scrollTop=0;if(!x)$('d-n').focus()}
+const tirer=()=>{const all=games().filter(x=>step(x)==='afaire'&&(!kind||x.g===kind)),r=all.length>1?all.filter(x=>x.id!==dcur?.id):all;if(r.length)openDefi(r[Math.floor(Math.random()*r.length)].id,true)};
+$('d-t').onchange=$('d-v').onchange=showWeek;
+$('dform').onsubmit=e=>{e.preventDefault();if(busyPics)return;const x=dcur,o=x?.o||{},n=$('d-n').value.trim(),live=!!x&&step(x)!=='afaire';
+  if((!x||x.own)&&!n){$('derr').textContent='Donne-lui un nom.';$('derr').hidden=false;$('d-n').focus();return}
+  const v=live&&$('d-v').checked?1:0,d=!x?'':live?$('d-t').value||(v?'':o.d||today()):today();
+  const g={id:x?.id||uid(),v,d,f:v?o.f||today():'',m:$('d-m').value.trim(),pics:shots,t:Date.now(),...(!x||x.own?{own:1,n,g:$('d-g').value,c:$('d-c').value.trim(),l:$('d-l').value.trim()}:{})};
+  $('defi').close();if(!x){$('q').value='';$('fcat').value='';if(kind!==g.g)kind=''}else if(!live){$('q').value='';$('fcat').value='';scrollTo(0,0)}
+  commit(items,!x?'Défi ajouté':!live?'C’est parti pour sept jours':v&&!o.v?'Bravo, défi réussi !':'Défi enregistré',tips,obs,art,putIn(jeux,g))};
+$('dclose').onclick=()=>$('defi').close();$('d-other').onclick=tirer;
+$('dstop').onclick=()=>{const x=dcur;$('defi').close();commit(items,'Remis dans les défis à faire',tips,obs,art,putIn(jeux,{...x.o,v:0,d:'',f:'',t:Date.now()}))};
+$('ddel').onclick=()=>{const id=dcur.id;$('defi').close();commit(items,'Défi supprimé',tips,obs,art,jeux.filter(o=>o.id!==id))};
+const won=id=>{const o=jeux.find(i=>i.id===id)||{id,d:'',m:'',pics:[]},v=o.v?0:1;
+  commit(items,v?'Bravo, défi réussi !':'Décoché',tips,obs,art,putIn(jeux,{...o,v,f:v?today():'',t:Date.now()}));document.querySelector(`[data-won="${CSS.escape(id)}"]`)?.focus({preventScroll:true})};
 let ncur=null;
 $('n-g').innerHTML=opts(GROUPS);
 function openSp(id){const x=wild().find(i=>i.id===id);ncur=x||null;const o=x?.o||{},mine=!x||x.own;
@@ -494,16 +576,16 @@ $('tclose').onclick=()=>$('tip').close();
 $('torig').onclick=()=>{$('tip').close();commit(items,'Astuce d’origine remise',tips.filter(x=>x.id!==tcur))};
 $('tdel').onclick=()=>{$('tip').close();const r=tips.filter(x=>x.id!==tcur);commit(items,'Astuce supprimée',isBase(tcur)?[...r,{id:tcur,del:1,t:Date.now()}]:r)};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.seen)seen1(b.dataset.seen);else if(b.dataset.art)openArt(b.dataset.art);else if(b.dataset.see)see(b.dataset.see);else if(b.dataset.sp)openSp(b.dataset.sp);else if(b.dataset.tip)openTip(b.dataset.tip);else if('new'in b.dataset)open();else if(b.dataset.edit)open(b.dataset.edit);
+  if('draw'in b.dataset){dcur=null;tirer()}else if(b.dataset.won)won(b.dataset.won);else if(b.dataset.defi)openDefi(b.dataset.defi);else if(b.dataset.seen)seen1(b.dataset.seen);else if(b.dataset.art)openArt(b.dataset.art);else if(b.dataset.see)see(b.dataset.see);else if(b.dataset.sp)openSp(b.dataset.sp);else if(b.dataset.tip)openTip(b.dataset.tip);else if('new'in b.dataset)open();else if(b.dataset.edit)open(b.dataset.edit);
   else if(b.dataset.step)commit(items.map(i=>i.id===b.dataset.step?{...i,c:i.c==='afaire'?'encours':'fini',t:Date.now()}:i),items.find(i=>i.id===b.dataset.step).c==='afaire'?'Formation commencée':'Formation terminée');
   else if(b.dataset.lend)lend(b.dataset.lend);
   else if(b.dataset.back)commit(items.map(i=>{if(i.id!==b.dataset.back)return i;const {lent,...n}=i;return {...n,t:Date.now()}}),'Rendu');
   else if(b.dataset.buy)commit(items.map(i=>i.id===b.dataset.buy?{...i,l:'sac',t:Date.now()}:i),'Passé dans Mon matériel')};
-$('genres').onclick=e=>{const b=e.target.closest('button');if(b){if(tab==='rue')zone=zone===b.dataset.g?'':b.dataset.g;else if(tab==='nature')group=group===b.dataset.g?'':b.dataset.g;else genre=genre===b.dataset.g?'':b.dataset.g;draw()}};
-$('sum').onclick=e=>{if(e.target.id==='reset'){if(tab==='rue')zone='';else if(tab==='nature')group='';else genre='';$('q').value='';$('fcat').value='';draw()}};
+$('genres').onclick=e=>{const b=e.target.closest('button');if(b){if(tab==='defi')kind=kind===b.dataset.g?'':b.dataset.g;else if(tab==='rue')zone=zone===b.dataset.g?'':b.dataset.g;else if(tab==='nature')group=group===b.dataset.g?'':b.dataset.g;else genre=genre===b.dataset.g?'':b.dataset.g;draw()}};
+$('sum').onclick=e=>{if(e.target.id==='reset'){if(tab==='defi')kind='';else if(tab==='rue')zone='';else if(tab==='nature')group='';else genre='';$('q').value='';$('fcat').value='';draw()}};
 $('q').oninput=$('fcat').onchange=draw;
 let bag='sac';
-for(const t of['sac','envie','guide','cours','nature','rue'])$('tab-'+t).onclick=()=>{tab=t;if(t==='sac'||t==='envie')bag=t;$('fcat').value='';$('q').value='';store();draw();scrollTo(0,0)};
+for(const t of['sac','envie','guide','cours','nature','rue','defi'])$('tab-'+t).onclick=()=>{tab=t;if(t==='sac'||t==='envie')bag=t;$('fcat').value='';$('q').value='';store();draw();scrollTo(0,0)};
 $('nav-sac').onclick=()=>$('tab-'+bag).click();
 $('toast').lastChild.onclick=()=>{$('toast').hidden=true;undo?.()};
 
@@ -515,14 +597,14 @@ $('lform').onsubmit=e=>{e.preventDefault();const v=readLend();if(!v.w){$('lerr')
   $('lend').close();commit(items.map(i=>i.id===lending?{...i,lent:v,t:Date.now()}:i),'Prêt noté')};
 $('lclose').onclick=()=>$('lend').close();
 
-const dump=()=>JSON.stringify({app:'sac-photo',v:1,items:items.filter(i=>i.l!=='cours'),cours:items.filter(i=>i.l==='cours'),tips,nature:obs,rue:art});
+const dump=()=>JSON.stringify({app:'sac-photo',v:1,items:items.filter(i=>i.l!=='cours'),cours:items.filter(i=>i.l==='cours'),tips,nature:obs,rue:art,defis:jeux});
 const berr=t=>{$('berr').textContent=t;$('berr').hidden=!t};
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result.slice(r.result.indexOf(',')+1));r.onerror=no;r.readAsDataURL(jpg(b))});
 const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt()).buffer;
 // Le fichier est préparé dès l'ouverture : l'iPhone n'autorise le partage que juste après un toucher.
 let copyFile=null,fromFile='';
 const prepare=async()=>{copyFile=null;const b=$('share');b.disabled=true;b.textContent='Préparation…';let lost=0;
-  const parts=[dump().slice(0,-1)],keys=[...new Set([...obs,...art].flatMap(x=>x.pics))];let n=0;
+  const parts=[dump().slice(0,-1)],keys=[...new Set([...obs,...art,...jeux].flatMap(x=>x.pics))];let n=0;
   for(const k of keys){try{let s,f;await io('readonly',(x,y)=>{const p=x.get(k),q=y.get(k);q.onsuccess=()=>{f=p.result;s=q.result}});if(!f||!s)throw 0;parts.push(`${n++?',':',"photos":{'}"${k}":["${await b64(f)}","${await b64(s)}"]`)}catch{lost++}}
   parts.push(n?'}}':'}');copyFile=new File(parts,`mon-sac-photo-${today()}.json`,{type:'application/json'});b.disabled=false;
   b.textContent='Enregistrer un fichier'+(n?` avec ${n1(n,'photo')} (${Math.max(1,Math.round(copyFile.size/1e6))} Mo)`:'');if(lost)berr(n1(lost,'photo')+(lost>1?' sont introuvables.':' est introuvable.'))};
@@ -533,16 +615,17 @@ $('share').onclick=async()=>{if(!copyFile)return;let can=false;try{can=navigator
   if(!can){const a=document.createElement('a');a.href=URL.createObjectURL(copyFile);a.download=copyFile.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return}
   try{await navigator.share({files:[copyFile]})}catch(e){if(e.name!=='AbortError')berr('Le fichier n’a pas pu être enregistré. Réessaie, ou utilise « Copier sans les photos ».')}};
 $('file').onchange=async e=>{const f=e.target.files[0];fromFile=f?await f.text():'';if(f)$('paste').value=''};
-$('restore').onclick=async()=>{let a=[],b=[],c=[],w=[],ph={};try{const d=JSON.parse($('paste').value.trim()||fromFile);a=[...clean(d.items),...clean((Array.isArray(d.cours)?d.cours:[]).map(x=>({...x,l:'cours'})))];b=cleanTips(d.tips);c=cleanObs(d.nature);w=cleanArt(d.rue);ph=d.photos||{}}catch{}
-  const count=a.length+b.length+c.length+w.length;if(!count)return berr('Ce texte n’est pas une copie de tes listes.');
+$('restore').onclick=async()=>{let a=[],b=[],c=[],w=[],j=[],ph={};try{const d=JSON.parse($('paste').value.trim()||fromFile);a=[...clean(d.items),...clean((Array.isArray(d.cours)?d.cours:[]).map(x=>({...x,l:'cours'})))];b=cleanTips(d.tips);c=cleanObs(d.nature);w=cleanArt(d.rue);j=cleanJeux(d.defis);ph=d.photos||{}}catch{}
+  const count=a.length+b.length+c.length+w.length+j.length;if(!count)return berr('Ce texte n’est pas une copie de tes listes.');
   const m=new Map(items.map(i=>[i.id,i]));for(const x of a)if(!m.has(x.id)||m.get(x.id).t<x.t)m.set(x.id,x);
   const n=new Map(tips.map(i=>[i.id,i]));for(const x of b)if(!n.has(x.id)||n.get(x.id).t<x.t)n.set(x.id,x);
   const o=new Map(obs.map(i=>[i.id,i]));for(const x of c)if(!o.has(x.id)||o.get(x.id).t<x.t)o.set(x.id,x);
   const p=new Map(art.map(i=>[i.id,i]));for(const x of w)if(!p.has(x.id)||p.get(x.id).t<x.t)p.set(x.id,x);
+  const z=new Map(jeux.map(i=>[i.id,i]));for(const x of j)if(!z.has(x.id)||z.get(x.id).t<x.t)z.set(x.id,x);
   const need=Object.keys(ph).filter(k=>/^[\w-]+$/.test(k)&&!thumbs.has(k));let bad=0;$('restore').disabled=true;
   for(const k of need){try{await putPic(k,unb64(ph[k][0]),unb64(ph[k][1]))}catch{bad++}}
   $('restore').disabled=false;if(bad)return berr(`${n1(bad,'photo')} impossible${bad>1?'s':''} à restaurer, sans doute par manque de place. Rien d’autre n’a changé.`);
-  $('backup').close();commit([...m.values()],count>1?count+' éléments restaurés':'1 élément restauré',[...n.values()],[...o.values()],[...p.values()])};
+  $('backup').close();commit([...m.values()],count>1?count+' éléments restaurés':'1 élément restauré',[...n.values()],[...o.values()],[...p.values()],[...z.values()])};
 
 const start=d=>{load();if(d?.tab){tab=d.tab;genre=d.genre||''}draw();loadPics();if(d?.form)open(d.id,d.form);if(d?.lend)lend(d.lid,d.lend);if(d?.tip)openTip(d.tid,d.tip);if(!ok)toast('Le stockage est bloqué ici : tes listes ne seront pas gardées.')};
 const hot=window.claude?.hot;
