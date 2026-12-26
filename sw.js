@@ -1,5 +1,5 @@
 // Garde l'appli entière sur l'iPhone. Changer VERSION à chaque mise à jour.
-const VERSION = 'sac-photo-4';
+const VERSION = 'sac-photo-5';
 const FILES = ['./', 'index.html', 'astuces.js', 'gabarito.woff2', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', e => e.waitUntil(

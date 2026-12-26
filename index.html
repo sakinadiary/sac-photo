@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mon sac photo</title>
-<meta name="claude:search" content="Application de poche pour ranger son matériel de photo sur iPhone et sa liste d’envies avec liens et prix. On filtre par usage (digiscopie, Voie lactée, portrait, paysage, sous l’eau, animaux, macro) grâce à des vignettes illustrées, on crée ses propres usages, on note à qui on a prêté un objet et quand, et une envie achetée passe dans le matériel d’un geste. Un guide d’astuces de réglages modifiables complète chaque usage. Inventaire photo, gear list, wishlist.">
+<meta name="claude:search" content="Application de poche pour ranger son matériel de photo sur iPhone et sa liste d’envies avec liens et prix. On filtre par usage (digiscopie, Voie lactée, portrait, paysage, sous l’eau, animaux, macro) grâce à des vignettes illustrées, on crée ses propres usages, on note à qui on a prêté un objet et quand, et une envie achetée passe dans le matériel d’un geste. Une page de formations suit ce qu’on veut apprendre. Un guide d’astuces de réglages modifiables complète chaque usage. Inventaire photo, gear list, wishlist.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sac photo">
@@ -18,7 +18,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Gabarito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(110px + var(--b));-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Gabarito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(160px + var(--b));-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
@@ -61,15 +61,15 @@ details[open] summary::after{rotate:225deg;translate:0 3px}
 .tip small{display:block;color:var(--soft);font-size:15px;margin-bottom:10px}
 .empty{padding:34px 0;max-width:34em}.empty h2{font-size:26px;margin:0 0 8px}.empty p{margin:0 0 18px;color:var(--soft)}
 .big{background:var(--hotbg);color:#fff;border-radius:26px;min-height:52px;padding:0 24px;font-weight:700;font-size:18px}
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:8px var(--r) calc(8px + var(--b)) var(--l);display:flex;gap:8px;justify-content:center;z-index:2}
-nav button{flex:1;padding:0 6px;max-width:300px;border-radius:26px;min-height:52px;font-weight:600;color:var(--soft)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:8px var(--r) calc(8px + var(--b)) var(--l);display:flex;gap:2px;justify-content:center;z-index:2}
+nav button{flex:1 1 auto;padding:0 6px;font-size:16px;max-width:240px;border-radius:26px;min-height:52px;font-weight:600;color:var(--soft)}
 nav button[aria-current=page]{background:var(--sea);color:#fff}
-nav #add{flex:none;width:60px;background:var(--hotbg);color:#fff;font-size:32px;line-height:1;padding:0 0 4px}
+#add{position:fixed;right:var(--r);bottom:calc(82px + var(--b));width:60px;height:60px;border-radius:50%;background:var(--hotbg);color:#fff;font-size:34px;line-height:1;padding:0 0 4px;z-index:2;box-shadow:0 3px 12px #0005}
 dialog{border:0;padding:0;width:min(100%,560px);max-width:none;margin:auto auto 0;background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0;max-height:92dvh;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#00191ca8}
 dialog form,.pad{padding:20px var(--r) calc(20px + var(--b)) var(--l);display:grid;gap:14px}
 dialog h2{margin:0;font-size:26px}
-label,legend{font-weight:600;font-size:16px}label>input,label>select,label>textarea{margin-top:5px;font-weight:400}
+label,legend{font-weight:600;font-size:16px}label>span{display:block}.chips label>span{display:flex}label>input,label>select,label>textarea{margin-top:5px;font-weight:400}
 fieldset{border:0;margin:0;padding:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .chips label{position:relative;font-weight:500}
@@ -81,7 +81,7 @@ fieldset{border:0;margin:0;padding:0}
 .end{display:flex;gap:10px}.end button{flex:1;border-radius:26px;min-height:52px;font-weight:700;background:var(--field)}.end .big{background:var(--hotbg)}
 .del{color:var(--hot);font-weight:600}.err{color:var(--hot);margin:0;font-weight:600}
 .pad p{margin:0;color:var(--soft)}
-#toast{position:fixed;left:50%;translate:-50%;bottom:calc(84px + var(--b));width:max-content;max-width:calc(100% - 32px);background:#0a2b2e;color:#fff;border:1px solid #3d6b6b;border-radius:16px;padding:6px 8px 6px 18px;display:flex;align-items:center;gap:10px;z-index:3}
+#toast{position:fixed;left:50%;translate:-50%;bottom:calc(152px + var(--b));width:max-content;max-width:calc(100% - 32px);background:#0a2b2e;color:#fff;border:1px solid #3d6b6b;border-radius:16px;padding:6px 8px 6px 18px;display:flex;align-items:center;gap:10px;z-index:3}
 #toast button{color:#ff9db0;font-weight:700;padding:0 10px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -94,14 +94,15 @@ fieldset{border:0;margin:0;padding:0}
   <p id="sum"></p>
   <div id="list"></div>
 </main>
-<nav><button id="tab-sac">Matériel</button><button id="tab-envie">Envies</button><button id="tab-guide">Guides</button><button id="add" aria-label="Ajouter">+</button></nav>
+<nav><button id="tab-sac">Matériel</button><button id="tab-envie">Envies</button><button id="tab-guide">Guides</button><button id="tab-cours">Formations</button></nav>
+<button id="add" aria-label="Ajouter">+</button>
 <div id="toast" role="status" hidden><span></span><button>Annuler</button></div>
 
 <dialog id="edit" aria-labelledby="etitle"><form id="form" novalidate>
   <h2 id="etitle"></h2>
   <label>Nom<input id="f-n" autocomplete="off" enterkeyhint="done" placeholder="Ex. objectif macro à clipser"></label>
   <p class="err" id="err" role="alert" hidden></p>
-  <label>Type<select id="f-c"></select></label>
+  <label><span id="f-cl">Type</span><select id="f-c"></select></label>
   <fieldset><legend>Pour quels usages ?</legend><div class="chips" id="f-g"></div>
   <div class="new"><input id="f-new" aria-label="Autre usage" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="Autre usage, ex. sport"><button type="button" id="gadd">Ajouter</button></div></fieldset>
   <label>Lien<input id="f-u" type="url" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="Colle l’adresse du site"></label>
@@ -134,7 +135,7 @@ fieldset{border:0;margin:0;padding:0}
 
 <dialog id="backup" aria-labelledby="btitle"><div class="pad">
   <h2 id="btitle">Sauvegarde</h2>
-  <p>Tes listes et tes astuces restent sur cet appareil. Garde une copie de temps en temps, par exemple dans Notes ou Fichiers.</p>
+  <p>Tes listes, tes formations et tes astuces restent sur cet appareil. Garde une copie de temps en temps, par exemple dans Notes ou Fichiers.</p>
   <button class="big" id="copy">Copier mes listes</button>
   <div class="end" id="filebox"><button id="share">Enregistrer un fichier</button></div>
   <label>Restaurer une copie<textarea id="paste" rows="3" placeholder="Colle ici le texte copié"></textarea></label>
@@ -159,8 +160,10 @@ const GENRES=[
  ['macro','Macro',`<rect width="80" height="180" fill="#0d6b4e"/><path d="M-10 150Q30 120 90 158V190H-10Z" fill="#0a4f3d"/>${[0,72,144,216,288].map(a=>`<g transform="rotate(${a} 30 84)"><path d="M30 84Q0 58 14 30Q30 14 46 30Q60 58 30 84Z" fill="#ee3a63"/><path d="M30 84Q42 52 40 24Q60 40 48 66Z" fill="#c21f4e"/></g>`).join('')}<circle cx="30" cy="84" r="9" fill="#8f1038"/><path d="M30 84Q48 78 62 58" stroke="#ffd34d" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#ffe58a"><circle cx="62" cy="57" r="4"/><circle cx="56" cy="60" r="3"/><circle cx="66" cy="64" r="3"/><circle cx="54" cy="69" r="3"/></g><circle cx="16" cy="112" r="6" fill="#fff" opacity=".45"/><circle cx="14" cy="110" r="2" fill="#fff"/>`]
 ];
 const OWN=['#7b3f8c','#c2502f','#1f7a8c','#3f7d3a'].map(c=>`<rect width="80" height="180" fill="${c}"/><circle cx="40" cy="78" r="30" fill="#fff" opacity=".22"/><circle cx="40" cy="78" r="23" fill="#04211f"/><circle cx="40" cy="78" r="13" fill="#0b7f88"/><circle cx="33" cy="70" r="5" fill="#fff"/>`);
-const CATS=[['objectif','Objectifs et filtres'],['lumiere','Éclairage'],['micro','Micros'],['stab','Trépieds et supports'],['eau','Étanchéité'],['optique','Longues-vues et jumelles'],['appli','Applications'],['tel','iPhone et accessoires'],['autre','Autre']];
+const CATS=[['objectif','Objectifs et filtres'],['lumiere','Éclairage'],['micro','Micros'],['stab','Trépieds et supports'],['eau','Étanchéité'],['optique','Longues-vues et jumelles'],['livre','Livres'],['appli','Applications'],['tel','iPhone et accessoires'],['autre','Autre']];
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const STEPS=[['afaire','À suivre'],['encours','En cours'],['fini','Terminées']];
+const kinds=l=>l==='cours'?STEPS:CATS;
 const gname=k=>GENRES.find(g=>g[0]===k)?.[1]||k;
 // Un usage maison est rangé sous son nom ; il existe tant qu'un objet l'utilise.
 const own=()=>[...new Set([...items.flatMap(x=>x.g),...tips.map(x=>x.g).filter(Boolean)])].filter(k=>!GENRES.some(g=>g[0]===k)).sort((a,b)=>a.localeCompare(b,'fr'));
@@ -170,20 +173,24 @@ const today=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.get
 const day=s=>{const [y,m,d]=s.split('-').map(Number);return new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,d)).replace(/^1 /,'1er ')};
 const stamp=t=>new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric'}).format(new Date(t));
 const link=u=>{u=String(u||'').trim();if(!u)return '';if(!/^[a-z][a-z\d+.-]*:/i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&x.hostname.includes('.')?x.href:null}catch{return null}};
-const clean=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.n&&x.id).map(x=>({id:String(x.id),l:x.l==='envie'?'envie':'sac',n:String(x.n),c:CATS.some(c=>c[0]===x.c)?x.c:'autre',g:[...new Set((Array.isArray(x.g)?x.g:[]).map(usage).filter(Boolean))],u:link(x.u)||'',p:Number.isFinite(x.p)?x.p:null,m:String(x.m||''),t:Number(x.t)||0,...(x.lent?.w?{lent:{w:String(x.lent.w),d:/^\d{4}-\d\d-\d\d$/.test(x.lent.d)?x.lent.d:''}}:{})}));
+const clean=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.n&&x.id).map(x=>({id:String(x.id),l:['envie','cours'].includes(x.l)?x.l:'sac',n:String(x.n),c:kinds(x.l).some(c=>c[0]===x.c)?x.c:x.l==='cours'?'afaire':'autre',g:[...new Set((Array.isArray(x.g)?x.g:[]).map(usage).filter(Boolean))],u:link(x.u)||'',p:Number.isFinite(x.p)?x.p:null,m:String(x.m||''),t:Number(x.t)||0,...(x.lent?.w?{lent:{w:String(x.lent.w),d:/^\d{4}-\d\d-\d\d$/.test(x.lent.d)?x.lent.d:''}}:{})}));
 // tips ne garde que ce que Sakina a écrit, modifié ou supprimé (del) ; le reste vient d'astuces.js.
 const cleanTips=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.id&&(x.del||(x.s&&x.g))).map(x=>x.del?{id:String(x.id),del:1,t:Number(x.t)||0}:{id:String(x.id),g:usage(x.g),s:String(x.s),r:String(x.r||''),i:String(x.i||''),t:Number(x.t)||0});
 const isBase=id=>ASTUCES.some(a=>a.id===id);
 const guide=()=>{const m=new Map(tips.map(x=>[x.id,x]));return [...ASTUCES.map(a=>m.get(a.id)||a),...tips.filter(x=>!isBase(x.id))].filter(x=>!x.del)};
 let items=[],tips=[],tab='sac',genre='',cur=null,undo=null,timer,ok=true;
-const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){items=clean(d.items);tab=['envie','guide'].includes(d.tab)?d.tab:'sac'}const g=JSON.parse(localStorage.getItem(GKEY)||'null');if(g)tips=cleanTips(g.tips)}catch{ok=false}};
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){items=clean(d.items);tab=['envie','guide','cours'].includes(d.tab)?d.tab:'sac'}const g=JSON.parse(localStorage.getItem(GKEY)||'null');if(g)tips=cleanTips(g.tips)}catch{ok=false}};
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:1,tab,items}));localStorage.setItem(GKEY,JSON.stringify({v:1,tips}));ok=true}catch{ok=false}};
 const toast=(t,back)=>{clearTimeout(timer);undo=back||null;$('toast').firstChild.textContent=t;$('toast').lastChild.hidden=!back;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,7000)};
 const commit=(next,msg,nextTips=tips)=>{const old=items,oldTips=tips;items=next;tips=nextTips;store();draw();if(!ok)toast('Impossible d’enregistrer sur cet appareil. Copie tes listes avant de fermer.');else if(msg)toast(msg,()=>{items=old;tips=oldTips;store();draw()})};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
-$('fcat').innerHTML='<option value="">Tous les types</option><option value="@pret">Prêtés</option>'+CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
-$('f-c').innerHTML=CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
+const opts=a=>a.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
+let menu='';
+const menus=()=>{if(menu===tab)return;menu=tab;
+  $('fcat').innerHTML=tab==='cours'?'<option value="">Toutes</option>'+opts(STEPS):'<option value="">Tous les types</option>'+(tab==='sac'?'<option value="@pret">Prêtés</option>':'')+opts(CATS);
+  $('fcat').setAttribute('aria-label',tab==='cours'?'Avancement':'Type de matériel');
+  $('f-c').innerHTML=opts(kinds(tab));$('f-cl').textContent=tab==='cours'?'Avancement':'Type'};
 const chips=on=>{$('f-g').innerHTML=[...new Set([...GENRES.map(g=>g[0]),...own(),...on])].map((k,i)=>`<label><input type="checkbox" id="use-${i}" value="${esc(k)}"${on.includes(k)?' checked':''}><span>${esc(gname(k))}</span></label>`).join('')};
 const picked=()=>[...$('f-g').querySelectorAll(':checked')].map(c=>c.value);
 const addUse=()=>{let k=usage($('f-new').value);k=picked().find(x=>norm(x)===norm(k))||k;$('f-new').value='';if(k)chips([...new Set([...picked(),k])])};
@@ -192,29 +199,31 @@ let strip='';
 const tiles=()=>{const o=own(),k=JSON.stringify(o);if(k===strip)return;strip=k;$('genres').innerHTML=[...GENRES,...o.map((n,i)=>[n,n,OWN[i%OWN.length]])].map(g=>`<button data-g="${esc(g[0])}" aria-pressed="false"><svg viewBox="0 0 80 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g[2]}</svg><span>${esc(g[1])}<small></small></span></button>`).join('')};
 
 function draw(){
+  menus();
   tiles();if(genre&&!GENRES.some(g=>g[0]===genre)&&!own().includes(genre))genre='';
   const isG=tab==='guide',all=isG?guide().map(x=>({...x,g:[x.g]})):items.filter(x=>x.l===tab),q=norm($('q').value.trim()),fc=$('fcat').value;
-  $('title').textContent={sac:'Mon matériel',envie:'Envies',guide:'Guides'}[tab];
-  for(const t of['sac','envie','guide'])$('tab-'+t).setAttribute('aria-current',t===tab?'page':'false');
+  $('title').textContent={sac:'Mon matériel',envie:'Envies',guide:'Guides',cours:'Formations'}[tab];
+  for(const t of['sac','envie','guide','cours'])$('tab-'+t).setAttribute('aria-current',t===tab?'page':'false');
   $('fcat').hidden=isG;
   $('genres').classList.toggle('on',!!genre);
   for(const b of $('genres').children){b.setAttribute('aria-pressed',b.dataset.g===genre);b.querySelector('small').textContent=all.filter(x=>x.g.includes(b.dataset.g)).length||''}
   const seen=all.filter(x=>(!genre||x.g.includes(genre))&&(!fc||(fc==='@pret'?x.lent:x.c===fc))&&(!q||norm(isG?[x.s,x.r,x.i,gname(x.g[0])].join(' '):x.n+' '+x.m+' '+(x.lent?.w||'')).includes(q)));
   const filtered=genre||fc||q,total=seen.reduce((s,x)=>s+(x.p||0),0);
-  $('fcat').options[1].hidden=$('fcat').options[1].disabled=tab!=='sac';
   const out=tab==='sac'&&fc!=='@pret'?seen.filter(x=>x.lent).length:0;
   document.querySelector('.tools').hidden=!all.length;
   $('sum').hidden=!all.length;
-  $('sum').innerHTML=`<span>${seen.length} ${isG?'astuce':'élément'}${seen.length>1?'s':''}${genre?' pour '+esc(gname(genre)):''}${tab==='envie'&&total?', '+esc(euro(total)):''}${out?`, dont ${out} prêté${out>1?'s':''}`:''}</span>${filtered?'<button id="reset">Tout voir</button>':''}`;
+  $('sum').innerHTML=`<span>${seen.length} ${isG?'astuce':tab==='cours'?'formation':'élément'}${seen.length>1?'s':''}${genre?' pour '+esc(gname(genre)):''}${tab!=='sac'&&total?', '+esc(euro(total)):''}${out?`, dont ${out} prêté${out>1?'s':''}`:''}</span>${filtered?'<button id="reset">Tout voir</button>':''}`;
   if(isG){const wide=!!(genre||q);
     $('list').innerHTML=[...GENRES.map(g=>g[0]),...own()].map(k=>{const r=seen.filter(x=>x.g[0]===k);return r.length?`<h2>${esc(gname(k))}</h2>${r.map(x=>`<details${wide?' open':''}><summary>${esc(x.s)}</summary><div class="tip">${x.r.split('\n').filter(l=>l.trim()).map(l=>`<p>${esc(l)}</p>`).join('')}<small>${[x.i&&'Pour '+esc(x.i),x.t?(isBase(x.id)?'modifiée':'notée')+' le '+esc(stamp(x.t)):''].filter(Boolean).join(', ')}</small><div class="acts" style="padding:0"><button data-tip="${esc(x.id)}">Modifier</button></div></div></details>`).join('')}`:''}).join('')||'<div class="empty"><h2>Rien ici</h2><p>Aucune astuce ne correspond. Touche + pour en écrire une.</p></div>';return}
-  if(!all.length){$('list').innerHTML=`<div class="empty"><h2>${tab==='sac'?'Commence par ton iPhone':'Qu’est-ce qui te fait envie ?'}</h2><p>${tab==='sac'?'Puis ajoute tes objectifs, micros, lumières, trépieds et applis. Tu pourras les retrouver par usage.':'Ajoute un objet avec son lien et son prix. Une fois acheté, il passe dans ton matériel d’un geste.'}</p><button class="big" data-new>${tab==='sac'?'Ajouter du matériel':'Ajouter une envie'}</button></div>`;return}
-  $('list').innerHTML=CATS.map(c=>{const r=seen.filter(x=>x.c===c[0]).sort((a,b)=>a.n.localeCompare(b.n,'fr'));return r.length?`<h2>${c[1]}</h2><ul>${r.map(x=>`<li><div class="row"><button class="item" data-edit="${esc(x.id)}"><b>${esc(x.n)}</b><span>${x.g.length?esc(x.g.map(gname).join(', ')):'Tous usages'}</span>${x.m?`<span>${esc(x.m)}</span>`:''}${x.lent&&tab==='sac'?`<span class="lent">Prêté à ${esc(x.lent.w)}${x.lent.d?' le '+esc(day(x.lent.d)):''}</span>`:''}</button>${tab==='envie'&&x.p!=null?`<span class="price">${esc(euro(x.p))}</span>`:''}</div><div class="acts">${tab==='envie'?`<button class="buy" data-buy="${esc(x.id)}">Acheté</button>`:x.lent?`<button data-back="${esc(x.id)}">Rendu</button><button data-lend="${esc(x.id)}">Modifier le prêt</button>`:`<button data-lend="${esc(x.id)}">Prêter</button>`}${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">Voir le lien</a>`:''}</div></li>`).join('')}</ul>`:''}).join('')||'<div class="empty"><h2>Rien ici</h2><p>Aucun élément ne correspond à ces filtres.</p></div>';
+  if(!all.length){const [h,t,b]={sac:['Commence par ton iPhone','Puis ajoute tes objectifs, micros, lumières, trépieds et applis. Tu pourras les retrouver par usage.','Ajouter du matériel'],envie:['Qu’est-ce qui te fait envie ?','Ajoute un objet avec son lien et son prix. Une fois acheté, il passe dans ton matériel d’un geste.','Ajouter une envie'],cours:['Qu’aimerais-tu apprendre ?','Garde ici les cours, ateliers et comptes à suivre, avec leur lien et ton avancement.','Ajouter une formation']}[tab];
+    $('list').innerHTML=`<div class="empty"><h2>${h}</h2><p>${t}</p><button class="big" data-new>${b}</button></div>`;return}
+  $('list').innerHTML=kinds(tab).map(c=>{const r=seen.filter(x=>x.c===c[0]).sort((a,b)=>a.n.localeCompare(b.n,'fr'));return r.length?`<h2>${c[1]}</h2><ul>${r.map(x=>`<li><div class="row"><button class="item" data-edit="${esc(x.id)}"><b>${esc(x.n)}</b><span>${x.g.length?esc(x.g.map(gname).join(', ')):'Tous usages'}</span>${x.m?`<span>${esc(x.m)}</span>`:''}${x.lent&&tab==='sac'?`<span class="lent">Prêté à ${esc(x.lent.w)}${x.lent.d?' le '+esc(day(x.lent.d)):''}</span>`:''}</button>${tab!=='sac'&&x.p!=null?`<span class="price">${esc(euro(x.p))}</span>`:''}</div><div class="acts">${tab==='envie'?`<button class="buy" data-buy="${esc(x.id)}">Acheté</button>`:tab==='cours'?(x.c==='fini'?'':`<button class="buy" data-step="${esc(x.id)}">${x.c==='afaire'?'Commencer':'Terminer'}</button>`):x.lent?`<button data-back="${esc(x.id)}">Rendu</button><button data-lend="${esc(x.id)}">Modifier le prêt</button>`:`<button data-lend="${esc(x.id)}">Prêter</button>`}${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">Voir le lien</a>`:''}</div></li>`).join('')}</ul>`:''}).join('')||'<div class="empty"><h2>Rien ici</h2><p>Aucun élément ne correspond à ces filtres.</p></div>';
 }
 function open(id,d){
   const x=items.find(i=>i.id===id);cur=x?id:null;
-  const v=d||x||{n:'',c:CATS.some(c=>c[0]===$('fcat').value)?$('fcat').value:'objectif',g:genre?[genre]:[],u:'',p:null,m:''};
-  $('etitle').textContent=x?'Modifier':tab==='sac'?'Ajouter du matériel':'Ajouter une envie';
+  const v=d||x||{n:'',c:kinds(tab).some(c=>c[0]===$('fcat').value)?$('fcat').value:kinds(tab)[0][0],g:genre?[genre]:[],u:'',p:null,m:''};
+  $('etitle').textContent=x?'Modifier':{sac:'Ajouter du matériel',envie:'Ajouter une envie',cours:'Ajouter une formation'}[tab];
+  $('f-n').placeholder=tab==='cours'?'Ex. cours de composition':'Ex. objectif macro à clipser';$('f-m').placeholder=tab==='cours'?'Durée, lieu, ce que tu as appris…':'Taille, compatibilité, réglages…';
   $('f-n').value=v.n;$('f-c').value=v.c;$('f-u').value=v.u;$('f-p').value=v.p==null?'':String(v.p).replace('.',',');$('f-m').value=v.m;
   chips(v.g);$('f-new').value='';
   $('del').hidden=!x;$('err').hidden=true;$('edit').showModal();if(!x&&!d)$('f-n').focus();
@@ -229,7 +238,7 @@ $('form').onsubmit=e=>{e.preventDefault();addUse();const v=read();
   const next=cur?items.map(i=>i.id===cur?{...i,...n}:i):[...items,{id:uid(),l:tab,...n}];
   $('edit').close();
   if(genre&&!n.g.includes(genre))genre='';if($('fcat').value&&$('fcat').value!==n.c)$('fcat').value='';$('q').value='';
-  commit(next,cur?'Modifié':tab==='sac'?'Ajouté à ton matériel':'Ajouté à tes envies')};
+  commit(next,cur?'Modifié':{sac:'Ajouté à ton matériel',envie:'Ajouté à tes envies',cours:'Formation ajoutée'}[tab])};
 $('del').onclick=()=>{const id=cur;$('edit').close();commit(items.filter(i=>i.id!==id),'Supprimé')};
 $('cancel').onclick=()=>$('edit').close();
 $('add').onclick=()=>tab==='guide'?openTip():open();
@@ -254,13 +263,14 @@ $('torig').onclick=()=>{$('tip').close();commit(items,'Astuce d’origine remise
 $('tdel').onclick=()=>{$('tip').close();const r=tips.filter(x=>x.id!==tcur);commit(items,'Astuce supprimée',isBase(tcur)?[...r,{id:tcur,del:1,t:Date.now()}]:r)};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.tip)openTip(b.dataset.tip);else if('new'in b.dataset)open();else if(b.dataset.edit)open(b.dataset.edit);
+  else if(b.dataset.step)commit(items.map(i=>i.id===b.dataset.step?{...i,c:i.c==='afaire'?'encours':'fini',t:Date.now()}:i),items.find(i=>i.id===b.dataset.step).c==='afaire'?'Formation commencée':'Formation terminée');
   else if(b.dataset.lend)lend(b.dataset.lend);
   else if(b.dataset.back)commit(items.map(i=>{if(i.id!==b.dataset.back)return i;const {lent,...n}=i;return {...n,t:Date.now()}}),'Rendu');
   else if(b.dataset.buy)commit(items.map(i=>i.id===b.dataset.buy?{...i,l:'sac',t:Date.now()}:i),'Passé dans Mon matériel')};
 $('genres').onclick=e=>{const b=e.target.closest('button');if(b){genre=genre===b.dataset.g?'':b.dataset.g;draw()}};
 $('sum').onclick=e=>{if(e.target.id==='reset'){genre='';$('q').value='';$('fcat').value='';draw()}};
 $('q').oninput=$('fcat').onchange=draw;
-for(const t of['sac','envie','guide'])$('tab-'+t).onclick=()=>{tab=t;$('fcat').value='';$('q').value='';store();draw();scrollTo(0,0)};
+for(const t of['sac','envie','guide','cours'])$('tab-'+t).onclick=()=>{tab=t;$('fcat').value='';$('q').value='';store();draw();scrollTo(0,0)};
 $('toast').lastChild.onclick=()=>{$('toast').hidden=true;undo?.()};
 
 let lending=null;
@@ -271,7 +281,7 @@ $('lform').onsubmit=e=>{e.preventDefault();const v=readLend();if(!v.w){$('lerr')
   $('lend').close();commit(items.map(i=>i.id===lending?{...i,lent:v,t:Date.now()}:i),'Prêt noté')};
 $('lclose').onclick=()=>$('lend').close();
 
-const dump=()=>JSON.stringify({app:'sac-photo',v:1,items,tips});
+const dump=()=>JSON.stringify({app:'sac-photo',v:1,items:items.filter(i=>i.l!=='cours'),cours:items.filter(i=>i.l==='cours'),tips});
 const berr=t=>{$('berr').textContent=t;$('berr').hidden=!t};
 $('save').onclick=()=>{berr('');$('paste').value='';$('file').value='';$('backup').showModal()};
 $('bclose').onclick=()=>$('backup').close();
@@ -280,7 +290,7 @@ const mk=()=>new File([dump()],'mon-sac-photo.json',{type:'application/json'});
 try{$('filebox').hidden=!navigator.canShare?.({files:[mk()]})}catch{$('filebox').hidden=true}
 $('share').onclick=async()=>{try{await navigator.share({files:[mk()]})}catch(e){if(e.name!=='AbortError')berr('Le fichier n’a pas pu être enregistré. Utilise « Copier mes listes ».')}};
 $('file').onchange=async e=>{const f=e.target.files[0];if(f)$('paste').value=await f.text()};
-$('restore').onclick=()=>{let a=[],b=[];try{const d=JSON.parse($('paste').value);a=clean(d.items);b=cleanTips(d.tips)}catch{}
+$('restore').onclick=()=>{let a=[],b=[];try{const d=JSON.parse($('paste').value);a=[...clean(d.items),...clean((Array.isArray(d.cours)?d.cours:[]).map(x=>({...x,l:'cours'})))];b=cleanTips(d.tips)}catch{}
   const count=a.length+b.length;if(!count)return berr('Ce texte n’est pas une copie de tes listes.');
   const m=new Map(items.map(i=>[i.id,i]));for(const x of a)if(!m.has(x.id)||m.get(x.id).t<x.t)m.set(x.id,x);
   const n=new Map(tips.map(i=>[i.id,i]));for(const x of b)if(!n.has(x.id)||n.get(x.id).t<x.t)n.set(x.id,x);
