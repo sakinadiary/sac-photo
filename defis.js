@@ -1,6 +1,6 @@
 // Défis photo d'une semaine livrés avec l'appli. Ne jamais changer un id : les défis commencés par Sakina y sont reliés.
 // id | type | nom | consigne | idées séparées par « ; » | couleur (défis de couleur)
-// c couleur, t thème, o objet, s style, l lumière, n nature, m Martinique, a architecture
+// c couleur, t thème, o objet, s style, l lumière, n nature, m Martinique, a architecture, e astrophoto
 const DEFIS = `
 c-rouge|c|Tout en rouge|Une photo par jour où le rouge attire l’œil en premier.|Une fleur de balisier ; Une porte ou une barque ; Un piment sur l’étal ; Un seul point rouge dans une scène neutre|#d3222f
 c-jaune|c|Chasse au jaune|Trouve du jaune partout, du citron au doré.|Un sucrier à ventre jaune ; Un panneau, une façade ; La lumière de fin de journée ; Une mangue coupée|#f5c21b
@@ -52,6 +52,11 @@ s-cinema|s|Comme au cinéma|Des images larges, comme tirées d’un film.|Cadre 
 s-flou|s|Flou exprès|Oublie la netteté et garde les couleurs et l’émotion.|Bouge pendant une pose longue ; Mise au point très proche ; Des lumières la nuit
 s-serie|s|Une série, un cadrage|Le même lieu, le même cadrage, sept fois.|Choisis un repère pour te replacer ; Change d’heure ; Compare à la fin
 s-recit|s|Une histoire en sept images|Un début, un milieu, une fin : une photo par jour.|Un plan large pour commencer ; Des détails ; Une dernière image qui ferme l’histoire
+s-tiers|s|Jamais au milieu|Sept photos où le sujet n’est pas au centre.|Active la grille ; Un croisement de lignes ; Laisse de l’air devant le regard
+s-vide|s|Beaucoup de vide|Un tout petit sujet dans un très grand espace.|Une barque sur la mer ; Un oiseau dans le ciel ; Une personne devant un mur
+s-remplir|s|Plein cadre|Aucun fond visible : le sujet occupe tout.|Avance avec tes pieds ; Une fleur, un tissu, un fruit ; Coupe franchement
+s-plans|s|Devant, au milieu, derrière|Trois plans dans chaque photo.|Un feuillage tout près ; Le sujet au milieu ; Un morne ou la mer au fond
+s-sept|s|Un sujet, sept cadrages|Le même objet, sept façons de le cadrer.|De près, de loin ; Du sol, du dessus ; Centré, décalé ; Vertical, horizontal
 l-doree|l|L’heure dorée|Photographie dans l’heure qui suit le lever du soleil ou précède le coucher.|Soleil sur le côté ; Baisse un peu l’exposition ; Un visage, une façade
 l-bleue|l|L’heure bleue|Les vingt minutes après le coucher du soleil.|Une rue qui s’allume ; Mode Nuit, iPhone bien posé ; La mer sans soleil
 l-contre|l|Contre-jour|Mets la lumière derrière le sujet.|Une silhouette nette ; Une feuille qui s’éclaire ; Ne regarde jamais le soleil en face
@@ -95,4 +100,12 @@ a-ombres|a|Béton et soleil|Les ombres de midi dessinent les bâtiments.|Assombr
 a-echelle|a|Tout petit devant|Un bâtiment et une silhouette minuscule.|Choisis le cadre, puis attends ; De dos ou de loin ; Place la personne dans une zone claire
 a-heures|a|Une façade, sept lumières|Le même bâtiment à sept heures différentes.|Garde le même cadre ; Tôt le matin, midi, heure bleue ; Après la pluie
 a-trois|a|Un lieu en trois photos|L’ensemble, une partie, un détail : trois photos pour chaque lieu.|Une église, un marché, une case ; Trois objectifs, trois distances ; Présente-les côte à côte
+e-lune|e|La Lune change|Photographie la Lune chaque soir et compare sa forme.|Baisse l’exposition ; Commence autour du premier quartier ; Même heure, même endroit
+e-lever|e|Lever de lune|La Lune qui apparaît derrière un décor.|Le soir de la pleine lune, vers l’est ; 3x et beaucoup de recul ; Un arbre, un clocher
+e-lactee|e|Ma Voie lactée|Une photo réussie dans la semaine suffit.|Nuit sans lune, de mars à septembre ; Vers le sud ; Trépied et mode Nuit sur Max
+e-silhouette|e|Quelqu’un sous les étoiles|Une silhouette immobile devant le ciel.|Demande-lui de ne plus bouger ; Un arbre marche aussi ; Fond le plus sombre possible
+e-orion|e|Relier les étoiles|Une constellation reconnaissable par photo.|Orion de décembre à mars ; Le Scorpion de mai à août ; Vérifie son nom dans PhotoPills ou une appli de ciel
+e-planetes|e|Les plus brillantes|Trouve les planètes et mets-les dans un paysage.|Elles scintillent peu ; Juste après le coucher du soleil ou avant l’aube ; Un premier plan simple
+e-cercles|e|Le ciel qui tourne|Des cercles d’étoiles autour de la polaire.|Vers le nord ; Au moins 30 minutes ; Batterie externe branchée
+e-accelere|e|Une heure de nuit|Un accéléré du ciel, du crépuscule au noir.|Trépied ; Des nuages qui passent ; Une seule vidéo réussie suffit
 `.trim().split('\n').map(l => { const [id, g, n, d, i, k] = l.split('|'); return { id, g, n, d, i: i.split(' ; '), ...(k ? { k } : {}) }; });

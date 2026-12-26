@@ -27,3 +27,5 @@ Police : Gabarito, sous licence SIL OFL 1.1 (`OFL.txt`).
 Les sacs (type « Sacs ») ont un volume, des situations et peuvent porter ou non un trépied : « Préparer mon sac » s'en sert pour en conseiller un. La place prise par chaque objet est une estimation par type (`PLACE` dans `index.html`).
 
 La roue chromatique (guide Couleurs) est dessinée dans `index.html`, sans dépendance. Roue « Peinture » : rouge, jaune, bleu. Roue « Écran » : rouge, vert, bleu.
+
+Cadrage : chaque astuce a son schéma, dessiné dans `astuces.js` (SCHEMAS). Astrophoto garde l'identifiant `voielactee` : ne pas le changer, le matériel déjà classé y est relié.

@@ -42,19 +42,74 @@ Il faut beaucoup de lumière : évite les forts grossissements.`],
 ['voielactee-1','voielactee','Première photo de la Voie lactée',`Trépied obligatoire et objectif 1x, le plus lumineux.
 En mode Nuit, règle la durée sur Max. Sur trépied, elle peut monter jusqu’à 30 s.
 Utilise le retardateur de 3 ou 10 s pour ne pas faire bouger l’iPhone.
-Coupe le flash et baisse la luminosité de l’écran.`],
+Coupe le flash et baisse la luminosité de l’écran.`,'iPhone 13 Pro','Voie lactée'],
 ['voielactee-2','voielactee','Choisir la bonne nuit',`Vise la semaine autour de la nouvelle lune, loin des lampadaires.
 Le centre de la Voie lactée se voit surtout de mars à septembre, vers le sud.
 Prépare l’heure et la direction dans PhotoPills.
-Laisse tes yeux s’habituer au noir une vingtaine de minutes.`],
+Laisse tes yeux s’habituer au noir une vingtaine de minutes.`,'iPhone 13 Pro','Voie lactée'],
 ['voielactee-3','voielactee','Les 30 secondes ne s’affichent pas',`L’iPhone doit être parfaitement immobile : vérifie le trépied et le vent.
 La scène doit être vraiment sombre.
 Touche le bouton du mode Nuit, puis pousse le curseur vers Max.
-Sinon, une appli à réglages manuels permet de choisir la durée et la sensibilité.`],
+Sinon, une appli à réglages manuels permet de choisir la durée et la sensibilité.`,'iPhone 13 Pro','Voie lactée'],
 ['voielactee-4','voielactee','Garder du détail pour la retouche',`Active ProRAW : il fonctionne aussi en mode Nuit.
 Prends une dizaine de photos du même cadre pour choisir, ou les assembler plus tard.
 Ajoute une silhouette au premier plan : palmier, rocher, personne immobile.
-Évite le 0,5x et le 3x, moins lumineux.`],
+Évite le 0,5x et le 3x, moins lumineux.`,'iPhone 13 Pro','Voie lactée'],
+
+// Astrophoto : vérifié le 26 décembre 2026 avec Apple (102519), IMO (calendrier 2027 des météores), National Geographic, BBC Sky at Night, absoluteeclipse.eu, l'App Store et la Deal Martinique (pollution lumineuse des plages de ponte). Heures du ciel calculées pour la Martinique (14,6° N, UTC-4).
+['astro-1','voielactee','Trouver un ciel bien noir',`Éloigne-toi des villes et regarde vers le large : la lumière de l’île reste dans ton dos.
+Dans un relevé des plages, les Salines, l’anse Meunier et le Grand Macabou font partie des moins éclairées. Va voir sur place : la situation a pu changer.
+La Voie lactée passe au sud : une côte tournée vers le sud est idéale.
+Repère le lieu en plein jour, vérifie l’accès la nuit et n’y va pas sans prévenir quelqu’un.`,'','Préparer la sortie'],
+['astro-2','voielactee','Quoi emporter',`Le trépied, une batterie externe, et une petite lampe rouge : elle garde tes yeux habitués au noir.
+Un chiffon sec : l’air marin et l’humidité voilent vite l’objectif.
+Télécharge la carte et prépare PhotoPills avant de partir, au cas où il n’y a pas de réseau.
+Coupe les notifications et baisse l’écran au minimum.`,'','Préparer la sortie'],
+['astro-3','voielactee','Protéger les tortues',`De mars à octobre, des tortues pondent la nuit sur les plages.
+Garde ta lampe éteinte, même rouge, si tu vois une tortue ou des traces fraîches. Jamais de flash.
+Reste loin et ne bloque pas son passage vers la mer.
+Pour les étoiles, préfère alors une pointe ou un parking dégagé, hors de la plage.`,'','Préparer la sortie'],
+['astro-4','voielactee','Des étoiles nettes',`Trépied, objectif 1x, mode Nuit sur Max, retardateur de 3 ou 10 s.
+La mise au point se perd dans le noir : maintiens le doigt sur une étoile brillante ou une lumière très lointaine, jusqu’à voir AE/AF.
+Étoiles en petits traits : la pose est trop longue. Descends vers 10 à 15 s.
+Fais 5 à 10 photos pareilles : une appli peut les assembler pour enlever le grain.`,'iPhone 13 Pro','Étoiles'],
+['astro-5','voielactee','Le ciel qui tourne',`Pour des cercles d’étoiles, il faut une longue série de photos : compte 30 minutes à une heure, sans toucher l’iPhone.
+L’appli Appareil photo ne sait pas les assembler. NightCap a un mode « Star Trails » qui le fait.
+Vise le nord : les étoiles y tournent autour de l’étoile polaire. En Martinique, elle est basse, à environ 15° au-dessus de l’horizon.
+Mets un arbre ou un rocher devant, et branche une batterie externe.`,'iPhone 13 Pro','Étoiles'],
+['astro-6','voielactee','La nuit en accéléré',`Pose l’iPhone sur trépied et choisis Accéléré : dans le noir, il passe tout seul en mode Nuit.
+Laisse tourner au moins 30 minutes. Une heure de ciel ne donne que quelques secondes de film.
+Des nuages qui passent devant les étoiles sont très beaux.
+Branche une batterie externe et vérifie la place libre avant.`,'iPhone 13 Pro','Étoiles'],
+['astro-7','voielactee','Des applis pour aller plus loin',`NightCap : modes automatiques pour les étoiles, les cercles d’étoiles, les étoiles filantes et la Station spatiale.
+AstroShader : aligne et assemble les photos pendant la prise de vue, pour un ciel plus propre.
+Les deux sont payantes en une fois, quelques euros, et demandent iOS 18. Vérifie le prix avant d’acheter.
+Une seule suffit pour commencer.`,'iPhone 13 Pro','Étoiles'],
+['astro-8','voielactee','Une Lune avec des détails',`La Lune est très lumineuse : coupe le mode Nuit et passe en 3x.
+Touche la Lune, maintiens pour verrouiller, puis baisse l’exposition jusqu’à voir les taches grises.
+N’utilise pas le zoom numérique : recadre après, c’est pareil.
+Autour du premier quartier, les ombres font ressortir les cratères. À la pleine lune, tout paraît plat.`,'iPhone 13 Pro','Lune'],
+['astro-9','voielactee','La Lune dans une longue-vue',`Fais d’abord la mise au point de la longue-vue à l’œil.
+Fixe l’iPhone sur l’oculaire en 1x, puis zoome jusqu’à faire disparaître le bord noir.
+Baisse l’exposition et déclenche avec le retardateur, sans toucher l’iPhone.
+La Lune sort vite du champ : place-la au bord et laisse-la traverser. Une vidéo marche bien aussi.`,'iPhone 13 Pro','Lune'],
+['astro-10','voielactee','La Lune dans un paysage',`Le jour de la pleine lune, elle se lève à l’est quand le soleil se couche : il reste assez de lumière pour le décor.
+Éloigne-toi d’un rocher, d’un phare ou d’une église et passe en 3x : la Lune paraît plus grande à côté.
+PhotoPills donne l’endroit exact où elle se lève.
+Lune trop blanche : fais deux photos, une pour elle et une pour le paysage.`,'iPhone 13 Pro','Lune'],
+['astro-11','voielactee','Étoiles filantes en 2027',`Êta aquarides : nuit du 5 au 6 mai, de 3 h à l’aube, sans lune. C’est le plus beau rendez-vous de 2027.
+Delta aquarides : autour du 31 juillet, en deuxième partie de nuit, presque sans lune.
+Perséides : nuit du 12 au 13 août, après le coucher de la Lune vers 2 h 40, jusqu’à l’aube.
+Géminides : autour du 14 décembre, mais la pleine lune gêne beaucoup.
+Objectif large, trépied, photos à la suite : il faut de la patience et un peu de chance.`,'','Rendez-vous du ciel'],
+['astro-12','voielactee','Prochaines éclipses en Martinique',`26 janvier 2028, au matin : le Soleil est caché à moitié environ, de 9 h 07 à 12 h 55, avec le maximum vers 11 h.
+25 juin 2029, en soirée : éclipse totale de Lune, bien haute dans le ciel, au plus fort vers 23 h 20.
+Pour le Soleil : lunettes ISO 12312-2 pour tes yeux et vrai filtre solaire devant l’iPhone. Un filtre ND ne suffit pas.
+Pour la Lune, aucun danger et aucun filtre : trépied et mode Nuit quand elle devient rouge.`,'','Rendez-vous du ciel'],
+['astro-13','voielactee','Retoucher un ciel étoilé',`Commence par baisser les tons foncés et le point noir : le ciel redevient noir.
+Monte un peu les hautes lumières et la clarté, sans exagérer : le grain ressort vite.
+Ciel orange : refroidis un peu la chaleur.
+Compare avec l’original avant d’enregistrer.`,'','Après'],
 
 ['portrait-1','portrait','Portrait avec un fond flou',`Mode Portrait, d’abord en 3x, avec du recul.
 Éloigne la personne du fond : plus il est loin, plus il paraît flou.
@@ -417,5 +472,77 @@ Regarde la peau en premier : si elle devient orange, reviens en arrière.`,''],
 ['couleur-6','couleurs','D’autres accords',`Couleurs voisines, comme bleu, bleu-vert et vert : ambiance calme.
 Trois couleurs à égale distance, comme rouge, jaune et bleu : image joyeuse, à garder simple.
 Une couleur et les deux voisines de son opposée : contraste plus doux.
-Une seule couleur du clair au foncé : très graphique, parfait pour une façade.`,'']
+Une seule couleur du clair au foncé : très graphique, parfait pour une façade.`,''],
+
+// Cadrage : vérifié le 26 décembre 2026 avec Canon France et Format. Chaque astuce a son schéma dans SCHEMAS.
+['cadre-1','cadrage','La règle des tiers',`Active la grille : Réglages, Appareil photo, Grille.
+Pose ton sujet sur une ligne ou à un croisement, plutôt qu’au milieu.
+Pour un visage, place les yeux près de la ligne du haut.`,'','Placer le sujet'],
+['cadre-2','cadrage','En plein centre',`Le centre marche très bien pour une symétrie, un reflet ou un visage de face.
+Dans ce cas, sois précis : même espace à gauche et à droite.
+Entre centré et décalé, évite l’à-peu-près : ça ressemble à une erreur.`,'','Placer le sujet'],
+['cadre-3','cadrage','Laisser de l’air devant',`Laisse plus de place du côté où le sujet regarde ou avance.
+Oiseau, voiture, passant : l’espace devant montre où il va.
+L’espace derrière raconte autre chose : un départ, une fuite.`,'','Placer le sujet'],
+['cadre-4','cadrage','Où mettre l’horizon',`Beau ciel : horizon sur la ligne du bas. Beau sol ou belle mer : horizon sur la ligne du haut.
+Garde-le bien droit : le niveau de l’appareil photo t’aide.
+Au milieu, seulement pour un reflet.
+Évite qu’il coupe la tête de quelqu’un : baisse-toi ou monte un peu.`,'','Placer le sujet'],
+['cadre-5','cadrage','Des lignes qui guident',`Ponton, route, rambarde, bord de mer : fais partir la ligne d’un coin et mène-la vers ton sujet.
+Une diagonale donne du mouvement, une horizontale du calme.
+Vérifie où va la ligne : elle ne doit pas faire sortir le regard de la photo.`,'','Guider le regard'],
+['cadre-6','cadrage','Un cadre dans le cadre',`Porte, fenêtre, branches, entrée de grotte : entoure ton sujet avec ce que tu trouves.
+Touche le sujet pour qu’il soit bien exposé : le cadre peut rester sombre.
+Avance ou recule pour que le cadre soit entier.`,'','Guider le regard'],
+['cadre-7','cadrage','Trois plans pour la profondeur',`Un objet tout près, le sujet au milieu, un fond au loin.
+Baisse-toi : une fleur, un rocher ou une barque devient ton premier plan.
+Le 0,5x agrandit ce qui est proche et éloigne le fond.`,'iPhone 13 Pro','Guider le regard'],
+['cadre-8','cadrage','Laisser du vide',`Un petit sujet dans un grand espace simple : ciel, mer, mur, sable.
+Le vide attire l’œil sur le sujet et donne une impression de calme.
+Retire tout ce qui n’aide pas : un sac, un poteau, un panneau.`,'','Simplifier'],
+['cadre-9','cadrage','Remplir le cadre',`Approche-toi jusqu’à ce qu’il ne reste que le sujet.
+Avance avec tes pieds ou passe en 3x, sans zoom numérique.
+Coupe franchement : un petit bout qui manque ressemble à une erreur.`,'iPhone 13 Pro','Simplifier'],
+['cadre-10','cadrage','Regarder les bords',`Avant de déclencher, fais le tour des quatre bords du regard.
+Cherche ce qui dépasse : un doigt, une branche, un bras coupé.
+Un poteau sort de la tête ? Fais un pas de côté.
+Ne coupe pas une personne aux articulations : genoux, chevilles, poignets.`,'','Simplifier'],
+['cadre-11','cadrage','Changer de hauteur',`Photographie un animal, un enfant ou une fleur à sa hauteur, pas du dessus.
+Au ras du sol, retourne l’iPhone : les objectifs se retrouvent en bas.
+D’en haut, les formes et les motifs ressortent.
+Fais trois photos à trois hauteurs avant de partir.`,'','Changer de regard'],
+['cadre-12','cadrage','Vertical ou horizontal ?',`Vertical pour ce qui est haut : personne debout, arbre, cascade.
+Horizontal pour ce qui est large : plage, montagne, groupe.
+Pense à la destination : vertical pour une story, 16:9 pour une vidéo classique.
+Dans le doute, fais les deux.`,'','Changer de regard'],
+['cadre-13','cadrage','Recadrer après',`Dans Photos : Modifier, Recadrer. Essaie un carré, un 4:5, un 16:9.
+Redresse d’abord, recadre ensuite.
+Garde un peu de marge à la prise de vue.
+Un gros recadrage fait perdre du détail : mieux vaut s’approcher.`,'','Changer de regard']
 ].map(a => ({ id: a[0], g: a[1], s: a[2], r: a[3], i: a[4] ?? 'iPhone 13 Pro', k: a[5], t: 0 }));
+// Schémas du guide Cadrage, dessinés sur 160 × 100.
+const SCHEMAS = (() => {
+  const ciel = '#9ad7d3', mer = '#1f7f86', sable = '#f2d59b', nuit = '#12353b', vif = '#e8476a';
+  const fond = c => `<rect width="160" height="100" fill="${c}"/>`, bande = (y, c) => `<rect y="${y}" width="160" height="${100 - y}" fill="${c}"/>`;
+  const perso = (x, y, s = 1, c = vif) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle cy="-29" r="6"/><path d="M-7 0V-14Q-7 -21 0 -21T7 -14V0Z"/></g>`;
+  const oiseau = (x, y) => `<path transform="translate(${x} ${y})" d="M-16 4Q-6 -8 6 -5Q9 -10 14 -7L21 -4L14 -2Q12 8 0 8Q-8 8 -16 4Z" fill="${vif}"/>`;
+  const trait = (d, w = 1.5) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w}"/>`, pointille = d => `<path d="${d}" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  const tiers = trait('M53.3 0V100M106.7 0V100M0 33.3H160M0 66.7H160', 1);
+  const palmier = (x, y) => `<g transform="translate(${x} ${y})" fill="none" stroke="${nuit}" stroke-width="4" stroke-linecap="round"><path d="M0 0Q4 -20 0 -38M0 -38Q-12 -46 -20 -34M0 -38Q12 -46 20 -34M0 -38Q-8 -52 -16 -50M0 -38Q8 -52 16 -50"/></g>`;
+  const deux = (g, d) => `<svg x="0" width="78" height="100" viewBox="0 0 78 100">${g}</svg><svg x="82" width="78" height="100" viewBox="0 0 78 100">${d}</svg>`;
+  return {
+    'cadre-1': fond(ciel) + bande(66.7, sable) + perso(106.7, 72, 1.3) + tiers + '<circle cx="106.7" cy="33.3" r="5" fill="none" stroke="#fff" stroke-width="2"/>',
+    'cadre-2': fond(ciel) + bande(60, mer) + `<path d="M50 60L80 18L110 60Z" fill="${vif}"/><path d="M50 60L80 98L110 60Z" fill="${vif}" opacity=".45"/>` + pointille('M80 0V100'),
+    'cadre-3': fond(ciel) + oiseau(40, 48) + trait('M76 48H140M131 40L140 48L131 56', 2.5),
+    'cadre-4': deux(fond(ciel) + bande(68, mer) + '<circle cx="54" cy="28" r="10" fill="#fff1c9"/>', fond(ciel) + bande(32, mer) + trait('M8 50Q18 44 28 50T48 50T68 50M4 72Q14 66 24 72T44 72T64 72', 2)),
+    'cadre-5': fond(ciel) + bande(40, mer) + `<path d="M0 100H70L112 40H106Z" fill="${sable}"/>` + perso(109, 43, .8) + trait('M22 92L98 45M89 45L98 45L95 53', 2),
+    'cadre-6': fond(ciel) + bande(66, mer) + perso(82, 74, 1.1) + `<path fill-rule="evenodd" d="M0 0H160V100H0ZM44 100V44Q44 14 82 14T120 44V100Z" fill="${nuit}"/>`,
+    'cadre-7': fond(ciel) + `<path d="M40 56L88 14L150 56Z" fill="#5fa9a6"/>` + bande(56, mer) + perso(96, 70, .9) + `<path d="M0 100V74Q14 58 32 70Q50 80 58 100Z" fill="${nuit}"/>`,
+    'cadre-8': fond(sable) + perso(124, 84, .7),
+    'cadre-9': fond('#0d5b46') + `<g transform="translate(80 50)" fill="${vif}">${[0, 72, 144, 216, 288].map(r => `<ellipse cy="-36" rx="25" ry="36" transform="rotate(${r})"/>`).join('')}</g><circle cx="80" cy="50" r="13" fill="#f5c21b"/>`,
+    'cadre-10': fond(ciel) + bande(70, sable) + perso(80, 80, 1.3) + `<path d="M160 0V34Q140 30 126 12L132 0Z" fill="${nuit}"/>` + '<rect x="5" y="5" width="150" height="90" rx="4" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 5"/>',
+    'cadre-11': fond(ciel) + bande(80, sable) + `<circle cx="118" cy="70" r="11" fill="${vif}"/>` + [[24, 16], [24, 43], [24, 70]].map(([x, y]) => `<rect x="${x - 6}" y="${y - 9}" width="12" height="18" rx="3" fill="${nuit}"/>`).join('') + pointille('M34 18L104 62M34 44L102 66') + trait('M34 70H102', 2.5),
+    'cadre-12': deux(fond(ciel) + `<rect x="17" y="4" width="44" height="92" rx="4" fill="${sable}"/>` + palmier(39, 88), fond(ciel) + `<rect x="2" y="29" width="74" height="42" rx="4" fill="${sable}"/><path d="M8 65L32 38L48 56L56 48L72 65Z" fill="${mer}"/>`),
+    'cadre-13': fond(ciel) + bande(66, mer) + perso(100, 78, 1.1) + '<path fill-rule="evenodd" d="M0 0H160V100H0ZM62 16V88H134V16Z" fill="#12353b" opacity=".6"/>' + trait('M62 16H134V88H62Z', 2)
+  };
+})();
