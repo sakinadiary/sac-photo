@@ -1,6 +1,6 @@
 // Défis photo d'une semaine livrés avec l'appli. Ne jamais changer un id : les défis commencés par Sakina y sont reliés.
 // id | type | nom | consigne | idées séparées par « ; » | couleur (défis de couleur)
-// c couleur, t thème, o objet, s style, l lumière, n nature, m Martinique
+// c couleur, t thème, o objet, s style, l lumière, n nature, m Martinique, a architecture
 const DEFIS = `
 c-rouge|c|Tout en rouge|Une photo par jour où le rouge attire l’œil en premier.|Une fleur de balisier ; Une porte ou une barque ; Un piment sur l’étal ; Un seul point rouge dans une scène neutre|#d3222f
 c-jaune|c|Chasse au jaune|Trouve du jaune partout, du citron au doré.|Un sucrier à ventre jaune ; Un panneau, une façade ; La lumière de fin de journée ; Une mangue coupée|#f5c21b
@@ -86,4 +86,13 @@ m-table|m|À table|La cuisine de l’île, du marché à l’assiette.|Près d�
 m-commune|m|Une seule commune|Passe la semaine à raconter une commune, la tienne ou une autre.|Une place, un visage, un détail, un son ; Reviens à une heure différente
 m-ruines|m|Pierres anciennes|Ruines, habitations et vieux murs.|Les plantes qui reprennent la place ; Lumière rasante ; Respecte les lieux fermés
 m-invisible|m|La Martinique sans carte postale|Montre l’île que les brochures oublient.|Un arrêt de bus, une épicerie ; Un parking au soleil couchant ; Un détail que peu de gens remarquent
+c-opposees|c|Couleurs opposées|Chaque jour, deux couleurs face à face sur la roue des couleurs.|Bleu et orange ; Rouge et vert ; Jaune et violet ; Une grande couleur, une petite touche de l’autre|#e07a2f
+a-droit|a|Tout est droit|Une façade par jour, avec des murs parfaitement verticaux.|Active la grille et le niveau ; Recule au lieu de lever l’iPhone ; Redresse un peu dans Photos
+a-portes|a|Portes et fenêtres|Une ouverture différente chaque jour, toujours de face.|Persiennes, grilles, vitraux ; Le même cadrage pour toutes ; Assemble-les à la fin
+a-escaliers|a|Monter, descendre|Des escaliers et des rampes, vus autrement.|Tout droit vers le haut ; L’ombre des marches ; Une main sur la rampe
+a-motifs|a|Ça se répète|Des façades qui deviennent des motifs.|3x, cadre rempli, pas de ciel ; Balcons, tuiles, carreaux ; Trouve celui qui casse la série
+a-ombres|a|Béton et soleil|Les ombres de midi dessinent les bâtiments.|Assombris un peu ; Une diagonale d’ombre ; Essaie en noir et blanc
+a-echelle|a|Tout petit devant|Un bâtiment et une silhouette minuscule.|Choisis le cadre, puis attends ; De dos ou de loin ; Place la personne dans une zone claire
+a-heures|a|Une façade, sept lumières|Le même bâtiment à sept heures différentes.|Garde le même cadre ; Tôt le matin, midi, heure bleue ; Après la pluie
+a-trois|a|Un lieu en trois photos|L’ensemble, une partie, un détail : trois photos pour chaque lieu.|Une église, un marché, une case ; Trois objectifs, trois distances ; Présente-les côte à côte
 `.trim().split('\n').map(l => { const [id, g, n, d, i, k] = l.split('|'); return { id, g, n, d, i: i.split(' ; '), ...(k ? { k } : {}) }; });

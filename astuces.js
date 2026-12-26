@@ -336,5 +336,86 @@ Le flou du mode Portrait est calculé : il ne prend pas la forme du cache.`,'','
 Film alimentaire froissé autour de l’objectif, centre laissé libre : bords rêveurs.
 Papier de bonbon transparent : couleur. Verre d’eau ou cristal : reflets.
 Protège l’objectif : rien de gras ni de rugueux contre le verre.
-Jamais de filtre maison pour le soleil.`,'','Créatifs']
+Jamais de filtre maison pour le soleil.`,'','Créatifs'],
+
+// Architecture : vérifié le 26 décembre 2026 avec Digital Camera World, iPhone Photography School, le bilan « Patrimoine du XXe siècle » de la DAC Martinique, zananas-martinique.com, service-public.fr (A13842) et cms.law (exception de panorama).
+['archi-1','archi','Des murs bien droits',`Un immeuble qui penche en arrière vient presque toujours d’un iPhone incliné vers le haut.
+Tiens-le bien vertical. Active la grille et le niveau dans Réglages, Appareil photo.
+Recule plutôt que de lever l’iPhone, ou monte de quelques marches.
+Trop de sol en bas ? Mets-y un banc, une flaque ou un passant, ou recadre après.`],
+['archi-2','archi','Redresser une photo après coup',`Dans Photos : Modifier, Recadrer, puis règle la perspective verticale et horizontale.
+Laisse de la place autour du bâtiment à la prise de vue, car le redressement coupe les bords.
+Corrige peu : un haut trop élargi se remarque et perd en netteté.
+Ou fais l’inverse : bascule franchement l’iPhone pour un effet voulu.`],
+['archi-3','archi','Quel objectif choisir',`1x pour une façade entière quand tu as du recul.
+3x de loin : les lignes restent droites, et tu isoles un balcon, un toit ou un motif.
+0,5x dans une rue étroite ou en intérieur : garde l’iPhone parfaitement droit, car il étire les bords.
+Fais la même façade avec les trois et compare.`],
+['archi-4','archi','Symétrie et reflets',`Place-toi exactement au milieu : aligne la porte avec le centre de la grille.
+Vérifie que les deux bords montrent la même chose.
+Après la pluie, pose l’iPhone au ras d’une flaque.
+Une petite chose qui casse la symétrie, comme un vélo ou une personne, rend l’image plus vivante.`],
+['archi-5','archi','Lignes, motifs et détails',`Cherche ce qui se répète : persiennes, balcons, fenêtres, carreaux.
+Remplis tout le cadre avec le motif, sans ciel ni trottoir.
+Fais partir un escalier ou une rampe d’un coin de l’image.
+Raconte un lieu en trois photos : l’ensemble, une partie, un détail.`],
+['archi-6','archi','La bonne lumière sur une façade',`Le matin ou en fin d’après-midi, le soleil de côté dessine les reliefs.
+Regarde vers où la façade est tournée pour choisir ton heure. PhotoPills te donne la direction du soleil.
+Le soleil dur de midi va bien au béton et aux ombres graphiques : assombris un peu.
+Un ciel couvert convient aux couleurs et aux détails.`],
+['archi-7','archi','Bâtiment éclairé à l’heure bleue',`Viens avant le coucher du soleil et choisis ton cadre.
+Le meilleur moment dure peu : les lampes sont allumées et le ciel est encore bleu.
+Trépied, 1x, retardateur de 3 s.
+Baisse l’exposition pour garder du détail dans les fenêtres éclairées.`],
+['archi-8','archi','Intérieurs et escaliers',`Demande si la photo est permise, et si le trépied l’est aussi.
+Place-toi dans un angle ou bien au centre, iPhone à hauteur de poitrine.
+Fenêtres trop blanches : reviens quand il fait moins clair dehors, ou garde-les hors du cadre.
+Dans une cage d’escalier, vise tout droit vers le haut ou vers le bas.`],
+['archi-9','archi','Montrer la taille',`Attends que quelqu’un passe : une silhouette donne tout de suite l’échelle.
+Place la personne petite, dans une zone claire et simple.
+Prends plusieurs photos pendant qu’elle traverse.
+De dos ou de loin, elle reste anonyme.`],
+['archi-10','archi','Filtres et pose longue',`CPL : tourne-le pour enlever les reflets d’une vitre, ou garde-les s’ils sont beaux.
+ND et trépied : avec une pose de plusieurs secondes, les passants s’effacent et les nuages filent.
+Les voitures la nuit deviennent des traînées de lumière devant la façade.
+Vois aussi Filtres dans les guides.`],
+['archi-11','archi','Cases et maisons créoles',`Persiennes, frises de bois, toits de tôle, galeries : photographie-les de face, bien droit, puis de près.
+La lumière de côté fait ressortir les lames et les ombres.
+Cherche les couleurs opposées : volet vert et mur rouge, mur orange et ciel bleu.
+Reste dans la rue et demande avant de photographier une maison habitée de près.`],
+['archi-12','archi','Où aller en Martinique',`Fort-de-France, architecture de métal : bibliothèque Schoelcher et cathédrale Saint-Louis, d’Henri Picq, fin du XIXe siècle.
+Fort-de-France, années 1930 à 1960 : La Nationale (1938), la Maison des syndicats (1948), l’immeuble Antilles (1955-1958), le lycée de Bellevue (1958-1970).
+Ducos : château Aubéry (vers 1928). Saint-Pierre : hôtel de ville (1934). Fonds-Saint-Denis : observatoire du Morne des Cadets (1935).
+Le François : maison principale de l’habitation Clément. Case-Pilote et Le Carbet : églises du XVIIIe siècle.
+Certains lieux sont privés, fermés ou en travaux : photographie depuis la rue et vérifie avant de te déplacer.`],
+['archi-13','archi','Ai-je le droit de publier ?',`Photographier un bâtiment depuis la rue pour toi ne pose en général pas de problème.
+Un bâtiment récent peut être protégé par le droit de son architecte. Un particulier peut publier la photo d’une œuvre placée en permanence sur la voie publique, sans usage commercial.
+Attention aux réseaux sociaux : service-public.fr les cite parmi les sites avec publicité, où cette exception ne suffit pas.
+Pour vendre une photo, demande l’accord de l’architecte. C’est un repère, pas un avis juridique.`],
+
+// Couleurs : vérifié le 26 décembre 2026 avec PetaPixel et PHLEARN.
+['couleur-1','couleurs','Les couleurs complémentaires',`Ce sont deux couleurs face à face sur la roue. Côte à côte, chacune paraît plus vive.
+Les trois paires à retenir : bleu et orange, rouge et vert, jaune et violet.
+Sers-t’en pour détacher ton sujet du fond.
+Déplace le point sur la roue pour trouver la couleur opposée, puis essaie les autres accords.`,''],
+['couleur-2','couleurs','Bien les doser',`Évite moitié-moitié : les deux couleurs se battent et on ne sait plus quoi regarder.
+Laisse une couleur prendre environ 70 à 90 % de l’image, et l’autre faire une petite touche.
+Trouve d’abord le grand fond, puis attends ou ajoute la petite tache opposée.
+Si tout est très vif, adoucis une des deux.`,''],
+['couleur-3','couleurs','Les trouver dans la lumière',`Au lever et au coucher du soleil : lumière dorée d’un côté, ombres bleues de l’autre.
+À l’heure bleue : lampes orangées sur ciel bleu.
+Verrouille la balance des blancs, sinon l’iPhone peut effacer ce contraste. Dans Blackmagic Camera, règle-la à la main.
+Avec une lampe LED de couleur : visage orangé, fond bleu.`,''],
+['couleur-4','couleurs','Habiller un portrait',`Choisis un vêtement opposé au fond : robe jaune devant un mur violet, foulard orange devant la mer.
+Un seul accessoire suffit souvent.
+Le rouge et le vert très vifs font vite penser à Noël : prends un rouge brique ou un vert sombre.
+Un mur très coloré peut teinter la peau : éloigne un peu la personne.`,''],
+['couleur-5','couleurs','En retouche, les paires changent',`La roue Peinture sert pour choisir un décor ou un vêtement.
+La roue Écran sert pour la retouche, car un écran mélange de la lumière : les opposés sont rouge et cyan, vert et magenta, bleu et jaune.
+Pour une ambiance de cinéma : ombres un peu bleu-vert, lumières un peu orangées.
+Regarde la peau en premier : si elle devient orange, reviens en arrière.`,''],
+['couleur-6','couleurs','D’autres accords',`Couleurs voisines, comme bleu, bleu-vert et vert : ambiance calme.
+Trois couleurs à égale distance, comme rouge, jaune et bleu : image joyeuse, à garder simple.
+Une couleur et les deux voisines de son opposée : contraste plus doux.
+Une seule couleur du clair au foncé : très graphique, parfait pour une façade.`,'']
 ].map(a => ({ id: a[0], g: a[1], s: a[2], r: a[3], i: a[4] ?? 'iPhone 13 Pro', k: a[5], t: 0 }));
