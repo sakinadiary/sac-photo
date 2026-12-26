@@ -389,7 +389,7 @@ const STEPS=[['afaire','À suivre'],['encours','En cours'],['fini','Terminées']
 const LIEUX=[['ville','En ville'],['rando','Randonnée'],['plage','Plage ou bateau'],['nage','Dans l’eau'],['pluie','Risque de pluie'],['voyage','Voyage']];
 const cleanBag=b=>({v:Number(b?.v)>0?Number(b.v):null,t:b?.t?1:0,s:LIEUX.map(l=>l[0]).filter(k=>Array.isArray(b?.s)&&b.s.includes(k))});
 // Place prise par un objet, en litres : une estimation par type, pour écarter les sacs trop petits.
-const PLACE={objectif:.5,lumiere:.8,micro:.4,stab:1,eau:1,optique:4,livre:1,appli:0,tel:.4,autre:.5},isTripod=x=>/trepied/.test(norm(x.n));
+const PLACE={objectif:.5,lumiere:.8,micro:.4,stab:1,eau:1,optique:4,livre:1,appli:0,tel:.4,autre:.5},isTripod=x=>/trepied/.test(norm(x.n)),isBig=x=>['lumiere','stab'].includes(x.c)&&/\bpieds?\b|anneau|barre led|\bfonds?\b/.test(norm(x.n));
 const kinds=l=>l==='cours'?STEPS:CATS;
 const gname=k=>GENRES.find(g=>g[0]===k)?.[1]||k;
 // Un usage maison est rangé sous son nom ; il existe tant qu'un objet l'utilise.
@@ -510,7 +510,7 @@ function viewHome(){
   `<h2>En ${MOIS[now-1]} en Martinique</h2><ul>${saison.map(x=>row('data-go="cal"',calPic(x),x.n,'')).join('')}</ul>`}
 // Classe les sacs disponibles : d'abord les situations choisies, puis le trépied et la place, et le plus petit qui suffit.
 const rankBags=chosen=>{
-  const need=chosen.reduce((s,x)=>s+(isTripod(x)?0:PLACE[x.c]??.5),0),tri=chosen.some(isTripod);
+  const need=chosen.reduce((s,x)=>s+(isTripod(x)||isBig(x)?0:PLACE[x.c]??.5),0),tri=chosen.some(isTripod);
   return items.filter(x=>x.l==='sac'&&x.c==='sacs'&&!x.lent).map(x=>{const b=cleanBag(x.bag),ok=pack.s.filter(k=>b.s.includes(k)),miss=pack.s.filter(k=>!b.s.includes(k)),small=b.v!=null&&need>b.v*.8,noTri=tri&&!b.t;
     let n=ok.length*4-miss.length*3-(small?8:0)-(noTri?3:0)-(b.v??15)*.05;if(miss.includes('nage')||(!pack.s.includes('nage')&&b.s.length===1&&b.s[0]==='nage'))n-=20;
     return {x,b,ok,miss,small,noTri,n}}).sort((a,b)=>b.n-a.n)};
@@ -522,6 +522,7 @@ const viewBags=chosen=>{
   const mine=all.find(r=>r.x.id===pack.b),ask=!pack.s.length&&!chosen.length,top=ask||mine===all[0]?null:all[0],rest=all.filter(r=>r!==mine&&r!==top);
   return `<h2>Quel sac prendre ?</h2><div class="chips">${LIEUX.map(([k,n])=>`<label><input type="checkbox" data-lieu="${k}"${pack.s.includes(k)?' checked':''}><span>${n}</span></label>`).join('')}</div>`+
     (ask&&!mine?'<p class="lead" style="margin-top:10px">Choisis où tu vas, ou coche ton matériel.</p>':(mine?`<h3>Ton choix</h3><ul>${card(mine)}</ul>`:'')+(top?`<h3>${top.miss.length||top.small?'Le plus proche, sans être idéal':'Sac conseillé'}</h3><ul>${card(top)}</ul>`:''))+
+    (chosen.some(isBig)?`<p class="lead" style="margin-top:10px">Trop grand pour tes sacs, à porter à part : ${chosen.filter(isBig).map(x=>esc(x.n)).join(', ')}.</p>`:'')+
     (pack.s.includes('nage')?'<p class="danger">Une bouée de nage ou un sac étanche n’est pas un équipement de sauvetage. Garde l’iPhone dans sa propre pochette étanche.</p>':'')+
     (rest.length?`<details class="cal"><summary><span>Mes autres sacs (${rest.length})</span></summary><ul>${rest.map(card).join('')}</ul></details>`:'')};
 function viewPrep(){
