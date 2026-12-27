@@ -168,19 +168,59 @@ Verrouille la mise au point sur la fleur.`],
 ['macro-1','macro','Fleur ou insecte de tout près',`L’iPhone passe en macro tout seul, jusqu’à environ 2 cm du sujet.
 Avance et recule doucement jusqu’à la netteté, puis déclenche.
 Prends plusieurs photos : à cette distance, le moindre mouvement compte.
-Attention à l’ombre de l’iPhone.`],
+Attention à l’ombre de l’iPhone.`,'iPhone 13 Pro','Les bases'],
 ['macro-2','macro','Garder la main sur la macro',`Active le contrôle de la macro dans Réglages, Appareil photo.
 Touche la fleur à l’écran pour l’activer ou la couper.
 Pour garder ton choix, active-le aussi dans Conserver les réglages.
-Coupe-la si le 1x suffit : il est plus lumineux.`],
+Coupe-la si le 1x suffit : il est plus lumineux.`,'iPhone 13 Pro','Les bases'],
 ['macro-3','macro','Vent ou insecte qui bouge',`Sors tôt : l’air est calme et les insectes bougent moins.
 Tiens la tige entre deux doigts, hors du cadre.
 Prends une rafale et garde l’image la plus nette.
-Ajoute une petite lumière de côté pour figer le mouvement.`],
+Ajoute une petite lumière de côté pour figer le mouvement.`,'iPhone 13 Pro','Les bases'],
 ['macro-4','macro','Gouttes et textures',`Éclaire de côté ou par-derrière pour faire briller les gouttes.
 Place l’iPhone parallèle au sujet pour garder toute la surface nette.
 Baisse un peu l’exposition si les reflets sont blancs.
-Un brumisateur imite très bien la rosée.`],
+Un brumisateur imite très bien la rosée.`,'iPhone 13 Pro','Les bases'],
+
+// Style « macro sur fond sombre » : pas à pas écrit d'après des images d'exemple. Les valeurs de Lightroom sont des points de départ.
+['macro-5','macro','1. À quoi on reconnaît ce style',`Un seul animal, éclairé, devant un fond presque noir ou vert olive très sombre.
+Des couleurs chaudes et vives sur lui, des verts éteints, des ombres un peu bleutées.
+L’œil parfaitement net. Le reste peut être flou.
+Un cadrage serré, à sa hauteur, de profil ou bien en face.`,'','Style : macro sur fond sombre'],
+['macro-6','macro','2. Trouver un fond qui devient noir',`Le fond noir se fait à la prise de vue, plus que dans la retouche.
+Cherche un sujet au bord d’une feuille ou d’une branche, avec le vide derrière lui : au moins 50 cm, plus si possible.
+Place-toi pour voir derrière lui un sous-bois ou un coin d’ombre, jamais le ciel.
+Pour un fond vert olive, garde la même distance, mais devant des feuilles un peu éclairées.
+Meilleurs moments : à l’ombre, tôt le matin ou en fin de journée.`,'','Style : macro sur fond sombre'],
+['macro-7','macro','3. Éclairer seulement le sujet',`Mets une petite lumière continue de côté, un peu au-dessus, à 20 ou 30 cm du sujet. Elle ne doit pas toucher le fond.
+Adoucis-la avec un diffuseur, un mouchoir en papier ou une feuille blanche, sans rien coller sur une lampe qui chauffe.
+De l’autre côté, un réflecteur ou un carton blanc éclaircit les ombres.
+Rapproche la lumière et baisse sa puissance : le sujet reste clair et le fond s’assombrit.
+Sans lampe : un sujet dans un rayon de soleil doux, devant une zone à l’ombre.`,'','Style : macro sur fond sombre'],
+['macro-8','macro','4. Régler l’iPhone',`Avec une lentille macro clipsée : pose-la sur le 1x et coupe le contrôle de la macro, sinon l’iPhone change d’objectif.
+Sans lentille : le mode macro suffit pour une grenouille ou un lézard, moins pour une fourmi.
+Maintiens le doigt sur l’œil pour verrouiller, puis glisse vers le bas jusqu’à ce que le fond soit sombre. Le sujet doit garder ses détails.
+Prends en ProRAW si tu peux : les ombres se retouchent mieux.
+Si l’iPhone éclaircit toujours le fond, passe dans Reeflex : ISO bas, vitesse de 1/125 s ou plus, réglés à la main.
+Avance et recule de quelques millimètres en rafale, puis garde l’image où l’œil est net.`,'iPhone 13 Pro','Style : macro sur fond sombre'],
+['macro-9','macro','5. Retoucher dans Lightroom',`Lumière : Exposition vers -0,30, Hautes lumières -30, Ombres -20, Noirs -25.
+Masque Arrière-plan : Exposition de -1 à -2, Saturation -30, Clarté -20. Vérifie les pattes, les antennes et les poils : corrige le bord au pinceau.
+Masque Sujet : Exposition +0,30, Texture +20, Clarté +10.
+Mélange des couleurs : verts moins saturés (-40) et plus sombres (-20), oranges et jaunes un peu plus clairs (+10).
+Étalonnage des couleurs (Color Grading) : un peu de bleu dans les ombres, un peu d’orange dans les hautes lumières. 10 suffit.
+Un petit dégradé radial sur l’œil : Exposition +0,20 et Netteté +20. Termine par un léger vignetage, vers -15.
+Ce sont des points de départ : ajuste à l’œil.`,'Lightroom sur iPhone','Style : macro sur fond sombre'],
+['macro-10','macro','6. Garder le style pour les suivantes',`Quand une photo te plaît, enregistre ses réglages comme paramètre prédéfini, par exemple « Macro sombre ».
+Applique-le aux autres, puis reprends l’exposition et les masques : ils changent d’une photo à l’autre.
+Garde un peu de détail dans le noir autour du sujet. Un fond tout noir paraît vite découpé.`,'Lightroom sur iPhone','Style : macro sur fond sombre'],
+['macro-11','macro','Des sujets pour t’entraîner',`Pour apprendre : une fleur, une graine ou une feuille sèche sur une branche. Rien ne bouge et tu peux tout régler.
+Ensuite : un anolis au repos. Le mâle déploie un éventail coloré sous la gorge, idéal sur fond sombre.
+Le soir : une petite grenouille ou un insecte sur une feuille.
+Une sauterelle, un charançon ou une araignée sur sa toile donnent de beaux portraits de face.`,'','Style : macro sur fond sombre'],
+['macro-12','macro','Sans déranger l’animal',`Ne le touche pas et ne le déplace pas pour la photo. Beaucoup d’espèces sont protégées, et la peau des grenouilles est très fragile.
+La nuit, garde une lumière faible, quelques minutes au plus, puis éteins et laisse-le partir.
+S’il se cache, se fige ou s’enfuit, arrête là.
+N’arrache pas de feuilles pour dégager le fond : change plutôt d’angle.`,'','Style : macro sur fond sombre'],
 
 // Vidéo : vérifié le 26 décembre 2026 avec les pages Blackmagic Camera (caractéristiques, App Store, version 3.6), la fiche iPhone 13 Pro d'Apple et worldstandards.eu (50 Hz en Martinique).
 // Les forces de filtre ND sont calculées pour l'objectif 1x (f/1,5) avec une sensibilité proche du minimum.
@@ -927,7 +967,10 @@ const SCHEMAS = (() => {
   const tiers = trait('M53.3 0V100M106.7 0V100M0 33.3H160M0 66.7H160', 1);
   const palmier = (x, y) => `<g transform="translate(${x} ${y})" fill="none" stroke="${nuit}" stroke-width="4" stroke-linecap="round"><path d="M0 0Q4 -20 0 -38M0 -38Q-12 -46 -20 -34M0 -38Q12 -46 20 -34M0 -38Q-8 -52 -16 -50M0 -38Q8 -52 16 -50"/></g>`;
   const deux = (g, d) => `<svg x="0" width="78" height="100" viewBox="0 0 78 100">${g}</svg><svg x="82" width="78" height="100" viewBox="0 0 78 100">${d}</svg>`;
+  const bete = (x, y) => `<path d="M${x - 40} ${y + 12}Q${x} ${y - 2} ${x + 34} ${y + 9}L${x + 34} ${y + 13}Q${x} ${y + 4} ${x - 40} ${y + 16}Z" fill="#4f7a3a"/><path d="M${x - 16} ${y + 5}Q${x - 14} ${y - 12} ${x} ${y - 13}Q${x + 18} ${y - 12} ${x + 18} ${y + 5}Z" fill="#f08a3c"/><circle cx="${x + 9}" cy="${y - 11}" r="5" fill="#f08a3c"/><circle cx="${x + 10}" cy="${y - 11}" r="2.6" fill="#1b1b1b"/>`;
   return {
+    'macro-5': fond('#0d1a1c') + bete(80, 58).replace(/^/, '<g transform="translate(-48 -34) scale(1.6)">') + '</g>',
+    'macro-7': fond('#0d1a1c') + '<path d="M56 14L68 62H100Z" fill="#fff1c9" opacity=".28"/>' + bete(82, 60) + '<rect x="42" y="6" width="26" height="8" rx="3" fill="#fff1c9" transform="rotate(-20 55 10)"/><path d="M126 34L134 66" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="72" y="84" width="22" height="11" rx="3" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="78" cy="89.5" r="2.5" fill="#fff"/>',
     'cadre-1': fond(ciel) + bande(66.7, sable) + perso(106.7, 72, 1.3) + tiers + '<circle cx="106.7" cy="33.3" r="5" fill="none" stroke="#fff" stroke-width="2"/>',
     'cadre-2': fond(ciel) + bande(60, mer) + `<path d="M50 60L80 18L110 60Z" fill="${vif}"/><path d="M50 60L80 98L110 60Z" fill="${vif}" opacity=".45"/>` + pointille('M80 0V100'),
     'cadre-3': fond(ciel) + oiseau(40, 48) + trait('M76 48H140M131 40L140 48L131 56', 2.5),

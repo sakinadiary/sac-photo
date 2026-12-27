@@ -21,7 +21,8 @@ const TERRAIN = [
     t: ['Trouve l’oiseau à l’œil avant de poser l’iPhone.', 'Déclenche avec la télécommande ou le retardateur : rien ne tremble.', 'Oiseau blanc au soleil : assombris jusqu’à revoir les plumes.'], r: 'Ne vise jamais le Soleil avec une longue-vue ou des jumelles.' },
   { id: 'macro', n: 'Macro', g: 'macro', u: 'macro', m: [['Un objectif macro', 'macro'], ['Une petite lumière', '\\bled\\b|lumiere|lampe|lumineu'], ['Un réflecteur', 'reflecteur']], a: [
     ['Appareil photo', 'Un insecte ou une fleur', [['Macro', 'Automatique, jusqu’à 2 cm'], ['Netteté', 'Avance et recule doucement'], ['Déclencheur', 'Rafale'], ['Lumière', 'Baisse un peu si c’est trop clair']]],
-    ['Reeflex', 'Si rien ne bouge', [['Mode', 'Focus Bracketing'], ['Support', 'Trépied obligatoire'], ['Vitesse', 'Aussi rapide que la lumière le permet']]]],
+    ['Reeflex', 'Si rien ne bouge', [['Mode', 'Focus Bracketing'], ['Support', 'Trépied obligatoire'], ['Vitesse', 'Aussi rapide que la lumière le permet']]],
+    ['Appareil photo', 'Sujet clair sur fond sombre', [['Fond', 'À l’ombre, à 50 cm ou plus'], ['Lumière', 'Douce, de côté, sur le sujet seul'], ['Netteté', 'Doigt maintenu sur l’œil'], ['Exposition', 'Glisse vers le bas']]]],
     t: ['Choisis un seul sujet et prends dix images en changeant l’angle.', 'Attention à l’ombre de ton iPhone.', 'Agrandis chaque photo pour vérifier la netteté avant de partir.'], r: 'Ne touche pas un insecte ou une chenille que tu ne connais pas.' },
   { id: 'astro', n: 'Étoiles et Voie lactée', g: 'voielactee', u: 'voielactee', nuit: 1, m: [TREPIED, ['Une lampe rouge', 'frontale|lampe rouge|lampe torche'], CHIFFON, TELECO], a: [
     ['Appareil photo', 'Une photo du ciel', [['Mode Nuit', 'Max, jusqu’à 30 s'], ['Objectif', '1x'], ['Retardateur', '3 ou 10 s'], ['Flash', 'Coupé'], ['Netteté', 'Doigt maintenu sur une étoile brillante']]],
