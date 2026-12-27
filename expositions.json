@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": 2,
- "maj_le": "2026-12-26",
+ "version": 3,
+ "maj_le": "2026-12-27",
  "expositions": [
   {
    "id": "ex-2026-pilier-absence",
@@ -702,6 +702,18 @@
    "commune": "Toute l’île",
    "lien": "https://www.madinin-art.net/cat/art-plastic/",
    "note": "Articles et critiques sur les arts plastiques."
+  },
+  {
+   "nom": "Parc naturel marin de Martinique",
+   "commune": "Fort-de-France",
+   "lien": "https://www.instagram.com/pnmmartinique/",
+   "note": "Un concours photo en était au vote du public en décembre 2026, les envois semblent donc fermés. Son site est indisponible : suivre Instagram."
+  },
+  {
+   "nom": "Médiathèque du Lamentin",
+   "commune": "Le Lamentin",
+   "lien": "https://oazis.app/en/venue/mediatheque-du-lamentin-le-lamentin",
+   "note": "A montré « Ex(s)istere » en décembre 2026, avec des photos de David Lanista."
   }
  ],
  "appels": [
@@ -850,6 +862,32 @@
    "statut": "a_confirmer",
    "note": "Association nature, pas un club photo. Aucune date de sortie trouvée.",
    "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "gr-eye-piece",
+   "nom": "Eye Piece",
+   "genre": "nature",
+   "commune": "La Trinité",
+   "description": "Ateliers d’astronomie et observations du ciel au télescope, en petit groupe.",
+   "contact": "Instagram @eyepiece02",
+   "lien": "https://www.bizouk.com/events/details/terminez-lannee-la-tete-dans-les-etoiles/136150",
+   "derniere_activite": "2026-12-27",
+   "statut": "confirmee",
+   "note": "Pas un club photo. Utile pour l’astrophoto, à condition de demander avant.",
+   "verifie_le": "2026-12-27"
+  },
+  {
+   "id": "gr-peyi-nord",
+   "nom": "Office de tourisme Péyi Nord Martinique",
+   "genre": "nature",
+   "commune": "Saint-Pierre",
+   "description": "Randonnées, événements et rallye du patrimoine dans le nord de l’île.",
+   "contact": "Instagram @peyinordmartinique, info@tourismenordmartinique.fr",
+   "lien": "https://tourismenordmartinique.fr/randonnees/",
+   "derniere_activite": "2026-12-18",
+   "statut": "a_confirmer",
+   "note": "Pas un club photo. Aucune date de rando trouvée pour 2027 : demander le programme.",
+   "verifie_le": "2026-12-27"
   }
  ],
  "recherches": [
@@ -862,6 +900,21 @@
   "#ig_martinique"
  ],
  "ateliers": [
+  {
+   "id": "at-2026-eye-piece-30-decembre",
+   "titre": "Terminez l’année la tête dans les étoiles",
+   "genre": "atelier",
+   "debut": "2026-12-30",
+   "fin": "2026-12-30",
+   "lieu": "Pran Lavol",
+   "commune": "La Trinité",
+   "tarif": "20 €, plus 0,99 € de frais ; 7 € de 7 à 15 ans",
+   "description": "Observation du ciel au télescope avec Eye Piece, de 20 h à 21 h 30, dans un champ de canne. Saturne, Jupiter, nébuleuse d’Orion et constellations.",
+   "lien": "https://www.bizouk.com/events/details/terminez-lannee-la-tete-dans-les-etoiles/136150",
+   "note": "Une seule place adulte restait le 27 décembre. Pas de séance photo annoncée : demander avant de venir photographier. Même soir que les Boucans de la Baie.",
+   "statut": "confirmee",
+   "verifie_le": "2026-12-27"
+  },
   {
    "id": "at-2027-lomography",
    "titre": "L’expérience Lomography",
