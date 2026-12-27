@@ -16,6 +16,8 @@ Photos des espèces : publiées sur iNaturalist sous licence CC0, CC BY ou CC BY
 
 L'inventaire du street art est dans `rue.js` (liens vers les sources, aucune photo copiée). Ses `id` ne changent jamais non plus.
 
+Les images d'exemple des astuces sont dans `exemples.js` et `exemples/`, avec leur auteur et leur licence. Les « avant, après » sont retouchés à partir des photos d'espèces, sous la même licence.
+
 Les défis d'une semaine sont dans `defis.js`, avec des `id` qui ne changent jamais.
 
 Les photos ajoutées dans l'appli restent dans l'IndexedDB de l'appareil (`sac-photo-photos`) et ne sortent que par le fichier de sauvegarde.

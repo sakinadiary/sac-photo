@@ -59,7 +59,7 @@ details[open]>summary::after{rotate:225deg;translate:0 3px}
 .tip{padding:0 0 14px}.tip p{margin:0 0 10px;padding-left:18px;position:relative;overflow-wrap:anywhere}
 .tip p::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--hot)}
 .quoi{display:block;font-weight:600;margin:4px 0 12px}.quoi select{margin-top:6px}.ciel div+div{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.ciel b small{display:block;color:var(--hot);margin:0;font-weight:600}.ciel button{color:var(--hot);font-weight:600;padding:0}#list h3{scroll-margin-top:12px}
-.schema{display:block;width:100%;max-width:340px;border-radius:14px;margin:0 0 14px}.ciel{background:var(--field);border-radius:16px;padding:14px 16px;margin:4px 0 8px}.ciel p{margin:4px 0 0}
+.ex{margin:0 0 14px;max-width:420px}.ex img{display:block;width:100%;height:auto;border-radius:14px;background:var(--field)}.ex figcaption{margin-top:6px;color:var(--soft)}.ex small{display:block;margin-top:2px}.ex a{color:inherit}.schema{display:block;width:100%;max-width:340px;border-radius:14px;margin:0 0 14px}.ciel{background:var(--field);border-radius:16px;padding:14px 16px;margin:4px 0 8px}.ciel p{margin:4px 0 0}
 .tip small{display:block;color:var(--soft);font-size:15px;margin-bottom:10px}
 .empty{padding:34px 0;max-width:34em}.empty h2{font-size:26px;margin:0 0 8px}.empty p{margin:0 0 18px;color:var(--soft)}
 .big{background:var(--hotbg);color:#fff;border-radius:26px;min-height:52px;padding:0 24px;font-weight:700;font-size:18px}
@@ -392,6 +392,7 @@ fieldset{border:0;margin:0;padding:0}
 <script src="sortie.js"></script>
 <script src="favoris.js"></script>
 <script src="inspirations.js"></script>
+<script src="exemples.js"></script>
 <script src="expos.js"></script>
 <script>
 const $=i=>document.getElementById(i);
@@ -805,7 +806,7 @@ function draw(){
   $('sum').hidden=!all.length;
   $('sum').innerHTML=`<span>${seen.length} ${isG?'astuce':tab==='cours'?'formation':tab==='inspi'?'inspiration':'élément'}${seen.length>1?'s':''}${genre?' pour '+esc(gname(genre)):catOn?' dans '+esc(cats().find(c=>c[0]===catOn)[1]):''}${tab!=='sac'&&total?', '+esc(euro(total)):''}${out?`, dont ${out} prêté${out>1?'s':''}`:''}</span>${filtered?'<button id="reset">Tout voir</button>':''}`;
   if(isG){
-    const card=(x,k)=>`<details ${pli('a-'+x.id,!!q&&seen.length<=3)}><summary><span>${esc(x.s)}${etoile('a:'+x.id)}</span></summary><div class="tip">${SCHEMAS[x.id]?`<svg class="schema" viewBox="0 0 160 100" aria-hidden="true">${SCHEMAS[x.id]}</svg>`:''}${x.r.split('\n').filter(l=>l.trim()).map(l=>`<p>${esc(l.replace(/ (?=[:?!%])/g,'\u00a0'))}</p>`).join('')}<small>${[x.i&&'Pour '+esc(x.i),x.t?(isBase(x.id)?'modifiée':'notée')+' le '+esc(stamp(x.t)):''].filter(Boolean).join(', ')}</small><div class="acts" style="padding:0">${boutonFav('a:'+x.id)}<button data-tip="${esc(x.id)}">Modifier</button></div></div></details>`,part=x=>ASTUCES.find(a=>a.id===x.id)?.k||(ASTUCES.some(a=>a.g===x.g[0]&&a.k)?'Mes ajouts':'');
+    const card=(x,k)=>`<details ${pli('a-'+x.id,!!q&&seen.length<=3)}><summary><span>${esc(x.s)}${etoile('a:'+x.id)}</span></summary><div class="tip">${exemple(x.id)}${SCHEMAS[x.id]?`<svg class="schema" viewBox="0 0 160 100" aria-hidden="true">${SCHEMAS[x.id]}</svg>`:''}${x.r.split('\n').filter(l=>l.trim()).map(l=>`<p>${esc(l.replace(/ (?=[:?!%])/g,'\u00a0'))}</p>`).join('')}<small>${[x.i&&'Pour '+esc(x.i),x.t?(isBase(x.id)?'modifiée':'notée')+' le '+esc(stamp(x.t)):''].filter(Boolean).join(', ')}</small><div class="acts" style="padding:0">${boutonFav('a:'+x.id)}<button data-tip="${esc(x.id)}">Modifier</button></div></div></details>`,part=x=>ASTUCES.find(a=>a.id===x.id)?.k||(ASTUCES.some(a=>a.g===x.g[0]&&a.k)?'Mes ajouts':'');
     $('list').innerHTML=[...GENRES.map(g=>g[0]),...own()].map(k=>{const r=seen.filter(x=>x.g[0]===k);const corps=()=>`${k==='couleurs'&&!q?(genre===k?wheel():'<button class="big draw" data-wheel>Ouvrir la roue des couleurs</button>'):''}${k==='voielactee'&&genre===k&&!q?ciel():''}${k==='applis'&&genre===k&&!q?choisir():''}${k==='son'&&genre===k&&!q?capter():''}${[...new Set(r.map(part))].map(p=>(p?`<h3 id="p-${norm(p).replace(/\W+/g,'-')}">${p}</h3>`:'')+r.filter(x=>part(x)===p).map(x=>card(x,k)).join('')).join('')}`;return !r.length?'':genre===k?`<h2>${esc(gname(k))}</h2>`+corps():groupe(gname(k),r,corps(),seen)}).join('')||'<div class="empty"><h2>Rien ici</h2><p>Aucune astuce ne correspond. Touche + pour en écrire une.</p></div>';return}
   if(!all.length){const [h,t,b]={sac:['Commence par ton iPhone','Puis ajoute tes objectifs, micros, lumières, trépieds et applis. Tu pourras les retrouver par usage.','Ajouter du matériel'],envie:['Qu’est-ce qui te fait envie ?','Ajoute un objet avec son lien et son prix. Une fois acheté, il passe dans ton matériel d’un geste.','Ajouter une envie'],cours:['Qu’aimerais-tu apprendre ?','Garde ici les cours, ateliers et comptes à suivre, avec leur lien et ton avancement.','Ajouter une formation'],inspi:['Qui t’inspire ?','Garde ici les comptes que tu aimes, rangés par catégorie : photo, nature, exploration… Ajoute le lien de leur page et ce qui te plaît chez eux.','Ajouter une inspiration']}[tab];
     $('list').innerHTML=`<div class="empty"><h2>${h}</h2><p>${t}</p><button class="big" data-new>${b}</button></div>`;return}
@@ -1071,9 +1072,9 @@ const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({tab,genre,id:cur,form:$('edit').open?read():null,lid:lending,lend:$('lend').open?readLend():null,tid:tcur,tip:$('tip').open?readTip():null}));
 hot?.ready?hot.ready(start):start(hot?.data);
 if('serviceWorker'in navigator&&!window.claude&&location.protocol.startsWith('http')){const had=navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!document.querySelector('dialog[open]'))location.reload()});navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});keepPics()}
-// Les photos des espèces ont leur propre réserve : une mise à jour ne télécharge que celles qui manquent.
+// Les photos des espèces et des astuces ont leur propre réserve : une mise à jour ne télécharge que celles qui manquent.
 async function keepPics(){
-  try{const c=await caches.open(PICS),have=new Set((await c.keys()).map(r=>new URL(r.url).pathname.split('/').pop())),need=ESPECES.filter(e=>e.p&&!have.has(e.id+'.webp')).map(e=>pic(e.id)),total=need.length;let bad=0;
+  try{const c=await caches.open(PICS),have=new Set((await c.keys()).map(r=>new URL(r.url).pathname.split('/').slice(-2).join('/'))),need=[...new Set([...ESPECES.filter(e=>e.p).map(e=>pic(e.id)),...Object.keys(EXEMPLES).map(imageEx)])].filter(u=>!have.has(u)),total=need.length;let bad=0;
     const show=()=>{const t=need.length||busy?`Photos gardées pour le hors ligne : ${total-need.length-busy} sur ${total}. Laisse l’appli ouverte.`:bad?`${n1(bad,'photo')} pas encore gardée${bad>1?'s':''} pour le hors ligne. Rouvre l’appli avec du réseau.`:'';if(t!==pics){pics=t;const p=document.querySelector('#list>.names');if(tab==='nature'){if(p&&t)p.textContent=t;else if(!document.querySelector('dialog[open]'))draw()}}};
     let busy=0;if(!total)return;
     await Promise.all(Array.from({length:6},async()=>{while(need.length){const u=need.shift();busy++;try{const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}catch{bad++}busy--;show()}}));show()}catch{}}

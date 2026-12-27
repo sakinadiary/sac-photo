@@ -1,8 +1,8 @@
 // Garde l'appli entière sur l'iPhone. Changer VERSION à chaque mise à jour.
-const VERSION = 'sac-photo-37';
-// Les photos des espèces sont mises ici par la page, une seule fois.
+const VERSION = 'sac-photo-38';
+// Les photos des espèces et des astuces sont mises ici par la page, une seule fois.
 const PICS = 'sac-photo-images';
-const FILES = ['./', 'index.html', 'astuces.js', 'especes.js', 'rue.js', 'lieux.js', 'defis.js', 'calendrier.js', 'programme.js', 'plus.js', 'expos.js', 'sortie.js', 'favoris.js', 'inspirations.js', 'gabarito.woff2', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
+const FILES = ['./', 'index.html', 'astuces.js', 'especes.js', 'rue.js', 'lieux.js', 'defis.js', 'calendrier.js', 'programme.js', 'plus.js', 'expos.js', 'sortie.js', 'favoris.js', 'inspirations.js', 'exemples.js', 'gabarito.woff2', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', e => e.waitUntil(
   caches.open(VERSION)
@@ -19,7 +19,7 @@ self.addEventListener('activate', e => e.waitUntil(
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return;
   e.respondWith(
-    caches.open(e.request.url.includes('/especes/') ? PICS : VERSION)
+    caches.open(/\/(especes|exemples)\//.test(e.request.url) ? PICS : VERSION)
       .then(c => c.match(e.request.mode === 'navigate' ? './' : e.request, { ignoreSearch: true }))
       .then(r => r || fetch(e.request))
   );
