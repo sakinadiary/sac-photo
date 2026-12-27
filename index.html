@@ -154,6 +154,21 @@ fieldset{border:0;margin:0;padding:0}
 .cal summary .num{display:grid;place-items:center;font-style:normal;font-weight:800;font-size:28px;background:var(--sea);color:#fff}.noimg.ex{align-content:center;text-align:center;line-height:1;background:var(--sea);color:#fff}.ph .noimg.ex{background:var(--sea)}.noimg.ex b,.noimg.ex em{display:block;color:#fff}.item .noimg.ex b,.noimg.ex b{color:#fff;font-size:26px;font-weight:800;line-height:1}.noimg.ex em{font-style:normal;font-size:13px;font-weight:600;margin-top:3px}.cal summary .hotx{color:var(--hot);font-weight:600}.exl{padding:12px 0;border-top:1px solid var(--line)}.exl span{display:block;color:var(--soft);font-size:15px}.exl p{margin:4px 0 0;overflow-wrap:anywhere}.exl a{color:var(--hot)}.plus{color:var(--hot);font-weight:600;padding:0}.fait{flex:none;padding:0 18px;border-radius:22px;background:var(--field);font-weight:600}.ou{display:flex;gap:12px;align-items:center;justify-content:space-between}.ou p{margin:6px 0;color:var(--soft)}.ou button{flex:none;color:var(--hot);font-weight:600;padding:0}.item strong{color:var(--ink)}p.soft{color:var(--soft);font-size:15px}#seg3 button{padding:0 4px;font-size:16px}@media(max-width:380px){#seg3 button{font-size:14px}}
 #toast{position:fixed;left:50%;translate:-50%;bottom:calc(152px + var(--b));width:max-content;max-width:calc(100% - 32px);background:#0a2b2e;color:#fff;border:1px solid #3d6b6b;border-radius:16px;padding:6px 8px 6px 18px;display:flex;align-items:center;gap:10px;z-index:3}
 #toast button{color:#ff9db0;font-weight:700;padding:0 10px}
+.partir{display:block;width:100%;margin:18px 0 0;padding:16px 18px;border-radius:18px;background:var(--sea);color:#fff;text-align:left}.partir b{display:block;font-size:21px;font-weight:800}.partir span{font-size:16px}
+#sortie{--line:var(--c);--g:#0b1416;--c:#17262a;--t:#f3f7f6;--d:#b3c4c3;--p:#ff9db0;--b1:#ff9db0;--b2:#2a0a12;color-scheme:dark;width:100%;height:100dvh;max-height:none;border-radius:0;background:var(--g);color:var(--t);font-size:20px}
+#sortie.rouge{--g:#000;--c:#1c0000;--t:#ff4a3d;--d:#d0392e;--p:#ff4a3d;--b1:#5c0d08;--b2:#ff6a5e}
+#s-corps{max-width:640px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) var(--r) calc(24px + var(--b)) var(--l)}
+.shead{display:flex;align-items:center;gap:12px}.shead h2{flex:1;font-size:28px;line-height:1.15}.shead button{flex:none;width:52px;height:52px;font-size:34px;line-height:1;border-radius:50%;background:var(--c)}
+#sortie h3{font-size:18px;color:var(--p);margin:26px 0 8px}#sortie ul,#sortie ol{list-style:none;margin:0;padding:0}#sortie li{border:0;padding:0}
+#sortie .info{margin:12px 0 0;color:var(--d);font-size:18px}#sortie .info b{color:var(--t)}
+.types button{display:block;width:100%;min-height:62px;text-align:left;border-bottom:1px solid var(--c);padding:10px 0}.types b{font-size:21px}.types span{display:block;color:var(--p);font-size:17px}
+.ssac summary{display:flex;align-items:center;min-height:52px;list-style:none;margin-top:14px;cursor:pointer}.ssac summary::-webkit-details-marker{display:none}.ssac summary h3{flex:1;margin:0!important}.ssac summary span{color:var(--d);font-size:17px}.ssac summary::after{content:"";width:10px;height:10px;margin:0 4px 4px 14px;border:solid var(--d);border-width:0 2.5px 2.5px 0;rotate:45deg}.ssac[open] summary::after{rotate:225deg;margin-bottom:-4px}
+#sortie .pk{display:flex;gap:14px;align-items:center;width:100%;min-height:54px;text-align:left}#sortie .pk small{display:block;color:var(--d);font-size:16px}#sortie .ck{border-color:var(--d)}#sortie .pk[aria-pressed=true] .ck{background:var(--b1);border-color:var(--b1)}#sortie .pk[aria-pressed=true] .ck::after{border-color:var(--b2)}#sortie .pk[aria-pressed=true]>span{color:var(--d)}
+.sapps{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sapps button{padding:10px 14px;border-radius:14px;background:var(--c);text-align:left;min-height:70px}.sapps b,.sapps span{display:block}.sapps span{font-size:16px;color:var(--d);line-height:1.25}.sapps [aria-pressed=true]{background:var(--b1);color:var(--b2)}.sapps [aria-pressed=true] span{color:inherit}.sapps button:last-child:nth-child(odd){grid-column:1/-1}#sortie .seul{margin:0;font-size:24px}
+#sortie dl{margin:0}#sortie dl div{padding:10px 0;border-bottom:1px solid var(--c)}#sortie dt{color:var(--d);font-size:17px}#sortie dd{margin:0;font-size:24px;font-weight:700;line-height:1.2}
+#sortie ol{counter-reset:s}#sortie ol li{counter-increment:s;position:relative;padding:0 0 12px 38px;line-height:1.35}#sortie ol li::before{content:counter(s);position:absolute;left:0;font-weight:800;font-size:24px;line-height:1.1;color:var(--p)}
+#sortie .sdanger{margin:8px 0 24px;padding:14px 16px;border-radius:14px;background:var(--c);font-weight:600}#sortie textarea{width:100%;background:var(--c);color:var(--t);border-color:var(--d);font-size:19px}#sortie textarea::placeholder{color:var(--d)}#sortie .big{width:100%;margin-top:16px;background:var(--b1);color:var(--b2)}
+.soutils{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.soutils button{padding:0 16px;border-radius:22px;background:var(--c);font-size:17px;font-weight:600}.soutils [aria-pressed=true]{background:var(--b1);color:var(--b2)}#s-dit{color:var(--d);font-size:17px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -344,6 +359,7 @@ fieldset{border:0;margin:0;padding:0}
 </div></dialog>
 
 <input type="file" id="shoot" accept="image/*" multiple hidden>
+<dialog id="sortie" aria-labelledby="stitre"><div id="s-corps"></div></dialog>
 <dialog id="view" aria-label="Photo"><div><img id="v-img" alt="Ma photo"><div class="end"><button id="v-del">Retirer</button><button id="v-fav"></button><button id="v-close">Fermer</button></div></div></dialog>
 
 <dialog id="backup" aria-labelledby="btitle"><div class="pad">
@@ -366,6 +382,7 @@ fieldset{border:0;margin:0;padding:0}
 <script src="calendrier.js"></script>
 <script src="programme.js"></script>
 <script src="plus.js"></script>
+<script src="sortie.js"></script>
 <script src="expos.js"></script>
 <script>
 const $=i=>document.getElementById(i);
@@ -653,7 +670,7 @@ function drawHome(){
 function viewHome(){
   const now=new Date().getMonth()+1,live=games().filter(x=>step(x)==='encours'),lent=loans().filter(x=>!x.r),saison=CALENDRIER.filter(x=>x.m.includes(now)&&x.m.length<12).slice(0,3),last=lastOuts()[0],fete=spots().map(x=>[x,nextOf(x)]).filter(([x,d])=>d&&d[0]<=45).sort((a,b)=>a[1][0]-b[1][0]).slice(0,2);
   return (due()?`<div class="note"><p><b>${extra.sv?'Ta dernière sauvegarde date du '+esc(stamp(extra.sv)):'Pense à faire une sauvegarde'}</b><br>Tout est gardé seulement sur cet iPhone. Un fichier dans Fichiers te protège s’il est perdu ou changé.</p><div class="acts"><button class="buy" data-backup>Sauvegarder</button><button data-later>Dans une semaine</button></div></div>`:'')+
-  blocIdee()+`<h2>En ce moment</h2><ul>${fete.map(([x,d])=>row(`data-art="${x.id}"`,face(SORTES[0][2],'0 64 80 80'),x.n,`<span>${soonText(d[0])}, ${span2(d[1],d[2])}</span>`)).join('')}${live.map(x=>row(`data-defi="${esc(x.id)}"`,thumb(x.o)?tile(x.o,x.n):face(paint(x),'0 25 80 60'),x.n,`<span>Défi, ${when(x.o.d).replace(/^./,c=>c.toLowerCase())}</span>`)).join('')||row('data-go="defi"',face(KINDS[0][2]),'Choisir un défi','<span>Une idée pour la semaine</span>')}${rappels()}${lent.length?row('data-go="pret"',tile(lent[0].x,lent[0].n),n1(lent.length,'objet')+' prêté'+(lent.length>1?'s':''),`<span>${esc([...new Set(lent.map(x=>x.w))].join(', '))}</span>`):''}${last?row(`data-out="${esc(last.id)}"`,thumb(last)?tile(last,'S'):poster('carnet'),outName(last),outSub(last)):row('data-newout',poster('carnet'),'Noter ma première sortie','<span>Lieu, météo, ce que tu as vu</span>')}</ul>`+
+  sortieHome()+blocIdee()+`<h2>En ce moment</h2><ul>${fete.map(([x,d])=>row(`data-art="${x.id}"`,face(SORTES[0][2],'0 64 80 80'),x.n,`<span>${soonText(d[0])}, ${span2(d[1],d[2])}</span>`)).join('')}${live.map(x=>row(`data-defi="${esc(x.id)}"`,thumb(x.o)?tile(x.o,x.n):face(paint(x),'0 25 80 60'),x.n,`<span>Défi, ${when(x.o.d).replace(/^./,c=>c.toLowerCase())}</span>`)).join('')||row('data-go="defi"',face(KINDS[0][2]),'Choisir un défi','<span>Une idée pour la semaine</span>')}${rappels()}${lent.length?row('data-go="pret"',tile(lent[0].x,lent[0].n),n1(lent.length,'objet')+' prêté'+(lent.length>1?'s':''),`<span>${esc([...new Set(lent.map(x=>x.w))].join(', '))}</span>`):''}${last?row(`data-out="${esc(last.id)}"`,thumb(last)?tile(last,'S'):poster('carnet'),outName(last),outSub(last)):row('data-newout',poster('carnet'),'Noter ma première sortie','<span>Lieu, météo, ce que tu as vu</span>')}</ul>`+
   `<h2>En ${MOIS[now-1]} en Martinique</h2><ul>${saison.map(x=>row('data-go="cal"',calPic(x),x.n,'')).join('')}</ul>`}
 // Classe les sacs disponibles : d'abord les situations choisies, puis le trépied et la place, et le plus petit qui suffit.
 const rankBags=chosen=>{
@@ -726,7 +743,7 @@ $('oform').onsubmit=e=>{e.preventDefault();if(busyPics)return;const n=$('o-n').v
   // Une espèce ou une œuvre ajoutée à la sortie est aussi cochée « vue » dans sa liste.
   let no=obs,na=art,more=0;for(const id of lk.sp){const o=obs.find(i=>i.id===id);if(!o?.v){no=putIn(no,{...(o||{id,ph:0,m:'',pics:[]}),v:1,d,t:Date.now()});more++}}
   for(const id of lk.ar){const o=art.find(i=>i.id===id);if(!o?.v){na=putIn(na,{...(o||{id,m:'',pics:[],e:{}}),v:1,d,t:Date.now()});more++}}
-  $('out').close();$('q').value='';if(tab!=='carnet')go('carnet');commit(items,'Sortie enregistrée'+(more?`, ${more} fiche${more>1?'s':''} cochée${more>1?'s':''}`:''),tips,no,na,jeux,prets,putIn(sorties,x))};
+  finMode();$('out').close();$('q').value='';if(tab!=='carnet')go('carnet');commit(items,'Sortie enregistrée'+(more?`, ${more} fiche${more>1?'s':''} cochée${more>1?'s':''}`:''),tips,no,na,jeux,prets,putIn(sorties,x))};
 $('oclose').onclick=()=>$('out').close();
 $('odel').onclick=()=>{const id=ocur.id;$('out').close();commit(items,'Sortie supprimée',tips,obs,art,jeux,prets,sorties.filter(x=>x.id!==id))};
 const setPack=()=>{keep(PKEY,pack);draw()};
@@ -1037,7 +1054,7 @@ async function addImages(im,extra){
   $('restore').disabled=false;if(!got.size)return berr('Les photos n’ont pas pu être ajoutées, sans doute par manque de place.');
   $('backup').close();commit(list.map(x=>got.has(x.id)&&!x.pics.length?{...x,pics:[got.get(x.id)],t:Date.now()}:x),`${n1(got.size,'photo')} ajoutée${got.size>1?'s':''} à tes objets${news.length?`, dont ${news.length} nouveau${news.length>1?'x':''}`:''}${bad?`, ${bad} en échec`:''}`)}
 
-const start=d=>{initPlus();chargerExpos();load();lireExpos();addArchi();addSon();if(d?.tab){tab=d.tab;genre=d.genre||''}draw();loadPics();if(d?.form)open(d.id,d.form);if(d?.lend)lend(d.lid,d.lend);if(d?.tip)openTip(d.tid,d.tip);if(!ok)toast('Le stockage est bloqué ici : tes listes ne seront pas gardées.')};
+const start=d=>{initPlus();initMode();chargerExpos();load();chargerMode();lireExpos();addArchi();addSon();if(d?.tab){tab=d.tab;genre=d.genre||''}draw();loadPics();if(d?.form)open(d.id,d.form);if(d?.lend)lend(d.lid,d.lend);if(d?.tip)openTip(d.tid,d.tip);if(mode?.vu&&Date.now()-mode.o<432e5&&!document.querySelector('dialog[open]'))ouvrirMode();if(!ok)toast('Le stockage est bloqué ici : tes listes ne seront pas gardées.')};
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({tab,genre,id:cur,form:$('edit').open?read():null,lid:lending,lend:$('lend').open?readLend():null,tid:tcur,tip:$('tip').open?readTip():null}));
 hot?.ready?hot.ready(start):start(hot?.data);

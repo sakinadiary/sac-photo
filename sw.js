@@ -1,8 +1,8 @@
 // Garde l'appli entière sur l'iPhone. Changer VERSION à chaque mise à jour.
-const VERSION = 'sac-photo-30';
+const VERSION = 'sac-photo-31';
 // Les photos des espèces sont mises ici par la page, une seule fois.
 const PICS = 'sac-photo-images';
-const FILES = ['./', 'index.html', 'astuces.js', 'especes.js', 'rue.js', 'lieux.js', 'defis.js', 'calendrier.js', 'programme.js', 'plus.js', 'expos.js', 'gabarito.woff2', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
+const FILES = ['./', 'index.html', 'astuces.js', 'especes.js', 'rue.js', 'lieux.js', 'defis.js', 'calendrier.js', 'programme.js', 'plus.js', 'expos.js', 'sortie.js', 'gabarito.woff2', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', e => e.waitUntil(
   caches.open(VERSION)
