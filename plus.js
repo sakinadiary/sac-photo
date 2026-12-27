@@ -117,7 +117,7 @@ function chercher(q) {
   add('lieu', 'Lieux et fêtes', spots().map(o => ({ o, t: o.n || '', x: [o.c, o.ad, o.qd, o.d, o.i, o.o?.m] })), ul(o => row(`data-art="${esc(o.id)}"`, thumb(o.o) ? tile(o.o, o.n) : face(SORTES.find(g => g[0] === o.z)[2], '0 64 80 80'), o.n || 'Sans nom', `<span>${esc(place(o))}</span>`)));
   add('rue', 'Street art', walls().map(o => ({ o, t: [o.n, o.n2, o.a].join(' '), x: [o.c, o.ad, o.q, o.fe, o.d, o.o?.m] })), ul(o => row(`data-art="${esc(o.id)}"`, thumb(o.o) ? tile(o.o, 'S') : face((ZONES.find(z => z[0] === o.z) || ELSE)[2], '0 40 80 80'), o.n || 'Sans titre connu', `<span>${esc([o.a, place(o)].filter(Boolean).join(', '))}</span>`)));
   add('expo', 'Expositions', toutesExpos().map(o => ({ o, t: [o.n, o.a].join(' '), x: [o.li, o.c, o.d, 'exposition', o.o?.m] })), ul(o => row(`data-expo="${esc(o.id)}"`, carreExpo(o), o.n, `<span>${esc(quandExpo(o))}</span>`)));
-  for (const [k, t] of [['groupes', 'Groupes photo'], ['ateliers', 'Ateliers et cours'], ['concours', 'Concours photo']]) add(k, t, (expos?.[k] || []).map(o => ({ o, t: o.n, x: [o.g, o.c, o.d, o.li, o.th, o.co, t] })), ul(o => row(`data-expo="${esc(o.id)}"`, carreAg[k](o), o.n, `<span>${esc(quandAg[k](o))}</span>`)));
+  for (const [k, t] of [['sorties', 'Randos et sorties'], ['groupes', 'Groupes photo'], ['ateliers', 'Ateliers et cours'], ['concours', 'Concours photo']]) add(k, t, (expos?.[k] || []).map(o => ({ o, t: o.n, x: [o.g, o.c, o.d, o.li, o.th, o.co, o.org, t] })), ul(o => row(`data-expo="${esc(o.id)}"`, carreAg[k](o), o.n, `<span>${esc(quandAg[k](o))}</span>`)));
   add('cal', 'Calendrier', CALENDRIER.map(o => ({ o, t: o.n, x: [o.d] })), ul(o => row(`data-cal="${o.id}"`, calPic(o), o.n, `<span>${o.m.length === 12 ? 'Toute l’année' : esc(moisDits(o.m))}</span>`)));
   add('defi', 'Défis', games().map(o => ({ o, t: o.n, x: [o.d, ...o.i, o.o?.m] })), ul(o => row(`data-defi="${esc(o.id)}"`, face(paint(o), '0 25 80 60'), o.n, `<span>${{ afaire: 'À faire', encours: 'En cours', fini: 'Réussi' }[step(o)]}</span>`)));
   add('out', 'Mon carnet', lastOuts().map(o => ({ o, t: outName(o), x: [o.c, o.m, o.a, ...o.w] })), ul(o => row(`data-out="${esc(o.id)}"`, thumb(o) ? tile(o, 'S') : poster('carnet'), outName(o), outSub(o))));
@@ -187,7 +187,7 @@ const blocIdee = () => {
 const rappels = () => {
   const s = soins().filter(x => etatSoin(x)[0]), t = notesDe('todo').filter(x => !x.v && x.mo.includes(new Date().getMonth() + 1));
   const S = semaines(), w = S.find(x => etapeDe(x) === 'ici') || S.filter(x => etapeDe(x) === 'apres' && x.du <= plusTard(today(), 7)).sort((a, b) => a.du.localeCompare(b.du))[0];
-  return (w ? row('data-go="prog"', poster('prog'), 'Programme : ' + w.n.replace(/^./, c => c.toLowerCase()), `<span>${esc(quandProg(w))}</span>`) : '') + rappelConcours() + rappelExpo() + (t.length ? row('data-go="todo"', poster('todo'), n1(t.length, 'image') + ' à faire ce mois-ci', `<span>${esc(t.slice(0, 2).map(x => x.n).join(', '))}</span>`) : '') + (s.length ? row('data-go="soin"', poster('soin'), 'Entretien à faire', `<span>${esc(s.slice(0, 2).map(x => x.n).join(', '))}${s.length > 2 ? '…' : ''}</span>`) : '')
+  return (w ? row('data-go="prog"', poster('prog'), 'Programme : ' + w.n.replace(/^./, c => c.toLowerCase()), `<span>${esc(quandProg(w))}</span>`) : '') + rappelRando() + rappelConcours() + rappelExpo() + (t.length ? row('data-go="todo"', poster('todo'), n1(t.length, 'image') + ' à faire ce mois-ci', `<span>${esc(t.slice(0, 2).map(x => x.n).join(', '))}</span>`) : '') + (s.length ? row('data-go="soin"', poster('soin'), 'Entretien à faire', `<span>${esc(s.slice(0, 2).map(x => x.n).join(', '))}${s.length > 2 ? '…' : ''}</span>`) : '')
 };
 
 /* Fiche commune aux trois sortes de notes */
@@ -223,7 +223,7 @@ function initPlus() {
 const plusTap = d => {
   const garde = f => { const y = scrollY; f(); draw(); scrollTo(0, y) };
   if (lieuxTap(d) || catsTap(d)) return true;
-  if ('mode' in d) ouvrirMode(d.mode); else if (d.expo) ouvrirExpo(d.expo); else if (d.rubr) { rubr = d.rubr; $('fcat').value = ''; draw(); document.querySelector(`[data-rubr="${rubr}"]`).focus() } else if ('exmaj' in d) { lireExpos(true); toast('Je regarde s’il y a du nouveau') } else if (d.passe) majProg(d.passe, () => ({ st: 'passe' }), 'Passée. Elle t’attend dans « Quand tu veux ».');
+  if ('mode' in d) ouvrirMode(d.mode); else if (d.expo) ouvrirExpo(d.expo); else if (d.rnote) { const x = expos.sorties.find(s => s.id === d.rnote); openOut('', { n: x.n, d: x.du, c: COMMUNES.find(c => nomDe(c) === nomDe(x.c)) || '' }) } else if (d.rubr) { rubr = d.rubr; $('fcat').value = ''; draw(); document.querySelector(`[data-rubr="${rubr}"]`).focus() } else if ('exmaj' in d) { lireExpos(true); toast('Je regarde s’il y a du nouveau') } else if (d.passe) majProg(d.passe, () => ({ st: 'passe' }), 'Passée. Elle t’attend dans « Quand tu veux ».');
   else if (d.reprend) majProg(d.reprend, () => ({ st: '' }), 'Remise à sa date');
   else if (d.decale) majProg(d.decale, () => ({ du: plusTard(semaines().map(s => s.du).sort().at(-1), 7) }), 'Décalée à la fin du programme');
   else if (d.note) openNote(d.note); else if (d.neuf) openNote('', d.neuf); else if (d.fait) { const x = soins().find(s => s.id === d.fait); setNotes(putIn(notes, { ...cleanNotes([x])[0], d: today(), t: Date.now() }), 'Noté pour aujourd’hui') }
