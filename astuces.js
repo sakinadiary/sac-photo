@@ -789,6 +789,19 @@ Si on voit le bord d’un masque, agrandis-le ou adoucis son contour.
 Le contour de l’oiseau brille ? Baisse l’exposition du masque Sujet, ou corrige le bord au pinceau.
 Cache puis réaffiche chaque masque : s’il ne change rien d’utile, enlève-le.
 Si tu n’arrives pas à choisir, commence par l’oiseau, puis par le coin de lumière. Ces deux-là font l’essentiel.`,'Lightroom sur iPhone','Style : la lumière vient d’un coin'],
+// Variante « ciel uni », d'après une autre vidéo d'exemple sans valeurs. L'étape 6 est un ajout : la vidéo ne dit pas d'où vient le vert du fond.
+['ret-17','retouche','5. Variante : oiseau sombre sur un ciel uni',`1. Efface ce qui dérange avec l’outil Supprimer : branches floues, câbles, taches près des bords.
+2. Un grand dégradé radial depuis un coin du haut, jusqu’à l’oiseau. Exposition +1, Température +20, Correction du voile -20.
+3. Un dégradé linéaire en diagonale, depuis le coin opposé en bas. Exposition -1, Ombres -30.
+4. Masque Sujet, en ajoutant la branche au pinceau. Exposition +0,80, Saturation +15, Texture +25.
+5. Un petit dégradé radial sur l’œil. Exposition +0,30, Texture +20.
+6. Pour un fond plus vert : dans le mélange des couleurs, tire la teinte des bleus vers le turquoise.
+Ce sont des points de départ : ajuste à l’œil.`,'Lightroom sur iPhone','Style : la lumière vient d’un coin'],
+['ret-18','retouche','6. Réussir la variante sur ciel uni',`Elle sauve une photo terne : un oiseau presque noir sur un ciel bleu ou gris, sans détail derrière.
+Prends la photo en RAW : on peut éclaircir davantage le plumage avant que le grain se voie.
+Un liseré clair autour de l’oiseau ? Baisse l’exposition du masque Sujet, puis corrige le bord au pinceau.
+Des bandes dans le ciel ? Tes réglages sont trop forts : baisse l’exposition des deux dégradés.
+Choisis le coin où le ciel était déjà un peu plus clair : la lumière paraîtra plus vraie.`,'Lightroom sur iPhone','Style : la lumière vient d’un coin'],
 
 // Orages : weather.gov/safety/lightning-indoors (à l'intérieur), selectra.info (éclairs au smartphone, d'après Météo-France pour la sécurité),
 // xdcam-user.com (vidéo : obturateur le plus lent possible, éclairs coupés), gearspace.com/threads/thunder.1386987 (son : pluie vers -30 dB, micro au sec),

@@ -25,6 +25,7 @@ const EXEMPLES = {
   'ret-13': ['masques-avant-apres', 'Avant, puis après : l’oiseau sort de l’ombre et la lumière vient du coin en haut à gauche.', 'moqueur-savanes'],
   'ret-14': ['e:moqueur-savanes', 'Un bon départ : l’oiseau est net et le feuillage, loin derrière, est sombre et uni.'],
   'ret-15': ['masques-etapes', 'La photo de départ, puis les cinq masques. Le trait blanc montre la zone de chaque masque.', 'moqueur-savanes'],
+  'ret-17': ['ciel-uni-etapes', 'La photo de départ, puis les étapes 2 à 6. Ici, il n’y avait rien à effacer. Le trait blanc montre chaque zone.', 'tourterelle-turque'],
   // Photos de Flickr sous licence CC BY 2.0, trouvées dans Open Images (validation et test).
   'paysage-1': ['paysage-1', 'Verrouillée sur le ciel, l’exposition garde les couleurs. Les pêcheurs deviennent des silhouettes.', ['RonAlmog', 'CC BY 2.0', 'https://www.flickr.com/photos/ronalmog/12570691363', 'Flickr']],
   'paysage-2': ['paysage-2', 'Les empreintes toutes proches donnent de la profondeur et mènent vers la mer.', ['Shubert Ciencia', 'CC BY 2.0', 'https://www.flickr.com/photos/bigberto/1722680391', 'Flickr']],
