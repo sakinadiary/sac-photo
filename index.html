@@ -139,6 +139,7 @@ fieldset{border:0;margin:0;padding:0}
 .item .hotx{color:var(--hot);font-weight:600}
 .note{margin:18px 0 0;padding:14px 16px;border-radius:16px;background:var(--field)}.note p{margin:0 0 10px}.note .acts{padding:0}.note .acts button{background:var(--bg)}.note .acts .buy{background:var(--hotbg)}
 #save.due::after{content:"";display:inline-block;width:10px;height:10px;margin-left:8px;border-radius:50%;background:#ff9db0}
+.cats{display:grid;gap:10px}
 .lead{margin:4px 0 0;color:var(--soft)}
 .et{font-style:normal;color:var(--hot)}.etb{justify-self:start;min-height:44px;padding:0 16px;border-radius:22px;background:var(--field);font-weight:600;font-size:16px}.retour{color:var(--hot);font-weight:600;min-height:44px;padding:0}.quand{margin:8px 0 0}.quand b{display:block}
 .mois{width:100%;border-collapse:collapse;font-size:16px;margin-top:4px}.mois th,.mois td{text-align:left;padding:9px 6px 9px 0;font-weight:400;border-bottom:1px solid var(--line);vertical-align:top}.mois thead th{font-weight:600}.mois .on>*{font-weight:700;color:var(--hot)}
@@ -200,6 +201,7 @@ fieldset{border:0;margin:0;padding:0}
   <label>Nom<input id="f-n" autocomplete="off" enterkeyhint="done" placeholder="Ex. objectif macro à clipser"></label>
   <p class="err" id="err" role="alert" hidden></p>
   <label><span id="f-cl">Type</span><select id="f-c"></select></label>
+  <label id="f-cnl" hidden>Nom de la catégorie<input id="f-cn" maxlength="32" autocomplete="off" enterkeyhint="done" placeholder="Ex. fonds marins"></label>
   <fieldset><legend id="f-gl">Pour quels usages ?</legend><div class="chips" id="f-g"></div>
   <div class="new"><input id="f-new" aria-label="Autre usage" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="Autre usage, ex. sport"><button type="button" id="gadd">Ajouter</button></div></fieldset>
   <label><span id="f-ul">Lien</span><input id="f-u" type="url" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="Colle l’adresse du site"></label>
@@ -389,6 +391,7 @@ fieldset{border:0;margin:0;padding:0}
 <script src="plus.js"></script>
 <script src="sortie.js"></script>
 <script src="favoris.js"></script>
+<script src="inspirations.js"></script>
 <script src="expos.js"></script>
 <script>
 const $=i=>document.getElementById(i);
@@ -523,8 +526,7 @@ const LIEUX=[['ville','En ville'],['rando','Randonnée'],['plage','Plage ou bate
 const cleanBag=b=>({v:Number(b?.v)>0?Number(b.v):null,t:b?.t?1:0,s:LIEUX.map(l=>l[0]).filter(k=>Array.isArray(b?.s)&&b.s.includes(k))});
 // Place prise par un objet, en litres : une estimation par type, pour écarter les sacs trop petits.
 const PLACE={objectif:.5,lumiere:.8,micro:.4,stab:1,eau:1,optique:4,livre:1,appli:0,tel:.4,autre:.5},isTripod=x=>/trepied/.test(norm(x.n)),isBig=x=>['lumiere','stab'].includes(x.c)&&/\bpieds?\b|anneau|barre led|\bfonds?\b/.test(norm(x.n));
-const SOURCES=[['photographe','Photographes'],['compte','Comptes et magazines'],['oeuvre','Livres, expos et films']];
-const kinds=l=>l==='cours'?STEPS:l==='inspi'?SOURCES:CATS;
+const kinds=l=>l==='cours'?STEPS:l==='inspi'?cats():CATS;
 // « @nom » devient l'adresse de la page Instagram.
 const insta=u=>/^@[\w.]{1,30}$/.test(u.trim())?'https://www.instagram.com/'+u.trim().slice(1)+'/':u,isInsta=u=>/^https?:\/\/(www\.)?instagram\.com\//i.test(u);
 const gname=k=>GENRES.find(g=>g[0]===k)?.[1]||k;
@@ -536,7 +538,7 @@ const today=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.get
 const day=s=>{const [y,m,d]=s.split('-').map(Number);return new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,d)).replace(/^1 /,'1er ')};
 const stamp=t=>new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric'}).format(new Date(t));
 const link=u=>{u=String(u||'').trim();if(!u)return '';if(!/^[a-z][a-z\d+.-]*:/i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&x.hostname.includes('.')?x.href:null}catch{return null}};
-const clean=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.n&&x.id).map(x=>({id:String(x.id),l:['envie','cours','inspi'].includes(x.l)?x.l:'sac',n:String(x.n),c:kinds(x.l).some(c=>c[0]===x.c)?x.c:x.l==='cours'?'afaire':x.l==='inspi'?'photographe':'autre',g:[...new Set((Array.isArray(x.g)?x.g:[]).map(usage).filter(Boolean))],u:link(x.u)||'',pics:cleanPics(x.pics),...(x.b===0||x.b===1?{b:x.b}:{}),p:Number.isFinite(x.p)?x.p:null,m:String(x.m||''),t:Number(x.t)||0,...(x.c==='sacs'?{bag:cleanBag(x.bag)}:{}),...(x.lent?.w?{lent:{w:String(x.lent.w),d:/^\d{4}-\d\d-\d\d$/.test(x.lent.d)?x.lent.d:''}}:{})}));
+const clean=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.n&&x.id).map(x=>({id:String(x.id),l:['envie','cours','inspi'].includes(x.l)?x.l:'sac',n:String(x.n),c:x.l==='inspi'?bonneCat(x.c)?x.c:'photographe':kinds(x.l).some(c=>c[0]===x.c)?x.c:x.l==='cours'?'afaire':'autre',g:[...new Set((Array.isArray(x.g)?x.g:[]).map(usage).filter(Boolean))],u:link(x.u)||'',pics:cleanPics(x.pics),...(x.b===0||x.b===1?{b:x.b}:{}),p:Number.isFinite(x.p)?x.p:null,m:String(x.m||''),t:Number(x.t)||0,...(x.c==='sacs'?{bag:cleanBag(x.bag)}:{}),...(x.lent?.w?{lent:{w:String(x.lent.w),d:/^\d{4}-\d\d-\d\d$/.test(x.lent.d)?x.lent.d:''}}:{})}));
 // tips ne garde que ce que Sakina a écrit, modifié ou supprimé (del) ; le reste vient d'astuces.js.
 const cleanTips=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.id&&(x.del||(x.s&&x.g))).map(x=>x.del?{id:String(x.id),del:1,t:Number(x.t)||0}:{id:String(x.id),g:usage(x.g),s:String(x.s),r:String(x.r||''),i:String(x.i||''),t:Number(x.t)||0});
 const isBase=id=>ASTUCES.some(a=>a.id===id);
@@ -575,7 +577,7 @@ const span=x=>x.r?(x.d?(x.d===x.r?'Le '+day(x.d):`Du ${day(x.d)} au ${day(x.r)}`
 const ids=a=>[...new Set((Array.isArray(a)?a:[]).map(String))];
 const cleanSorties=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.id).map(x=>({id:String(x.id),n:String(x.n||''),d:isDay(x.d),c:String(x.c||''),g:[...new Set(ids(x.g).map(usage))],w:ids(x.w),sp:ids(x.sp),ar:ids(x.ar),eq:ids(x.eq),m:String(x.m||''),a:String(x.a||''),pics:cleanPics(x.pics),t:Number(x.t)||0}));
 const cleanPack=x=>({s:LIEUX.map(l=>l[0]).filter(k=>ids(x?.s).includes(k)),b:String(x?.b||''),g:[...new Set(ids(x?.g).map(usage))],on:ids(x?.on),x:Array.isArray(x?.x)?x.x.filter(e=>e?.id&&e.n).map(e=>({id:String(e.id),n:String(e.n)})):EXTRAS.map(([id,n])=>({id,n}))});
-const cleanExtra=x=>({fav:cleanPics(x?.fav),et:cleanEt(x?.et),sv:Number(x?.sv)||0,zz:Number(x?.zz)||0,m:Math.min(2,Number(x?.m)||0)});
+const cleanExtra=x=>({fav:cleanPics(x?.fav),et:cleanEt(x?.et),ci:cleanCats(x?.ci),sv:Number(x?.sv)||0,zz:Number(x?.zz)||0,m:Math.min(2,Number(x?.m)||0)});
 let sorties=[],pack=cleanPack(),extra=cleanExtra(),mois=new Date().getMonth()+1,lastGuide='guide';
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify({v:1,...v}))}catch{ok=false}};
 // Rappel : quelque chose a changé depuis la dernière sauvegarde, et elle date de plus de 14 jours.
@@ -599,9 +601,9 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const opts=a=>a.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
 let menu='';
 const menus=()=>{if(menu===tab)return;menu=tab;if(tab==='pret'||HOME.includes(tab))return;if(tab==='pres'){$('fcat').innerHTML=opts([['','Tout'],['avoir','Pas encore vus'],['rue','Street art'],['lieu','Lieux et fêtes'],['expo','Expositions']]);$('fcat').setAttribute('aria-label','Afficher');return}if(tab==='expo'){$('fcat').innerHTML=opts([['','Toutes'],...TYPES,['vu','Déjà vues']]);$('fcat').setAttribute('aria-label','Type d’exposition');return}if(tab==='nature'){$('fcat').innerHTML=opts(VIEWS);$('fcat').setAttribute('aria-label','Afficher');return}if(tab==='defi'){$('fcat').innerHTML=opts(DVIEWS);$('fcat').setAttribute('aria-label','Afficher');return}if(tab==='rue'||tab==='lieu'){$('fcat').innerHTML=opts(tab==='rue'?RVIEWS:LVIEWS);$('fcat').setAttribute('aria-label','Afficher');return}
-  $('fcat').innerHTML=tab==='cours'||tab==='inspi'?'<option value="">Toutes</option>'+opts(kinds(tab)):'<option value="">Tous les types</option>'+(tab==='sac'?'<option value="@pret">Prêtés</option>':'')+opts(CATS);
-  $('fcat').setAttribute('aria-label',tab==='cours'?'Avancement':tab==='inspi'?'Type d’inspiration':'Type de matériel');
-  $('f-c').innerHTML=opts(kinds(tab));$('f-cl').textContent=tab==='cours'?'Avancement':'Type'};
+  $('fcat').innerHTML=tab==='inspi'?'<option value="">Toutes</option>'+optsCats():tab==='cours'?'<option value="">Toutes</option>'+opts(kinds(tab)):'<option value="">Tous les types</option>'+(tab==='sac'?'<option value="@pret">Prêtés</option>':'')+opts(CATS);
+  $('fcat').setAttribute('aria-label',tab==='cours'?'Avancement':tab==='inspi'?'Catégorie':'Type de matériel');
+  $('f-c').innerHTML=tab==='inspi'?optsCats()+'<option value="+">Nouvelle catégorie…</option>':opts(kinds(tab));$('f-cl').textContent=tab==='cours'?'Avancement':tab==='inspi'?'Catégorie':'Type'};
 const chips=on=>{$('f-g').innerHTML=[...new Set([...USAGES.map(g=>g[0]),...own(),...on])].map((k,i)=>`<label><input type="checkbox" id="use-${i}" value="${esc(k)}"${on.includes(k)?' checked':''}><span>${esc(gname(k))}</span></label>`).join('')};
 const picked=()=>[...$('f-g').querySelectorAll(':checked')].map(c=>c.value);
 const addUse=()=>{let k=usage($('f-new').value);k=picked().find(x=>norm(x)===norm(k))||k;$('f-new').value='';if(k)chips([...new Set([...picked(),k])])};
@@ -805,17 +807,17 @@ function draw(){
   if(isG){
     const card=(x,k)=>`<details ${pli('a-'+x.id,!!q&&seen.length<=3)}><summary><span>${esc(x.s)}${etoile('a:'+x.id)}</span></summary><div class="tip">${SCHEMAS[x.id]?`<svg class="schema" viewBox="0 0 160 100" aria-hidden="true">${SCHEMAS[x.id]}</svg>`:''}${x.r.split('\n').filter(l=>l.trim()).map(l=>`<p>${esc(l.replace(/ (?=[:?!%])/g,'\u00a0'))}</p>`).join('')}<small>${[x.i&&'Pour '+esc(x.i),x.t?(isBase(x.id)?'modifiée':'notée')+' le '+esc(stamp(x.t)):''].filter(Boolean).join(', ')}</small><div class="acts" style="padding:0">${boutonFav('a:'+x.id)}<button data-tip="${esc(x.id)}">Modifier</button></div></div></details>`,part=x=>ASTUCES.find(a=>a.id===x.id)?.k||(ASTUCES.some(a=>a.g===x.g[0]&&a.k)?'Mes ajouts':'');
     $('list').innerHTML=[...GENRES.map(g=>g[0]),...own()].map(k=>{const r=seen.filter(x=>x.g[0]===k);const corps=()=>`${k==='couleurs'&&!q?(genre===k?wheel():'<button class="big draw" data-wheel>Ouvrir la roue des couleurs</button>'):''}${k==='voielactee'&&genre===k&&!q?ciel():''}${k==='applis'&&genre===k&&!q?choisir():''}${k==='son'&&genre===k&&!q?capter():''}${[...new Set(r.map(part))].map(p=>(p?`<h3 id="p-${norm(p).replace(/\W+/g,'-')}">${p}</h3>`:'')+r.filter(x=>part(x)===p).map(x=>card(x,k)).join('')).join('')}`;return !r.length?'':genre===k?`<h2>${esc(gname(k))}</h2>`+corps():groupe(gname(k),r,corps(),seen)}).join('')||'<div class="empty"><h2>Rien ici</h2><p>Aucune astuce ne correspond. Touche + pour en écrire une.</p></div>';return}
-  if(!all.length){const [h,t,b]={sac:['Commence par ton iPhone','Puis ajoute tes objectifs, micros, lumières, trépieds et applis. Tu pourras les retrouver par usage.','Ajouter du matériel'],envie:['Qu’est-ce qui te fait envie ?','Ajoute un objet avec son lien et son prix. Une fois acheté, il passe dans ton matériel d’un geste.','Ajouter une envie'],cours:['Qu’aimerais-tu apprendre ?','Garde ici les cours, ateliers et comptes à suivre, avec leur lien et ton avancement.','Ajouter une formation'],inspi:['Qui te donne envie de photographier ?','Garde ici les photographes et les comptes que tu aimes, avec le lien de leur page et ce qui te plaît chez eux.','Ajouter une inspiration']}[tab];
+  if(!all.length){const [h,t,b]={sac:['Commence par ton iPhone','Puis ajoute tes objectifs, micros, lumières, trépieds et applis. Tu pourras les retrouver par usage.','Ajouter du matériel'],envie:['Qu’est-ce qui te fait envie ?','Ajoute un objet avec son lien et son prix. Une fois acheté, il passe dans ton matériel d’un geste.','Ajouter une envie'],cours:['Qu’aimerais-tu apprendre ?','Garde ici les cours, ateliers et comptes à suivre, avec leur lien et ton avancement.','Ajouter une formation'],inspi:['Qui t’inspire ?','Garde ici les comptes que tu aimes, rangés par catégorie : photo, nature, exploration… Ajoute le lien de leur page et ce qui te plaît chez eux.','Ajouter une inspiration']}[tab];
     $('list').innerHTML=`<div class="empty"><h2>${h}</h2><p>${t}</p><button class="big" data-new>${b}</button></div>`;return}
   const ph=all.some(x=>x.pics.length);
-  $('list').innerHTML=kinds(tab).map(c=>{const r=seen.filter(x=>x.c===c[0]).sort((a,b)=>a.n.localeCompare(b.n,'fr'));return r.length?groupe(c[1],r,`<ul>${r.map(x=>`<li><div class="row"><button class="item${ph?' ph':''}" data-edit="${esc(x.id)}">${ph?tile(x,x.n)+'<span>':''}<b>${esc(x.n)}</b><span>${x.g.length?esc(x.g.map(gname).join(', ')):tab==='inspi'?'Tous styles':'Tous usages'}</span>${x.m?`<span>${esc(x.m)}</span>`:''}${x.lent&&tab==='sac'?`<span class="lent">Prêté à ${esc(x.lent.w)}${x.lent.d?' le '+esc(day(x.lent.d)):''}</span>`:''}${ph?'</span>':''}</button>${tab!=='sac'&&x.p!=null?`<span class="price">${esc(euro(x.p))}</span>`:''}</div><div class="acts">${tab==='envie'?`<button class="buy" data-buy="${esc(x.id)}">Acheté</button>`:tab==='cours'?(x.c==='fini'?'':`<button class="buy" data-step="${esc(x.id)}">${x.c==='afaire'?'Commencer':'Terminer'}</button>`):tab==='inspi'?'':x.lent?`<button data-back="${esc(x.id)}">Rendu</button><button data-lend="${esc(x.id)}">Modifier le prêt</button>`:x.c==='appli'?'':`<button data-lend="${esc(x.id)}">Prêter</button>`}${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"${tab==='inspi'?' class="buy"':''}>${isInsta(x.u)?'Voir sur Instagram':'Voir le lien'}</a>`:''}</div></li>`).join('')}</ul>`,seen):''}).join('')||'<div class="empty"><h2>Rien ici</h2><p>Aucun élément ne correspond à ces filtres.</p></div>';
+  $('list').innerHTML=(kinds(tab).map(c=>{const r=seen.filter(x=>x.c===c[0]).sort((a,b)=>a.n.localeCompare(b.n,'fr'));return r.length?groupe(c[1],r,`<ul>${r.map(x=>`<li><div class="row"><button class="item${ph?' ph':''}" data-edit="${esc(x.id)}">${ph?tile(x,x.n)+'<span>':''}<b>${esc(x.n)}</b><span>${x.g.length?esc(x.g.map(gname).join(', ')):tab==='inspi'?'Tous styles':'Tous usages'}</span>${x.m?`<span>${esc(x.m)}</span>`:''}${x.lent&&tab==='sac'?`<span class="lent">Prêté à ${esc(x.lent.w)}${x.lent.d?' le '+esc(day(x.lent.d)):''}</span>`:''}${ph?'</span>':''}</button>${tab!=='sac'&&x.p!=null?`<span class="price">${esc(euro(x.p))}</span>`:''}</div><div class="acts">${tab==='envie'?`<button class="buy" data-buy="${esc(x.id)}">Acheté</button>`:tab==='cours'?(x.c==='fini'?'':`<button class="buy" data-step="${esc(x.id)}">${x.c==='afaire'?'Commencer':'Terminer'}</button>`):tab==='inspi'?'':x.lent?`<button data-back="${esc(x.id)}">Rendu</button><button data-lend="${esc(x.id)}">Modifier le prêt</button>`:x.c==='appli'?'':`<button data-lend="${esc(x.id)}">Prêter</button>`}${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"${tab==='inspi'?' class="buy"':''}>${isInsta(x.u)?'Voir sur Instagram':'Voir le lien'}</a>`:''}</div></li>`).join('')}</ul>`,seen):''}).join('')||'<div class="empty"><h2>Rien ici</h2><p>Aucun élément ne correspond à ces filtres.</p></div>')+(tab==='inspi'&&!q?gererCats():'');
 }
 function open(id,d){
   const x=items.find(i=>i.id===id);cur=x?id:null;
   const v=d||x||{n:'',c:kinds(tab).some(c=>c[0]===$('fcat').value)?$('fcat').value:kinds(tab)[0][0],g:genre?[genre]:[],u:'',p:null,m:''};
   $('etitle').textContent=x?'Modifier':{sac:'Ajouter du matériel',envie:'Ajouter une envie',cours:'Ajouter une formation',inspi:'Ajouter une inspiration'}[tab];const ins=tab==='inspi';$('f-pl').hidden=ins;$('f-ul').textContent=ins?'Lien ou nom Instagram':'Lien';$('f-u').placeholder=ins?'@nom ou adresse de la page':'Colle l’adresse du site';$('f-u').type=ins?'text':'url';$('f-gl').textContent=ins?'Pour quels styles ?':'Pour quels usages ?';$('f-ml').textContent=ins?'Ce qui te plaît':'Note';$('f-picl').textContent=ins?'Image qui t’inspire':'Photo de l’objet';
   $('f-n').placeholder=ins?'Nom de la personne ou du compte':tab==='cours'?'Ex. cours de composition':'Ex. objectif macro à clipser';$('f-m').placeholder=ins?'Ses couleurs, ses cadrages, une idée à essayer…':tab==='cours'?'Durée, lieu, ce que tu as appris…':'Taille, compatibilité, réglages…';
-  $('f-n').value=v.n;$('f-c').value=v.c;$('f-u').value=v.u;$('f-p').value=v.p==null?'':String(v.p).replace('.',',');$('f-m').value=v.m;const bg=cleanBag(v.bag);$('f-v').value=bg.v==null?'':String(bg.v).replace('.',',');$('f-t').checked=!!bg.t;chipSet('f-s',LIEUX,bg.s);bagForm();
+  $('f-n').value=v.n;$('f-c').value=v.c;$('f-u').value=v.u;$('f-p').value=v.p==null?'':String(v.p).replace('.',',');$('f-m').value=v.m;const bg=cleanBag(v.bag);$('f-v').value=bg.v==null?'':String(bg.v).replace('.',',');$('f-t').checked=!!bg.t;chipSet('f-s',LIEUX,bg.s);bagForm();$('f-cn').value='';catForm();
   chips(v.g);$('f-new').value='';
   box='f';shots=[...x?.pics||[]];drawShots();const past=x?loans().filter(l=>l.o===x.id):[];$('f-hist').hidden=!past.length;$('f-b').checked=!!charge(v);$('f-h').innerHTML=past.map(l=>`<li>${esc(l.w)}, ${esc(span(l).replace(/^./,c=>c.toLowerCase()))}</li>`).join('');
   $('del').hidden=!x;$('err').hidden=true;$('edit').showModal();if(!x&&!d)$('f-n').focus();
@@ -825,9 +827,10 @@ const read=()=>({...(isBagForm()?{bag:cleanBag({v:$('f-v').value.trim().replace(
 const fail=(t,f)=>{$('err').textContent=t;$('err').hidden=false;f.closest('label').after($('err'));f.focus()};
 $('form').onsubmit=e=>{e.preventDefault();if(busyPics)return;addUse();const v=read();
   if(tab==='inspi'){if(!v.n&&/^@/.test(v.u))v.n=v.u;v.u=insta(v.u);v.p=''}
-  if(!v.n)return fail('Donne-lui un nom.',$('f-n'));
+  if(!v.n)return fail('Donne-lui un nom.',$('f-n'));if(tab==='inspi'&&v.c==='+'&&!$('f-cn').value.trim())return fail('Donne un nom à la catégorie.',$('f-cn'));
   const u=link(v.u);if(u===null)return fail('Ce lien ne semble pas valide.',$('f-u'));
   const p=v.p?Number(v.p.replace(/[\s€]/g,'').replace(',','.')):null;if(p!==null&&!(p>=0))return fail('Écris le prix en chiffres.',$('f-p'));
+  if(tab==='inspi'&&v.c==='+')v.c=creerCat($('f-cn').value.trim());
   const n={...v,u,p,...(['cours','inspi'].includes(tab)?{}:{b:$('f-b').checked&&v.c!=='sacs'?1:0}),pics:shots,t:Date.now()};
   const next=cur?items.map(i=>i.id===cur?{...i,...n}:i):[...items,{id:uid(),l:tab,...n}];
   $('edit').close();
@@ -1019,7 +1022,7 @@ $('pform').onsubmit=e=>{e.preventDefault();const n=$('p-n').value.trim(),w=$('p-
 $('pclose').onclick=()=>$('pret').close();
 $('pdel').onclick=()=>{const id=pcur.id;$('pret').close();commit(items,'Prêt effacé',tips,obs,art,jeux,prets.filter(x=>x.id!==id))};
 
-const dump=()=>JSON.stringify({app:'sac-photo',v:1,items:items.filter(i=>i.l!=='cours'&&i.l!=='inspi'),cours:items.filter(i=>i.l==='cours'),inspi:items.filter(i=>i.l==='inspi'),tips,nature:obs,rue:art,defis:jeux,prets,sorties,notes,fav:extra.fav,et:extra.et,sac:pack});
+const dump=()=>JSON.stringify({app:'sac-photo',v:1,items:items.filter(i=>i.l!=='cours'&&i.l!=='inspi'),cours:items.filter(i=>i.l==='cours'),inspi:items.filter(i=>i.l==='inspi'),tips,nature:obs,rue:art,defis:jeux,prets,sorties,notes,fav:extra.fav,et:extra.et,ci:extra.ci,sac:pack});
 const berr=t=>{$('berr').textContent=t;$('berr').hidden=!t};
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result.slice(r.result.indexOf(',')+1));r.onerror=no;r.readAsDataURL(jpg(b))});
 const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt()).buffer;
@@ -1037,7 +1040,7 @@ $('share').onclick=async()=>{if(!copyFile)return;let can=false;try{can=navigator
   if(!can){const a=document.createElement('a');a.href=URL.createObjectURL(copyFile);a.download=copyFile.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return saved()}
   try{await navigator.share({files:[copyFile]});saved()}catch(e){if(e.name!=='AbortError')berr('Le fichier n’a pas pu être enregistré. Réessaie, ou utilise « Copier sans les photos ».')}};
 $('file').onchange=async e=>{const f=e.target.files[0];fromFile=f?await f.text():'';if(f)$('paste').value=''};
-$('restore').onclick=async()=>{let a=[],b=[],c=[],w=[],j=[],l=[],so=[],nt=[],ph={},im={},fv=[],et=[],pc=null;try{const d=JSON.parse($('paste').value.trim()||fromFile);a=[...clean(d.items),...clean((Array.isArray(d.cours)?d.cours:[]).map(x=>({...x,l:'cours'}))),...clean((Array.isArray(d.inspi)?d.inspi:[]).map(x=>({...x,l:'inspi'})))];b=cleanTips(d.tips);c=cleanObs(d.nature);w=cleanArt(d.rue);j=cleanJeux(d.defis);l=cleanPrets(d.prets);so=cleanSorties(d.sorties);nt=cleanNotes(d.notes);fv=cleanPics(d.fav);et=cleanEt(d.et);pc=d.sac;im=d.images||{};ph=d.photos||{}}catch{}
+$('restore').onclick=async()=>{let a=[],b=[],c=[],w=[],j=[],l=[],so=[],nt=[],ph={},im={},fv=[],et=[],ci=[],pc=null;try{const d=JSON.parse($('paste').value.trim()||fromFile);a=[...clean(d.items),...clean((Array.isArray(d.cours)?d.cours:[]).map(x=>({...x,l:'cours'}))),...clean((Array.isArray(d.inspi)?d.inspi:[]).map(x=>({...x,l:'inspi'})))];b=cleanTips(d.tips);c=cleanObs(d.nature);w=cleanArt(d.rue);j=cleanJeux(d.defis);l=cleanPrets(d.prets);so=cleanSorties(d.sorties);nt=cleanNotes(d.notes);fv=cleanPics(d.fav);et=cleanEt(d.et);ci=cleanCats(d.ci);pc=d.sac;im=d.images||{};ph=d.photos||{}}catch{}
   const count=a.length+b.length+c.length+w.length+j.length+l.length+so.length+nt.length;if(Object.keys(im).length)return addImages(im,a);if(!count&&!et.length)return berr('Ce texte n’est pas une copie de tes listes.');
   // Une page déjà suivie n'est pas ajoutée deux fois, même si elle a été saisie à la main sous un autre id.
   const page=x=>x.l==='inspi'&&x.u?x.u.toLowerCase().replace(/^https?:\/\/(www\.)?/,'').replace(/[?#].*$/,'').replace(/\/+$/,''):'',suivies=new Set(items.map(page).filter(Boolean)),su=new Set(items.map(i=>i.id)),inspiSeul=a.length===count&&a.every(x=>x.l==='inspi');a=a.filter(x=>{const k=page(x);if(su.has(x.id)||!k)return true;if(suivies.has(k))return false;suivies.add(k);return true});
@@ -1054,7 +1057,7 @@ $('restore').onclick=async()=>{let a=[],b=[],c=[],w=[],j=[],l=[],so=[],nt=[],ph=
   for(const k of need){try{await putPic(k,unb64(ph[k][0]),unb64(ph[k][1]))}catch{bad++}}
   $('restore').disabled=false;if(bad)return berr(`${n1(bad,'photo')} impossible${bad>1?'s':''} à restaurer, sans doute par manque de place. Rien d’autre n’a changé.`);
   $('backup').close();commit([...m.values()],inspiSeul?neuves?n1(neuves,'inspiration')+(neuves>1?' ajoutées':' ajoutée'):'Rien de nouveau : tu as déjà ces inspirations':count>1?count+' éléments restaurés':count?'1 élément restauré':'Favoris restaurés',[...n.values()],[...o.values()],[...p.values()],[...z.values()],[...y.values()],[...zo.values()],[...no.values()]);
-  if(fv.length||et.length){extra.fav=[...new Set([...extra.fav,...fv])];extra.et=cleanEt([...extra.et,...et]);keep(XKEY,extra)}if(pc&&!localStorage.getItem(PKEY)){pack=cleanPack(pc);keep(PKEY,pack)}if(inspiSeul)go('inspi');else draw()};
+  if(fv.length||et.length||ci.length){extra.ci=cleanCats([...ci,...extra.ci]);menu='';extra.fav=[...new Set([...extra.fav,...fv])];extra.et=cleanEt([...extra.et,...et]);keep(XKEY,extra)}if(pc&&!localStorage.getItem(PKEY)){pack=cleanPack(pc);keep(PKEY,pack)}if(inspiSeul)go('inspi');else draw()};
 // Un fichier d'images complète les objets qui n'ont pas de photo et ajoute ceux qu'il apporte, sans rien changer d'autre.
 async function addImages(im,extra){
   const news=extra.filter(x=>!items.some(i=>i.id===x.id)),list=[...items,...news],want=list.filter(x=>!x.pics.length&&Array.isArray(im[x.id])),got=new Map();let bad=0;$('restore').disabled=true;
@@ -1063,7 +1066,7 @@ async function addImages(im,extra){
   $('restore').disabled=false;if(!got.size)return berr('Les photos n’ont pas pu être ajoutées, sans doute par manque de place.');
   $('backup').close();commit(list.map(x=>got.has(x.id)&&!x.pics.length?{...x,pics:[got.get(x.id)],t:Date.now()}:x),`${n1(got.size,'photo')} ajoutée${got.size>1?'s':''} à tes objets${news.length?`, dont ${news.length} nouveau${news.length>1?'x':''}`:''}${bad?`, ${bad} en échec`:''}`)}
 
-const start=d=>{initPlus();initMode();initFavoris();chargerExpos();load();chargerMode();lireExpos();addArchi();addSon();if(d?.tab){tab=d.tab;genre=d.genre||''}draw();loadPics();if(d?.form)open(d.id,d.form);if(d?.lend)lend(d.lid,d.lend);if(d?.tip)openTip(d.tid,d.tip);if(mode?.vu&&Date.now()-mode.o<432e5&&!document.querySelector('dialog[open]'))ouvrirMode();if(!ok)toast('Le stockage est bloqué ici : tes listes ne seront pas gardées.')};
+const start=d=>{initPlus();initMode();initFavoris();initCats();chargerExpos();load();chargerMode();lireExpos();addArchi();addSon();if(d?.tab){tab=d.tab;genre=d.genre||''}draw();loadPics();if(d?.form)open(d.id,d.form);if(d?.lend)lend(d.lid,d.lend);if(d?.tip)openTip(d.tid,d.tip);if(mode?.vu&&Date.now()-mode.o<432e5&&!document.querySelector('dialog[open]'))ouvrirMode();if(!ok)toast('Le stockage est bloqué ici : tes listes ne seront pas gardées.')};
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({tab,genre,id:cur,form:$('edit').open?read():null,lid:lending,lend:$('lend').open?readLend():null,tid:tcur,tip:$('tip').open?readTip():null}));
 hot?.ready?hot.ready(start):start(hot?.data);
