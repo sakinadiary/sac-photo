@@ -14,8 +14,15 @@ const cats = () => {
 };
 const nbCat = id => items.filter(x => x.l === 'inspi' && x.c === id).length;
 const memeCat = (n, sauf) => cats().find(c => c[0] !== sauf && norm(c[1]) === norm(n));
-// Les menus sont refaits avec les nouveaux noms, sans perdre le filtre choisi.
-const majCats = L => { extra.ci = cleanCats(L); keep(XKEY, extra); const f = $('fcat').value, y = scrollY; menu = ''; menus(); $('fcat').value = cats().some(c => c[0] === f) ? f : ''; draw(); scrollTo(0, y) };
+// Le menu du formulaire est refait avec les nouveaux noms.
+const majCats = L => { extra.ci = cleanCats(L); keep(XKEY, extra); const y = scrollY; menu = ''; draw(); scrollTo(0, y) };
+// La bande d'images montre les catégories, le menu les styles. catOn : catégorie choisie.
+let catOn = '';
+const IMAGES_CAT = [[/\bson|audio|musi|sonore/, 'son'], [/astro|etoile|ciel|espace/, 'voielactee'], [/martinique|antille|caraibe|guadeloupe|guyane|local/, '@endroits'], [/tech|astuce|appli|logiciel/, '@regl'], [/marin|mer\b|plong|eau/, 'eau'], [/oiseau|digiscop/, 'digiscopie'], [/macro|insecte|champignon/, 'macro'], [/archi|street/, 'archi'], [/portrait|gens/, 'portrait'], [/voyage|explor|rando|paysage/, 'paysage'], [/nature|animau|faune|plante|observ/, 'animaux'], [/photo|video|film/, 'video']];
+const imageCat = ([, n], i) => { const k = IMAGES_CAT.find(([re]) => re.test(norm(n)))?.[1], L = k?.[0] === '@' ? POSTERS : GENRES; return L.find(g => g[0] === k?.replace('@', ''))?.[2] || OWN[i % OWN.length] };
+const tuilesCats = () => { const L = cats(), k = JSON.stringify(['inspi', L]); if (k === strip) return; strip = k; $('genres').innerHTML = L.map((c, i) => `<button data-g="${c[0]}" aria-pressed="false"><svg viewBox="0 0 80 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${imageCat(c, i)}</svg><span>${esc(c[1])}<small></small></span></button>`).join('') };
+const optsStyles = () => { const s = new Set(items.filter(x => x.l === 'inspi').flatMap(x => x.g)); return [...s].map(k => [k, gname(k)]).sort((a, b) => a[1].localeCompare(b[1], 'fr')).map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join('') };
+const majStyles = () => { const v = $('fcat').value; $('fcat').innerHTML = '<option value="">Tous styles</option>' + optsStyles(); $('fcat').value = v; if ($('fcat').selectedIndex < 0) $('fcat').value = '' };
 const creerCat = n => { const d = memeCat(n); if (d) return d[0]; const id = 'cat-' + uid(); majCats([...extra.ci, { id, n }]); return id };
 const catForm = () => { $('f-cnl').hidden = !(tab === 'inspi' && $('f-c').value === '+') };
 const optsCats = () => cats().map(([id, n]) => `<option value="${id}">${esc(n)}</option>`).join('');
