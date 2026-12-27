@@ -13,7 +13,8 @@ const TERRAIN = [
   { id: 'oiseaux', n: 'Oiseaux et animaux', g: 'animaux', u: 'animaux', m: [TREPIED, ['Des jumelles', 'jumelle'], ['Un micro pour les chants', 'parabol|sans fil']], a: [
     ['Appareil photo', 'Le plus rapide à ouvrir', [['Objectif', '3x'], ['Déclencheur', 'Rafale, glisse-le vers la gauche'], ['Mode Nuit', 'Coupé'], ['Flash et son', 'Coupés'], ['Netteté', 'Sur l’œil']]],
     ['Reeflex', 'Un oiseau en vol', [['Vitesse', '1/1000 s ou plus'], ['ISO', 'Le plus bas possible'], ['Déclencheur', 'Rafale'], ['Objectif', '3x']]],
-    ['Blackmagic Camera', 'Pour filmer au ralenti', [['Image', '4K, 60 images par seconde'], ['Obturateur', '1/120 s'], ['Netteté', 'Verrouillée']]]],
+    ['Blackmagic Camera', 'Pour filmer au ralenti', [['Image', '4K, 60 images par seconde'], ['Obturateur', '1/120 s'], ['Netteté', 'Verrouillée']]],
+    ['Appareil photo', 'Silhouette à contre-jour', [['Lumière', 'Derrière le sujet, soleil caché'], ['Fond', 'Feuillage loin derrière'], ['Netteté', 'Doigt maintenu sur le sujet'], ['Exposition', 'Glisse vers le bas']]]],
     t: ['Installe-toi, ne bouge plus et attends dix minutes.', 'Approche en biais, et arrête-toi s’il te regarde.', 'Un petit oiseau dans un beau décor vaut mieux qu’un gros plan flou.'], r: 'Reste loin des nids. S’il s’envole ou crie à cause de toi, recule.' },
   { id: 'digi', n: 'Digiscopie', g: 'digiscopie', u: 'digiscopie', m: [['Ta longue-vue ou tes jumelles', 'longue-vue|jumelle|tsn'], ['L’adaptateur pour l’iPhone', 'adaptateur.*(longue|oculaire|digi)|digiscop'], TREPIED, TELECO], a: [
     ['Appareil photo', 'Pour photographier', [['Objectif', '1x, bien centré'], ['Zoom', '1,5x à 2x, pour sortir le bord noir'], ['Macro', 'Coupée, touche la fleur'], ['Grossissement', 'Le plus faible pour commencer'], ['Netteté', 'La bague d’abord, puis AE/AF sur l’œil']]],

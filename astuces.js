@@ -151,19 +151,60 @@ Pour les poissons, attends sans bouger, à leur hauteur.`],
 ['animaux-1','animaux','Animal en mouvement',`Prends une rafale en glissant le bouton de prise de vue vers la gauche.
 Cherche la pleine lumière : elle permet une vitesse plus rapide.
 Fais la mise au point là où il va passer.
-Coupe le mode Nuit, qui rendrait l’animal flou.`],
+Coupe le mode Nuit, qui rendrait l’animal flou.`,'iPhone 13 Pro','Les bases'],
 ['animaux-2','animaux','Animal craintif, à distance',`Objectif 3x. Au-delà, le zoom numérique perd du détail.
 Approche lentement, en biais, et arrête-toi s’il te regarde.
 Coupe le son et le flash.
-Pour aller plus loin, passe à la digiscopie.`],
+Pour aller plus loin, passe à la digiscopie.`,'iPhone 13 Pro','Les bases'],
 ['animaux-3','animaux','Portrait de ton animal',`Mets l’iPhone à la hauteur de ses yeux.
 Touche l’œil le plus proche pour la mise au point.
 Mode Portrait s’il reste calme, mode Photo s’il bouge.
-Demande à quelqu’un de tenir une friandise près de l’objectif.`],
+Demande à quelqu’un de tenir une friandise près de l’objectif.`,'iPhone 13 Pro','Les bases'],
 ['animaux-4','animaux','Lézard ou colibri',`Lézard : passe en 3x pour garder tes distances.
 Colibri : choisis une fleur qu’il visite, cadre-la et attends.
 Filme en ralenti, 1080p à 240 images par seconde, en plein soleil.
-Verrouille la mise au point sur la fleur.`],
+Verrouille la mise au point sur la fleur.`,'iPhone 13 Pro','Les bases'],
+
+// Style « petit sujet, grande lumière » : pas à pas écrit d'après des images d'exemple, avec le guide de l'adaptateur DOF d'Ulanzi et publicism.info (papillons et libellules). Les valeurs de Lightroom sont des points de départ.
+['animaux-5','animaux','1. À quoi on reconnaît ce style',`Un tout petit sujet : papillon, libellule, oiseau, herbe. Beaucoup de vide autour.
+Une seule couleur dans toute l’image.
+Un fond entièrement flou, sans détail qui attire l’œil.
+Trois ambiances : contre-jour doré, fond pastel très clair, ou silhouette sur bleu nuit. Choisis-en une avant de commencer.`,'','Style : petit sujet, grande lumière'],
+['animaux-6','animaux','2. Un vrai fond flou avec l’iPhone',`Le plus important est la distance : le sujet tout près de toi, le fond à plusieurs mètres derrière.
+Insecte ou fleur : une lentille macro clipsée floute déjà beaucoup le fond.
+Pour de grands ronds de lumière : un adaptateur DOF avec un objectif de 50 mm ouvert au maximum. Verrouille la netteté de l’iPhone sur l’écran de l’adaptateur, puis fais le point avec la bague de l’objectif. L’image apparaît à l’envers : retourne-la après.
+L’adaptateur est lourd et assombrit l’image : garde-le pour un sujet qui ne bouge pas, sur trépied.
+Oiseau : reste à distance, en 3x ou avec une longue-vue.`,'iPhone 13 Pro','Style : petit sujet, grande lumière'],
+['animaux-7','animaux','3. Contre-jour doré',`Dans l’heure qui suit le lever du soleil ou qui précède son coucher.
+Mets le sujet entre toi et la lumière, avec un feuillage loin derrière. Le soleil qui passe entre les feuilles fait les ronds lumineux.
+Cache le soleil lui-même derrière une branche ou hors du cadre. Ne le regarde pas directement.
+Verrouille la netteté sur le sujet, puis glisse vers le bas jusqu’à ce qu’il devienne presque noir.
+Décale-toi de quelques centimètres pour qu’un rond clair tombe juste derrière lui : sa forme se détache.`,'','Style : petit sujet, grande lumière'],
+['animaux-8','animaux','4. Fond pastel très clair',`À l’ombre ou par ciel voilé : une lumière douce, sans ombre dure.
+Cherche un fond clair et lointain : le ciel, la mer, un mur pâle ou des fleurs d’une seule couleur.
+Verrouille la netteté, puis glisse vers le haut pour éclaircir, jusqu’à ce que le fond soit presque blanc. Le sujet doit garder ses détails.
+Mets-toi à sa hauteur, bien en face de ses ailes : elles seront nettes en entier.`,'','Style : petit sujet, grande lumière'],
+['animaux-9','animaux','5. Silhouette sur bleu nuit',`Dans les vingt minutes après le coucher du soleil, avec un reste de ciel clair derrière le sujet.
+Mets-toi plus bas que lui pour le découper sur le ciel ou sur un reflet d’eau.
+Verrouille, puis glisse vers le bas : le sujet doit être tout noir.
+Choisis un profil facile à reconnaître : ailes ouvertes, bec, antennes, pattes écartées.
+Coupe le mode Nuit s’il éclaircit trop la scène.`,'iPhone 13 Pro','Style : petit sujet, grande lumière'],
+['animaux-10','animaux','6. Cadrer avec du vide',`Le sujet occupe environ un dixième de l’image, sur un tiers, jamais collé au bord.
+Laisse le vide du côté où il regarde ou vers lequel il va.
+Une seule tige ou une seule branche, qui entre par un bord.
+Prends en vertical, plus large que nécessaire : tu recadreras après.`,'','Style : petit sujet, grande lumière'],
+['animaux-11','animaux','7. Retoucher dans Lightroom',`Doré : Température vers le jaune (+15 à +25), Hautes lumières -20, Noirs -20.
+Pastel : Exposition +0,50, Contraste -20, Noirs +20, Clarté -15 sur le masque Arrière-plan.
+Bleu nuit : Température vers le bleu (-20 à -30), Exposition -0,50, Noirs -30.
+Une seule couleur : dans le mélange des couleurs, baisse la saturation de toutes celles qui dérangent.
+Fond trop détaillé : essaie le flou d’objectif (Lens Blur), en restant léger. Vérifie les antennes et les pattes.
+Texture +15 sur le masque Sujet, sauf pour une silhouette.
+Ce sont des points de départ : ajuste à l’œil.`,'Lightroom sur iPhone','Style : petit sujet, grande lumière'],
+['animaux-12','animaux','Approcher sans faire fuir',`Viens tôt : au lever du jour, papillons et libellules sont encore engourdis et restent posés.
+Avance très lentement, accroupi, sans faire passer ton ombre sur eux.
+Repère où ils se posent, installe-toi et attends : ils reviennent souvent au même endroit.
+Ne les touche pas, ne les refroidis pas et ne mouille pas leurs ailes pour une photo.
+Pour t’entraîner : une herbe sèche ou une graminée à contre-jour. Le résultat est déjà très beau.`,'','Style : petit sujet, grande lumière'],
 
 ['macro-1','macro','Fleur ou insecte de tout près',`L’iPhone passe en macro tout seul, jusqu’à environ 2 cm du sujet.
 Avance et recule doucement jusqu’à la netteté, puis déclenche.
@@ -969,6 +1010,7 @@ const SCHEMAS = (() => {
   const deux = (g, d) => `<svg x="0" width="78" height="100" viewBox="0 0 78 100">${g}</svg><svg x="82" width="78" height="100" viewBox="0 0 78 100">${d}</svg>`;
   const bete = (x, y) => `<path d="M${x - 40} ${y + 12}Q${x} ${y - 2} ${x + 34} ${y + 9}L${x + 34} ${y + 13}Q${x} ${y + 4} ${x - 40} ${y + 16}Z" fill="#4f7a3a"/><path d="M${x - 16} ${y + 5}Q${x - 14} ${y - 12} ${x} ${y - 13}Q${x + 18} ${y - 12} ${x + 18} ${y + 5}Z" fill="#f08a3c"/><circle cx="${x + 9}" cy="${y - 11}" r="5" fill="#f08a3c"/><circle cx="${x + 10}" cy="${y - 11}" r="2.6" fill="#1b1b1b"/>`;
   return {
+    'animaux-5': fond('#c98a35') + [[24, 26, 15], [58, 14, 10], [118, 22, 18], [142, 62, 13], [92, 52, 11], [30, 74, 19], [74, 88, 12]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffe2a0" opacity=".42"/>`).join('') + '<path d="M160 84Q134 74 108 76" fill="none" stroke="#2c1a08" stroke-width="2"/><g fill="#2c1a08" transform="translate(116 66)"><path d="M0 8Q-14 -2 -15 -14Q-3 -12 0 2Q3 -12 15 -14Q14 -2 0 8Z"/><path d="M0 9Q-9 8 -10 0L0 3L10 0Q9 8 0 9Z"/></g>',
     'macro-5': fond('#0d1a1c') + bete(80, 58).replace(/^/, '<g transform="translate(-48 -34) scale(1.6)">') + '</g>',
     'macro-7': fond('#0d1a1c') + '<path d="M56 14L68 62H100Z" fill="#fff1c9" opacity=".28"/>' + bete(82, 60) + '<rect x="42" y="6" width="26" height="8" rx="3" fill="#fff1c9" transform="rotate(-20 55 10)"/><path d="M126 34L134 66" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="72" y="84" width="22" height="11" rx="3" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="78" cy="89.5" r="2.5" fill="#fff"/>',
     'cadre-1': fond(ciel) + bande(66.7, sable) + perso(106.7, 72, 1.3) + tiers + '<circle cx="106.7" cy="33.3" r="5" fill="none" stroke="#fff" stroke-width="2"/>',
