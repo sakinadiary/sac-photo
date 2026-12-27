@@ -21,7 +21,10 @@ const EXEMPLES = {
   'animaux-9': ['e:martin-pecheur', 'Le profil suffit à reconnaître l’oiseau : le bec et la huppe se découpent sur le clair.'],
   'animaux-10': ['e:hirondelle', 'Un seul sujet, un fond uni et de la place autour.'],
   'animaux-11': ['bleu-nuit', 'Avant, puis après : ciel plus bleu et plus sombre, oiseau tout noir.', 'fregate'],
-  'animaux-12': ['e:libellule-bande', 'Une libellule revient souvent sur le même perchoir : attends-la.']
+  'animaux-12': ['e:libellule-bande', 'Une libellule revient souvent sur le même perchoir : attends-la.'],
+  'ret-13': ['masques-avant-apres', 'Avant, puis après : l’oiseau sort de l’ombre et la lumière vient du coin en haut à gauche.', 'moqueur-savanes'],
+  'ret-14': ['e:moqueur-savanes', 'Un bon départ : l’oiseau est net et le feuillage, loin derrière, est sombre et uni.'],
+  'ret-15': ['masques-etapes', 'La photo de départ, puis les cinq masques. Le trait blanc montre la zone de chaque masque.', 'moqueur-savanes']
 };
 const imageEx = id => { const f = EXEMPLES[id][0]; return f.startsWith('e:') ? pic(f.slice(2)) : `exemples/${f}.webp` };
 const lienLicence = l => l === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/deed.fr' : /^CC BY/.test(l) ? `https://creativecommons.org/licenses/${l.includes('SA') ? 'by-sa' : 'by'}/${l.match(/\d\.\d/)?.[0] || '4.0'}/deed.fr` : '';

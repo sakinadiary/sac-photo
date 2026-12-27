@@ -769,6 +769,27 @@ Enregistre le document Affinity, puis exporte une copie en JPEG pour partager.`,
 ['ret-12','retouche','Ce qui est gratuit dans Affinity',`Les outils principaux sont gratuits avec un compte Canva, y compris sur iPad depuis novembre 2026.
 Les outils d’intelligence artificielle, comme agrandir une image ou réduire le bruit, demandent un abonnement Canva.`,'Affinity sur iPad et Mac','Affinity'],
 
+// Style « la lumière vient d'un coin » : cinq masques, d'après une vidéo d'exemple qui ne donne aucune valeur. Les valeurs sont des points de départ.
+['ret-13','retouche','1. À quoi on reconnaît ce style',`Un oiseau clair devant un fond sombre et flou.
+Une lumière douce qui semble venir d’un seul coin, en haut.
+Le côté opposé et le bas restent presque noirs : rien n’y attire l’œil.
+Presque tout se fait en retouche, avec cinq masques.`,'Lightroom sur iPhone','Style : la lumière vient d’un coin'],
+['ret-14','retouche','2. La photo de départ',`Un oiseau posé, net, avec un fond lointain et sombre : un sous-bois ou un feuillage à l’ombre.
+Pas de ciel ni de tache claire derrière lui : les masques ne les cacheront pas bien.
+Prends la photo un peu sombre, pour garder les détails des plumes claires. En RAW si tu peux.
+Laisse de la place du côté où la lumière viendra.`,'Lightroom sur iPhone','Style : la lumière vient d’un coin'],
+['ret-15','retouche','3. Les cinq masques, dans l’ordre',`1. L’oiseau : masque Sujet. Exposition +0,70 à +1, Ombres +20.
+2. Le côté opposé à la lumière : dégradé linéaire depuis le bord. Exposition -0,70.
+3. Le bas : un autre dégradé linéaire depuis le bord du bas. Exposition -0,70.
+4. Le coin de la lumière : un grand dégradé radial dont le centre est dans le coin, et qui arrive jusqu’à l’oiseau. Exposition +0,80, Noirs +15, Contour progressif au maximum.
+5. Tout le reste : garde le doigt sur le masque 4 dans la liste, choisis Dupliquer et inverser (Duplicate & Invert), puis Exposition -0,30.
+Ce sont des points de départ : ajuste à l’œil.`,'Lightroom sur iPhone','Style : la lumière vient d’un coin'],
+['ret-16','retouche','4. Garder un effet naturel',`Choisis le coin d’où venait vraiment la lumière : regarde quel côté de l’oiseau est le plus clair.
+Si on voit le bord d’un masque, agrandis-le ou adoucis son contour.
+Le contour de l’oiseau brille ? Baisse l’exposition du masque Sujet, ou corrige le bord au pinceau.
+Cache puis réaffiche chaque masque : s’il ne change rien d’utile, enlève-le.
+Si tu n’arrives pas à choisir, commence par l’oiseau, puis par le coin de lumière. Ces deux-là font l’essentiel.`,'Lightroom sur iPhone','Style : la lumière vient d’un coin'],
+
 // Orages : weather.gov/safety/lightning-indoors (à l'intérieur), selectra.info (éclairs au smartphone, d'après Météo-France pour la sécurité),
 // xdcam-user.com (vidéo : obturateur le plus lent possible, éclairs coupés), gearspace.com/threads/thunder.1386987 (son : pluie vers -30 dB, micro au sec),
 // Météo-France Martinique, éléments météo pour le Rectorat, 2016 (saison des pluies, lignes de grains). Valeurs de départ, à ajuster.
