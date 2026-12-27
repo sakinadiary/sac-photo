@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": 4,
+ "version": 5,
  "maj_le": "2026-12-27",
  "expositions": [
   {
@@ -1202,7 +1202,7 @@
    "inscription": "Quelques jours avant, auprès du club : clubrandonneursdemartinique@gmail.com",
    "description": "Sortie mensuelle du club, ouverte aux non-adhérents lors de la sortie d’octobre.",
    "lien": "https://clubdesrandonneursdelamartinique.fr/wp-content/uploads/2026/10/Programme-previsionnel-2026-2027-1.pdf",
-   "note": "Programme prévisionnel : date, prix et rendez-vous à confirmer auprès du club. Commune déduite du nom des lieux.",
+   "note": "Programme prévisionnel : date, prix et rendez-vous à confirmer auprès du club. Commune déduite du nom des lieux. Repère : leur sortie d’octobre, classée force 2, faisait 10 km avec 100 m de montée.",
    "statut": "a_confirmer",
    "verifie_le": "2026-12-27"
   },
@@ -1244,7 +1244,7 @@
    "inscription": "Quelques jours avant, auprès du club : clubrandonneursdemartinique@gmail.com",
    "description": "Sortie mensuelle du club, ouverte aux non-adhérents lors de la sortie d’octobre.",
    "lien": "https://clubdesrandonneursdelamartinique.fr/wp-content/uploads/2026/10/Programme-previsionnel-2026-2027-1.pdf",
-   "note": "Programme prévisionnel : date, prix et rendez-vous à confirmer auprès du club. ",
+   "note": "Programme prévisionnel : date, prix et rendez-vous à confirmer auprès du club. Repère : leur sortie d’octobre, classée force 2, faisait 10 km avec 100 m de montée.",
    "statut": "a_confirmer",
    "verifie_le": "2026-12-27"
   },
@@ -1265,7 +1265,7 @@
    "inscription": "Quelques jours avant, auprès du club : clubrandonneursdemartinique@gmail.com",
    "description": "Sortie mensuelle du club, ouverte aux non-adhérents lors de la sortie d’octobre.",
    "lien": "https://clubdesrandonneursdelamartinique.fr/wp-content/uploads/2026/10/Programme-previsionnel-2026-2027-1.pdf",
-   "note": "Programme prévisionnel : date, prix et rendez-vous à confirmer auprès du club. Le club n’a pas encore choisi entre les deux.",
+   "note": "Programme prévisionnel : date, prix et rendez-vous à confirmer auprès du club. Le club n’a pas encore choisi entre les deux. Repère : leur sortie d’octobre, classée force 2, faisait 10 km avec 100 m de montée.",
    "statut": "a_confirmer",
    "verifie_le": "2026-12-27"
   },
@@ -1286,7 +1286,7 @@
    "inscription": "Quelques jours avant, auprès du club : clubrandonneursdemartinique@gmail.com",
    "description": "Sortie mensuelle du club, ouverte aux non-adhérents lors de la sortie d’octobre.",
    "lien": "https://clubdesrandonneursdelamartinique.fr/wp-content/uploads/2026/10/Programme-previsionnel-2026-2027-1.pdf",
-   "note": "Programme prévisionnel : date, prix et rendez-vous à confirmer auprès du club. ",
+   "note": "Programme prévisionnel : date, prix et rendez-vous à confirmer auprès du club. Repère : leur sortie d’octobre, classée force 2, faisait 10 km avec 100 m de montée.",
    "statut": "a_confirmer",
    "verifie_le": "2026-12-27"
   },
@@ -1307,7 +1307,7 @@
    "inscription": "Quelques jours avant, auprès du club : clubrandonneursdemartinique@gmail.com",
    "description": "Sortie mensuelle du club, ouverte aux non-adhérents lors de la sortie d’octobre.",
    "lien": "https://clubdesrandonneursdelamartinique.fr/wp-content/uploads/2026/10/Programme-previsionnel-2026-2027-1.pdf",
-   "note": "Programme prévisionnel : date, prix et rendez-vous à confirmer auprès du club. ",
+   "note": "Programme prévisionnel : date, prix et rendez-vous à confirmer auprès du club. Repère : leur sortie d’octobre, classée force 2, faisait 10 km avec 100 m de montée.",
    "statut": "a_confirmer",
    "verifie_le": "2026-12-27"
   },
@@ -1328,7 +1328,7 @@
    "inscription": "Quelques jours avant, auprès du club : clubrandonneursdemartinique@gmail.com",
    "description": "Sortie mensuelle du club, ouverte aux non-adhérents lors de la sortie d’octobre.",
    "lien": "https://clubdesrandonneursdelamartinique.fr/wp-content/uploads/2026/10/Programme-previsionnel-2026-2027-1.pdf",
-   "note": "Programme prévisionnel : date, prix et rendez-vous à confirmer auprès du club. ",
+   "note": "Programme prévisionnel : date, prix et rendez-vous à confirmer auprès du club. Repère : leur sortie d’octobre, classée force 2, faisait 10 km avec 100 m de montée.",
    "statut": "a_confirmer",
    "verifie_le": "2026-12-27"
   }
