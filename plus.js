@@ -222,6 +222,7 @@ function initPlus() {
 // Boutons ajoutés par ce fichier ; renvoie vrai si le toucher est traité.
 const plusTap = d => {
   const garde = f => { const y = scrollY; f(); draw(); scrollTo(0, y) };
+  if (lieuxTap(d)) return true;
   if ('mode' in d) ouvrirMode(d.mode); else if (d.expo) ouvrirExpo(d.expo); else if (d.rubr) { rubr = d.rubr; $('fcat').value = ''; draw(); document.querySelector(`[data-rubr="${rubr}"]`).focus() } else if ('exmaj' in d) { lireExpos(true); toast('Je regarde s’il y a du nouveau') } else if (d.passe) majProg(d.passe, () => ({ st: 'passe' }), 'Passée. Elle t’attend dans « Quand tu veux ».');
   else if (d.reprend) majProg(d.reprend, () => ({ st: '' }), 'Remise à sa date');
   else if (d.decale) majProg(d.decale, () => ({ du: plusTard(semaines().map(s => s.du).sort().at(-1), 7) }), 'Décalée à la fin du programme');

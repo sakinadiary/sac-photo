@@ -62,13 +62,14 @@ const TERRAIN = [
 ];
 const typeDe = id => TERRAIN.find(t => t.id === id);
 // Lever et coucher du soleil, calculés sur l'iPhone (à une ou deux minutes près). En minutes, heure de Martinique.
+// or1, or2 : soleil à 6° de hauteur. bleu1, bleu2 : 6° sous l'horizon. az : direction du lever, en degrés depuis le nord.
 const soleil = (d, [la, lo] = [14.62, -61.05]) => {
   const r = Math.PI / 180, T = (utc(d) / 864e5 + 2440587.5 + 16 / 24 - 2451545) / 36525, L = 280.46646 + 36000.76983 * T, M = (357.52911 + 35999.05029 * T) * r, e = .016708634, C = (1.914602 - .004817 * T) * Math.sin(M) + .019993 * Math.sin(2 * M);
   const l = (L + C - .00569) * r, o = 23.4393 * r, dec = Math.asin(Math.sin(o) * Math.sin(l)), y = Math.tan(o / 2) ** 2, L2 = L * r, eq = 4 / r * (y * Math.sin(2 * L2) - 2 * e * Math.sin(M) + 4 * e * y * Math.sin(M) * Math.cos(2 * L2) - .5 * y * y * Math.sin(4 * L2) - 1.25 * e * e * Math.sin(2 * M));
   const midi = 720 - 4 * lo - eq - 240, a = h => 4 * Math.acos((Math.cos(h * r) - Math.sin(la * r) * Math.sin(dec)) / (Math.cos(la * r) * Math.cos(dec))) / r;
-  return { lever: midi - a(90.833), coucher: midi + a(90.833), noir: midi + a(108), aube: midi - a(108) }
+  return { lever: midi - a(90.833), coucher: midi + a(90.833), noir: midi + a(108), aube: midi - a(108), or1: midi - a(84), or2: midi + a(84), bleu1: midi - a(96), bleu2: midi + a(96), az: Math.acos((Math.sin(dec) - Math.sin(la * r) * Math.cos(90.833 * r)) / (Math.cos(la * r) * Math.sin(90.833 * r))) / r }
 };
-const heure = m => { m = Math.round(m); return Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') };
+const heure = m => { m = Math.round(m); return Math.floor(m / 60) + '\u00a0h\u00a0' + String(m % 60).padStart(2, '0') };
 
 // Sortie en cours : ty type, ap appli choisie, on objets cochés, no notes, d jour prévu, o dernière ouverture, vu affichée, rouge écran rouge.
 // Elle s'efface le lendemain à midi, sauf s'il y a des notes. Préparée avant une fête, elle prend la date de la fête.
