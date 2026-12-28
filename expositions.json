@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": 5,
- "maj_le": "2026-12-27",
+ "version": 6,
+ "maj_le": "2026-12-28",
  "expositions": [
   {
    "id": "ex-2026-pilier-absence",
@@ -50,7 +50,7 @@
    "sources": [
     "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
    ],
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "ex-2026-omdac-jazz-club-78",
@@ -72,7 +72,7 @@
    "sources": [
     "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
    ],
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "ex-2026-omdac-noel",
@@ -94,7 +94,7 @@
    "sources": [
     "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
    ],
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "ex-2027-omdac-laureats-campus",
@@ -116,7 +116,7 @@
    "sources": [
     "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
    ],
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "ex-2027-omdac-maquillage-carnaval",
@@ -138,7 +138,7 @@
    "sources": [
     "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
    ],
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "ex-2027-omdac-associations-photographes",
@@ -160,7 +160,7 @@
    "sources": [
     "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
    ],
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "ex-2027-omdac-quartiers-fdf",
@@ -182,7 +182,7 @@
    "sources": [
     "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
    ],
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "ex-2027-omdac-materiel-photo",
@@ -204,7 +204,7 @@
    "sources": [
     "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
    ],
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "ex-2027-omdac-collective-avril",
@@ -226,7 +226,7 @@
    "sources": [
     "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
    ],
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "ex-2027-omdac-retrospective",
@@ -248,7 +248,7 @@
    "sources": [
     "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
    ],
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "ex-2027-omdac-grands-reportages",
@@ -270,7 +270,7 @@
    "sources": [
     "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
    ],
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "ex-2027-omdac-salon-caribeen",
@@ -292,7 +292,7 @@
    "sources": [
     "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027"
    ],
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "ex-2026-paris-noir",
@@ -315,7 +315,7 @@
     "https://www.fondation-clement.org/expositions/paris-noir-traversees-detours-retours/",
     "https://972.agendaculturel.fr/exposition/le-francois/paris-noir-traversees-detours-retours.html"
    ],
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "ex-2026-au-dela-du-seuil",
@@ -405,15 +405,16 @@
    "lng": null,
    "debut": "2027-01-05",
    "fin": "2027-01-30",
-   "horaires": null,
-   "tarif": null,
+   "horaires": "À partir de 9 h le premier jour",
+   "tarif": "Gratuit",
    "description": "Une trentaine de toiles sur le lien entre couleurs et sons, avec des planches explicatives.",
    "statut": "confirmee",
-   "note": "Horaires non publiés.",
+   "note": "Autres horaires non publiés. Fin le 30 ou le 31 janvier selon les sources.",
    "sources": [
-    "https://972.agendaculturel.fr/exposition/fort-de-france/ce-que-vos-yeux-entendent.html"
+    "https://972.agendaculturel.fr/exposition/fort-de-france/ce-que-vos-yeux-entendent.html",
+    "https://www.bizouk.com/events/details/margot-asphe/132993"
    ],
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "ex-2026-histoires-communes",
@@ -497,17 +498,18 @@
    "lat": null,
    "lng": null,
    "debut": "2026-11-07",
-   "fin": "2026-12-31",
-   "horaires": "Lundi au samedi, 10 h à 15 h",
-   "tarif": null,
+   "fin": "2027-01-09",
+   "horaires": "Lundi au samedi, 10 h à 15 h jusqu’au 31 décembre",
+   "tarif": "Gratuit",
    "description": "Dix-huit artistes autour du minuscule : petits tableaux, boîtes, collages et objets miniatures.",
    "statut": "confirmee",
-   "note": null,
+   "note": "Prolongée jusqu’au 9 janvier 2027. Horaires de janvier à confirmer auprès du café : 0596 97 67 87.",
    "sources": [
     "https://972.agendaculturel.fr/exposition/saint-pierre/a-la-loupe.html",
-    "https://www.madinin-art.net/a-la-loupe-habdaphai-deux-expositions-a-ne-pas-manquer/"
+    "https://www.madinin-art.net/a-la-loupe-habdaphai-deux-expositions-a-ne-pas-manquer/",
+    "https://www.madinin-art.net/pabe-martinique-un-finissage-qui-nen-etait-pas-un/"
    ],
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "ex-2026-rhizomes-caribeens",
@@ -937,9 +939,9 @@
    "tarif": "20 €, plus 0,99 € de frais ; 7 € de 7 à 15 ans",
    "description": "Observation du ciel au télescope avec Eye Piece, de 20 h à 21 h 30, dans un champ de canne. Saturne, Jupiter, nébuleuse d’Orion et constellations.",
    "lien": "https://www.bizouk.com/events/details/terminez-lannee-la-tete-dans-les-etoiles/136150",
-   "note": "Une seule place adulte restait le 27 décembre. Pas de séance photo annoncée : demander avant de venir photographier. Même soir que les Boucans de la Baie.",
+   "note": "Une seule place restait le 28 décembre. Pas de séance photo annoncée : demander avant de venir photographier. Même soir que les Boucans de la Baie.",
    "statut": "confirmee",
-   "verifie_le": "2026-12-27"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "at-2027-lomography",
@@ -954,7 +956,7 @@
    "lien": "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027",
    "note": "Places limitées, inscription à l’OMDAC. Horaire et tarif non publiés, date à confirmer.",
    "statut": "a_confirmer",
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "at-2027-artisans-photographes",
@@ -969,7 +971,7 @@
    "lien": "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027",
    "note": "Places limitées, inscription à l’OMDAC. Horaire et tarif non publiés, date à confirmer.",
    "statut": "a_confirmer",
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "at-2027-eclairage-portrait",
@@ -984,7 +986,7 @@
    "lien": "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027",
    "note": "Places limitées, inscription à l’OMDAC. Horaire et tarif non publiés, date à confirmer.",
    "statut": "a_confirmer",
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "at-2027-photo-arts-plastiques",
@@ -999,7 +1001,7 @@
    "lien": "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027",
    "note": "Places limitées, inscription à l’OMDAC. Horaire et tarif non publiés, date à confirmer.",
    "statut": "a_confirmer",
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "at-2027-labo-photo",
@@ -1014,7 +1016,7 @@
    "lien": "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027",
    "note": "Places limitées, inscription à l’OMDAC. Horaire et tarif non publiés, date à confirmer.",
    "statut": "a_confirmer",
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "at-2027-photo-nature",
@@ -1029,7 +1031,7 @@
    "lien": "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027",
    "note": "Places limitées, inscription à l’OMDAC. Horaire et tarif non publiés, date à confirmer.",
    "statut": "a_confirmer",
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "at-2027-photo-cinema",
@@ -1074,7 +1076,7 @@
    "lien": "https://www.omdac.fr/bicentenaire-de-la-photographie-2026-2027",
    "note": "Places limitées, inscription à l’OMDAC. Horaire et tarif non publiés, date à confirmer.",
    "statut": "a_confirmer",
-   "verifie_le": "2026-12-26"
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "at-charlery-adele",
@@ -1152,6 +1154,21 @@
    "note": "La page ne dit rien des smartphones.",
    "statut": "confirmee",
    "verifie_le": "2026-12-26"
+  },
+  {
+   "id": "co-2027-easyart-smartphone",
+   "titre": "Smartphone Photography Competition",
+   "theme": "Photos au téléphone : portrait, créativité, nature, documentaire, noir et blanc, voyage",
+   "date_limite": "2027-01-20",
+   "heure_martinique": "11 h 59",
+   "frais": "Gratuit",
+   "conditions": "Ouvert dans le monde entier, photos prises au téléphone.",
+   "droits": "Non vérifié : lire les conditions avant d’envoyer.",
+   "lien": "https://site.picter.com/smartphone-photography-competition-2026",
+   "source": "https://lartdelaphoto.fr/concours-photo-janvier-2027-selection-deadlines/",
+   "note": "Heure calculée d’après l’heure de Paris donnée par un site tiers.",
+   "statut": "confirmee",
+   "verifie_le": "2026-12-28"
   },
   {
    "id": "co-2027-ippawards",
