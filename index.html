@@ -1059,10 +1059,11 @@ $('restore').onclick=async()=>{let a=[],b=[],c=[],w=[],j=[],l=[],so=[],nt=[],ph=
   $('restore').disabled=false;if(bad)return berr(`${n1(bad,'photo')} impossible${bad>1?'s':''} à restaurer, sans doute par manque de place. Rien d’autre n’a changé.`);
   $('backup').close();commit([...m.values()],inspiSeul?neuves?n1(neuves,'inspiration')+(neuves>1?' ajoutées':' ajoutée'):'Rien de nouveau : tu as déjà ces inspirations':count>1?count+' éléments restaurés':count?'1 élément restauré':'Favoris restaurés',[...n.values()],[...o.values()],[...p.values()],[...z.values()],[...y.values()],[...zo.values()],[...no.values()]);
   if(fv.length||et.length||ci.length){extra.ci=cleanCats([...ci,...extra.ci]);menu='';extra.fav=[...new Set([...extra.fav,...fv])];extra.et=cleanEt([...extra.et,...et]);keep(XKEY,extra)}if(pc&&!localStorage.getItem(PKEY)){pack=cleanPack(pc);keep(PKEY,pack)}if(inspiSeul)go('inspi');else draw()};
-// Un fichier d'images complète les objets qui n'ont pas de photo et ajoute ceux qu'il apporte, sans rien changer d'autre.
+// Un fichier d'images complète les objets qui n'ont pas de photo et ajoute ceux qu'il apporte.
+// Une fiche corrigée dans le fichier (t plus récent) remplace le texte, jamais les photos, le prêt, le favori ni la liste.
 async function addImages(im,extra){
-  const news=extra.filter(x=>!items.some(i=>i.id===x.id)),list=[...items,...news],want=list.filter(x=>!x.pics.length&&Array.isArray(im[x.id])),got=new Map();let bad=0;$('restore').disabled=true;
-  if(!want.length){$('restore').disabled=false;return berr('Aucune photo à ajouter : tes objets en ont déjà une, ou ils ne sont pas dans ce fichier.')}
+  const news=extra.filter(x=>!items.some(i=>i.id===x.id)),maj=new Map(extra.filter(x=>items.some(i=>i.id===x.id&&i.t<x.t)).map(x=>[x.id,x])),list=[...items.map(i=>{const x=maj.get(i.id);return x?{...i,n:x.n,c:x.c,g:x.g,u:x.u,p:x.p,m:x.m,t:x.t}:i}),...news],want=list.filter(x=>!x.pics.length&&Array.isArray(im[x.id])),got=new Map();let bad=0;$('restore').disabled=true;
+  if(!want.length){$('restore').disabled=false;if(maj.size){$('backup').close();return commit(list,n1(maj.size,'fiche')+(maj.size>1?' mises à jour':' mise à jour'))}return berr('Aucune photo à ajouter : tes objets en ont déjà une, ou ils ne sont pas dans ce fichier.')}
   for(const x of want){try{const k=uid();await putPic(k,unb64(im[x.id][0]),unb64(im[x.id][1]));got.set(x.id,k)}catch{bad++}}
   $('restore').disabled=false;if(!got.size)return berr('Les photos n’ont pas pu être ajoutées, sans doute par manque de place.');
   $('backup').close();commit(list.map(x=>got.has(x.id)&&!x.pics.length?{...x,pics:[got.get(x.id)],t:Date.now()}:x),`${n1(got.size,'photo')} ajoutée${got.size>1?'s':''} à tes objets${news.length?`, dont ${news.length} nouveau${news.length>1?'x':''}`:''}${bad?`, ${bad} en échec`:''}`)}
