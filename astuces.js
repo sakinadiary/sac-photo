@@ -224,6 +224,19 @@ Baisse un peu l’exposition si les reflets sont blancs.
 Un brumisateur imite très bien la rosée.`,'iPhone 13 Pro','Les bases'],
 
 // Style « macro sur fond sombre » : pas à pas écrit d'après des images d'exemple. Les valeurs de Lightroom sont des points de départ.
+['macro-13','macro','À la maison, sujet immobile',`Pour une fleur, une graine, un coquillage ou un petit objet posé sur une table.
+Place une lampe continue sur un pied, de côté et un peu au-dessus du sujet, à 20 ou 30 cm.
+Mets un diffuseur entre la lampe et le sujet, par exemple la partie translucide d’un réflecteur pliable. Une pince sur un deuxième pied peut le tenir. Plus il est près du sujet, plus la lumière est douce.
+De l’autre côté, pose une feuille blanche pour éclaircir les ombres. Pour un fond sombre, enlève-la.
+Mets l’iPhone sur trépied et déclenche avec le retardateur.
+Avec une lentille macro clipsée : pose-la sur le 1x et coupe le contrôle de la macro.
+Si des bandes apparaissent à l’écran, monte la puissance de la lampe ou ralentis la vitesse.`,'','Éclairer une macro'],
+['macro-14','macro','En balade, avec peu de matériel',`Le plus simple : l’anneau lumineux d’une lentille macro. Sa lumière de face est plate et fait des reflets ronds sur les yeux et les carapaces. Baisse-le au minimum utile.
+Pour plus de relief : une mini-lampe tenue à la main, de côté et un peu au-dessus.
+Avec une lentille clipsée, tu es à quelques centimètres du sujet et le téléphone fait de l’ombre. La lumière doit donc venir du côté, pas de derrière toi.
+En plein soleil : tiens un diffuseur translucide au-dessus du sujet. Les ombres dures disparaissent.
+Appuie tes coudes ou l’iPhone sur quelque chose de stable, puis prends une rafale.
+Avec un animal, garde une lumière faible et peu de temps.`,'','Éclairer une macro'],
 ['macro-5','macro','1. À quoi on reconnaît ce style',`Un seul animal, éclairé, devant un fond presque noir ou vert olive très sombre.
 Des couleurs chaudes et vives sur lui, des verts éteints, des ombres un peu bleutées.
 L’œil parfaitement net. Le reste peut être flou.
@@ -1045,6 +1058,8 @@ const SCHEMAS = (() => {
   const bete = (x, y) => `<path d="M${x - 40} ${y + 12}Q${x} ${y - 2} ${x + 34} ${y + 9}L${x + 34} ${y + 13}Q${x} ${y + 4} ${x - 40} ${y + 16}Z" fill="#4f7a3a"/><path d="M${x - 16} ${y + 5}Q${x - 14} ${y - 12} ${x} ${y - 13}Q${x + 18} ${y - 12} ${x + 18} ${y + 5}Z" fill="#f08a3c"/><circle cx="${x + 9}" cy="${y - 11}" r="5" fill="#f08a3c"/><circle cx="${x + 10}" cy="${y - 11}" r="2.6" fill="#1b1b1b"/>`;
   return {
     'macro-8': fond('#0d1a1c') + '<rect x="28" y="12" width="104" height="76" rx="10" fill="#16282b" stroke="#fff" stroke-width="2"/>' + bete(72, 60) + '<rect x="66" y="33" width="31" height="31" fill="none" stroke="#ffd34d" stroke-width="1.5"/>' + trait('M108 26V74', 1.5).replace('#fff', '#ffd34d') + '<circle cx="108" cy="60" r="5" fill="#ffd34d"/>' + trait('M119 40V66M114 60L119 66L124 60', 2) ,
+    'macro-13': fond('#22383b') + '<rect y="80" width="160" height="20" fill="#16282b"/><path d="M36 20L70 74H98Z" fill="#fff1c9" opacity=".3"/>' + bete(88, 66) + '<path d="M20 90V14" stroke="#fff" stroke-width="2"/><rect x="18" y="8" width="26" height="8" rx="3" fill="#fff1c9" transform="rotate(25 31 12)"/><path d="M42 48L70 30" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M136 44L142 80" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',
+    'macro-14': fond('#2f5a3a') + '<path d="M44 26L62 70H98Z" fill="#fff1c9" opacity=".35"/>' + bete(82, 66) + '<rect x="28" y="14" width="22" height="13" rx="3" fill="#fff1c9" transform="rotate(-35 39 20)"/><rect x="124" y="34" width="9" height="46" rx="3" fill="#16282b" stroke="#fff" stroke-width="1.5"/><rect x="117" y="42" width="7" height="12" rx="2" fill="#fff"/>',
     'macro-7': fond('#0d1a1c') + '<path d="M56 14L68 62H100Z" fill="#fff1c9" opacity=".28"/>' + bete(82, 60) + '<rect x="42" y="6" width="26" height="8" rx="3" fill="#fff1c9" transform="rotate(-20 55 10)"/><path d="M126 34L134 66" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="72" y="84" width="22" height="11" rx="3" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="78" cy="89.5" r="2.5" fill="#fff"/>',
     'cadre-1': fond(ciel) + bande(66.7, sable) + perso(106.7, 72, 1.3) + tiers + '<circle cx="106.7" cy="33.3" r="5" fill="none" stroke="#fff" stroke-width="2"/>',
     'cadre-2': fond(ciel) + bande(60, mer) + `<path d="M50 60L80 18L110 60Z" fill="${vif}"/><path d="M50 60L80 98L110 60Z" fill="${vif}" opacity=".45"/>` + pointille('M80 0V100'),
